@@ -1,5 +1,5 @@
 import { Container } from "@/components/Container";
-import { PageHeader } from "@/components/PageHeader";
+import { PageHero } from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,8 +11,8 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader eyebrow="Privacy" title="Privacy notice" />
-      <Container narrow className="prose-editorial py-16">
+      <PageHero eyebrow="Privacy" title="Privacy notice" />
+      <Container className="py-16 lg:py-24"><div className="prose-editorial mx-auto max-w-3xl">
         <h2>What this site collects</h2>
         <p>
           The site sets no tracking or advertising cookies and runs no third-party analytics. If you use the contact form, it collects your name, your email address, an optional organisation, the topic you choose and your message.
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         </p>
         <h2>Changes</h2>
         <p>If this notice changes, the updated version will be published on this page.</p>
-      </Container>
+      </div></Container>
     </>
   );
 }

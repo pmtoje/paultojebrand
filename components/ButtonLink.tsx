@@ -1,14 +1,21 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function ButtonLink({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "secondary" }) {
-  const styles =
-    variant === "primary"
-      ? "bg-forest text-on-forest hover:bg-forest-soft"
-      : "border border-forest text-forest hover:bg-forest hover:text-on-forest";
+const variants = {
+  primary: "bg-forest-700 text-ivory hover:bg-forest-900",
+  outline: "border border-forest-700 text-forest-700 hover:bg-forest-700 hover:text-ivory",
+  gold: "bg-gold-lite text-forest-950 hover:bg-ivory",
+  ghostLight: "border border-ivory/40 text-ivory hover:border-gold-lite hover:text-gold-lite",
+} as const;
+
+export function ButtonLink({ href, children, variant = "primary", className = "" }: { href: string; children: ReactNode; variant?: keyof typeof variants; className?: string }) {
   return (
-    <Link href={href} className={`inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm font-semibold tracking-wide transition-colors ${styles}`}>
+    <Link
+      href={href}
+      className={`group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-7 py-3 text-[0.95rem] font-semibold tracking-wide transition-colors ${variants[variant]} ${className}`}
+    >
       {children}
+      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
     </Link>
   );
 }

@@ -73,6 +73,30 @@ describe("content integrity", () => {
   });
 });
 
+describe("visual assets", () => {
+  it("every gallery image exists, is labelled fictional and has descriptive alt text", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    for (const p of projects) {
+      for (const img of p.gallery ?? []) {
+        expect(fs.existsSync(path.join(process.cwd(), "public", img.src)), img.src).toBe(true);
+        expect(img.caption).toMatch(/fictional/);
+        expect(img.alt.length).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("states the GOSA build was AI-assisted rather than implying hand-coding", () => {
+    const gosa = projects.find((p) => p.slug === "gosa-cooperative-operating-system")!;
+    expect(gosa.role).toMatch(/AI-assisted/);
+    expect(gosa.sections.role!.join(" ")).toMatch(/AI-assisted/);
+  });
+
+  it("project facts carry a source and describe the software, not impact", () => {
+    for (const p of projects) if (p.facts) expect(p.facts.source).toMatch(/not adoption or impact/);
+  });
+});
+
 describe("project filters", () => {
   const all = getProjects("production");
   it("returns everything for 'all'", () => {

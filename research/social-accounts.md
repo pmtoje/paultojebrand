@@ -31,6 +31,15 @@ Only titles and snippets were available, not full text:
 
 The recurring themes I can support with evidence are **innovation and national development**, **how organisations actually work** (institutions, incentives and bureaucracy) and **building practical systems** (the GOSA repository). I have not built any personality or values profile beyond this.
 
+## Round 2 (redesign): what was and wasn't possible
+
+- Every social platform host was **unreachable** from the build environment (network policy). No profile pages, posts, captions or photos could be opened. See `sources.md`, round 2.
+- Search-index queries for Facebook, Instagram, X, TikTok, YouTube, Threads, podcasts and conferences found **no account or appearance attributable to Paul**. The search tool also declined some full-name person searches on privacy grounds.
+- The **GitHub** account's avatar is GitHub's default generated identicon, not a photograph.
+- The classifications above therefore stand. Three accounts are **Confirmed** (LinkedIn, Medium, GitHub), there are **no Probable accounts**, and nothing new is Unconfirmed.
+
+This does **not** mean Paul has no Facebook, X or Instagram presence. It means none could be found or verified from here. If they exist, Paul should send the exact URLs.
+
 ## Paul to-do
 
 If Paul has accounts on X, Instagram, Facebook or elsewhere that he wants listed, he should send the exact URLs. They can then be added to `content/site.ts` under `socialProfiles`.

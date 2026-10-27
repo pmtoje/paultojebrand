@@ -2,9 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { allRoutes } from "./routes";
 
-for (const scheme of ["light", "dark"] as const) {
-  test.describe(`axe WCAG 2.2 AA (${scheme})`, () => {
-    test.use({ colorScheme: scheme });
+// The site has one art-directed palette (deliberate dark and light sections), so it is tested once.
+{
+  test.describe("axe WCAG 2.2 AA", () => {
     for (const route of [...allRoutes, "/missing-page"]) {
       test(route, async ({ page }) => {
         await page.goto(route);

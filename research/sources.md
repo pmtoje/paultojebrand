@@ -45,3 +45,35 @@ These searches turned up no account or mention that could be tied to Paul:
 - **"Toje" (@tojeofficial)** on X, TikTok, YouTube and Instagram is a Lagos-based singer (Thomas Joshua). Not Paul.
 - **@Paultje_NL** on X is a Dutch account. Not Paul.
 - **Asle Toje** is a Norwegian academic. Not Paul.
+
+---
+
+## Research round 2 (27 October 2026, redesign)
+
+### Access re-tested
+
+From this build environment, direct HTTPS requests to the following hosts were **all refused by the network policy**: `linkedin.com`, `media.licdn.com`, `medium.com`, `miro.medium.com`, `facebook.com`, `instagram.com`, `x.com`, `tiktok.com`, `youtube.com`, `threads.net`, `upload.wikimedia.org`, `commons.wikimedia.org`, `images.unsplash.com`, `bing.com`, `duckduckgo.com`, and the GOSA deployment (`gosa-alpha.vercel.app`). The WebFetch tool also failed DNS resolution for `facebook.com` and `linkedin.com`. Two things were reachable: GitHub (API, avatars and git clone) and the search tool's own index.
+
+So **no social profile, post, caption or photograph could be opened directly.** All social-media findings below come from search-engine results. The search tool also applies privacy limits to queries about private individuals, and in several searches it declined to search the full name.
+
+### Searches run in round 2
+
+| Query | Result |
+|---|---|
+| `"Paul Toje" Facebook` | No Facebook profile surfaced. Only ZoomInfo (S8) and unrelated people. |
+| `"Paul Toje" Instagram OR "@pmtoje" OR "@paultoje"` | No matching account. Unrelated `pm*` handles only. |
+| `"Paul Toje" Twitter X account Nigeria banking` | Only `@tojeofficial` (an art/music account; not Paul) |
+| `"Paul Toje" LinkedIn Sterling Bank agency banking Lagos profile` | Search tool declined the name search. It returned Sterling company pages and unrelated staff. |
+| `"Paul Toje" YouTube OR TikTok OR Threads OR podcast OR interview OR conference OR speaker` | Nothing. "Toje & Borten" is a podcast by Asle Toje, a Norwegian academic. |
+| `pmtoje twitter OR x.com OR threads OR tiktok OR youtube` | Nothing |
+| `HelpMum Jigawa village 2021 …` | HelpMum's own programmes (kits, TBA training) and a peer-reviewed Jigawa birth-kit trial. **Nothing names Bordo or Paul.** |
+| `Sterling Alternative Finance agency banking launch 2017 2018 agents non-interest` | Later SAF products (Altpower 2020, AltInvest 2022) and the Alternative Bank launch. **Nothing about the 2017 agency network or Paul.** |
+
+### New sources
+
+| # | Source | URL | Type | Reliability | Supports | Limitations |
+|---|---|---|---|---|---|---|
+| S15 | GOSA repository: full README, docs and commit history | https://github.com/pmtoje/GOSA | First-party code repository (cloned read-only) | High | Scope of phases 1–7. 63 policy settings (17 awaiting decision, 46 provisional) shown in the demo. 19 reports. 26 workflow types under segregation-of-duties tests. Load-tested with a fictional 10,000-member dataset. Production-readiness verdict: "NOT READY FOR PRODUCTION. Ready for staging / user-acceptance testing." First commit 8 Oct 2026; 40 commits to 27 Oct 2026. | **39 of 40 commits are authored "Claude"** and 1 is authored "pmtoje", so this is an AI-assisted build directed from Paul's account. Paul is not named in the repository or the manual. |
+| S16 | GOSA demo screenshots (`docs/screenshots/*.png`, 17 files) | https://github.com/pmtoje/GOSA/tree/main/docs/screenshots | First-party product screenshots | High | Genuine screens of the system. Each carries the banner "Demo environment — all people, numbers and documents are fictional." | Demo data only. The names are fictional. |
+| S17 | GOSA Cooperative Policy & Operations Manual, 2026 draft (PDF in repo) | `docs/source/` in S15 | Cooperative's draft manual | High for the manual's existence | The source document the system implements | It is the cooperative's document, so **not republished**. It does not expand "GOSA" or name Paul. |
+| S18 | Silver Lining Initiative, Jigawa outreach; PLOS ONE Jigawa birth-kit trial | https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0208885 | Context | Medium–High | General context on maternal health work in Jigawa | Do not mention Bordo, HelpMum's 2021 project or Paul. Not cited on the site. |

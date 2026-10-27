@@ -33,8 +33,30 @@ export interface CaseStudySections {
   status: SectionBody;
 }
 
+export type CoverKind = "gosa" | "agency" | "bordo";
+
+export interface ProjectImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  device: "desktop" | "mobile";
+}
+
+/** A fact about the work, with where it comes from. Never an invented impact metric. */
+export interface ProjectFact {
+  value: string;
+  label: string;
+}
+
 export interface Project {
   slug: string;
+  /** One-line hook used in features and the case-study hero. */
+  tagline: string;
+  cover: CoverKind;
+  gallery?: ProjectImage[];
+  facts?: { items: ProjectFact[]; source: string };
   title: string;
   summary: string;
   category: ProjectCategory;

@@ -1,143 +1,208 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens ---------- */
+/* ============================================================
+   Paul Toje — design tokens ("The Modern Institution Builder")
+   See docs/design-system.md for usage rules.
+   ============================================================ */
 :root {
-  --color-ground: #f7f3ea;      /* warm ivory */
-  --color-surface: #fffdf8;
-  --color-ink: #22242a;         /* charcoal */
-  --color-ink-muted: #565a61;
-  --color-rule: #ddd5c4;
-  --color-forest: #1f3a2e;      /* deep forest green */
-  --color-forest-soft: #2c4f3f;
-  --color-on-forest: #f7f3ea;
-  --color-panel: #1f3a2e;
-  --color-on-panel: #f7f3ea;
-  --color-gold: #7a5e28;        /* muted gold, darkened to meet AA on ivory */
-  --color-gold-line: #a8874a;
-  --color-focus: #1f3a2e;
-  --color-pending-bg: #f3e9d2;
-  --color-pending-ink: #5c4718;
+  /* Ground and ink */
+  --ivory: #f4efe4;
+  --paper: #fbf8f1;
+  --ink: #17191c;
+  --ink-soft: #4d5157;
+  --rule: #d8cfbb;
+
+  /* Forest scale */
+  --forest-950: #0b1f17;
+  --forest-900: #10291f;
+  --forest-800: #173628;
+  --forest-700: #1f4433;
+  --forest-500: #2f6049;
+  --sage: #a9c9b6;
+
+  /* Gold: decorative (line) vs text-safe variants */
+  --gold-line: #a07a38;  /* rules and large numerals: 3.4:1 on ivory */
+  --gold-ink: #7a5c22;   /* text on ivory/paper: ~5:1 */
+  --gold-lite: #dcc08a;  /* text on forest-900: ~9:1 */
+
+  /* Accent: terracotta, used only for markers and small highlights */
+  --clay: #c0603b;
+
+  --pending-bg: #f1e3c4;
+  --pending-ink: #5a4313;
+
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-ground: #121a16;
-    --color-surface: #18221d;
-    --color-ink: #ece6d9;
-    --color-ink-muted: #b4ad9f;
-    --color-rule: #2f3b34;
-    --color-forest: #9cc2ad;
-    --color-forest-soft: #b8d6c6;
-    --color-on-forest: #121a16;
-    --color-panel: #1d3328;
-    --color-on-panel: #ece6d9;
-    --color-gold: #d1b47a;
-    --color-gold-line: #a8874a;
-    --color-focus: #d1b47a;
-    --color-pending-bg: #3a2f17;
-    --color-pending-ink: #f0dcae;
-    color-scheme: dark;
-  }
-}
-
 @theme inline {
-  --color-ground: var(--color-ground);
-  --color-surface: var(--color-surface);
-  --color-ink: var(--color-ink);
-  --color-ink-muted: var(--color-ink-muted);
-  --color-rule: var(--color-rule);
-  --color-forest: var(--color-forest);
-  --color-forest-soft: var(--color-forest-soft);
-  --color-on-forest: var(--color-on-forest);
-  --color-panel: var(--color-panel);
-  --color-on-panel: var(--color-on-panel);
-  --color-gold: var(--color-gold);
-  --color-gold-line: var(--color-gold-line);
-  --color-pending-bg: var(--color-pending-bg);
-  --color-pending-ink: var(--color-pending-ink);
-  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-forest-950: var(--forest-950);
+  --color-forest-900: var(--forest-900);
+  --color-forest-800: var(--forest-800);
+  --color-forest-700: var(--forest-700);
+  --color-forest-500: var(--forest-500);
+  --color-sage: var(--sage);
+  --color-gold-line: var(--gold-line);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-lite: var(--gold-lite);
+  --color-clay: var(--clay);
+  --color-pending-bg: var(--pending-bg);
+  --color-pending-ink: var(--pending-ink);
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid type scale (360px → 1600px) */
+  --text-display: clamp(3.75rem, 1.6rem + 10.5vw, 11.5rem);
+  --text-h1: clamp(2.75rem, 1.5rem + 5.4vw, 6.25rem);
+  --text-h2: clamp(2.25rem, 1.45rem + 3.4vw, 4.5rem);
+  --text-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-body: 1.0625rem;
 }
 
 /* ---------- Base ---------- */
 html {
-  background: var(--color-ground);
-  color: var(--color-ink);
+  background: var(--ivory);
+  color: var(--ink);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   scroll-padding-top: 6rem;
 }
-
 body {
-  background: var(--color-ground);
+  background: var(--ivory);
   font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
   font-feature-settings: "ss01", "cv11";
   min-height: 100dvh;
 }
-
-::selection {
-  background: var(--color-forest);
-  color: var(--color-on-forest);
-}
+::selection { background: var(--forest-700); color: var(--ivory); }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--gold-line);
   outline-offset: 3px;
   border-radius: 2px;
 }
+.on-dark :focus-visible { outline-color: var(--gold-lite); }
 
-/* ---------- Editorial primitives ---------- */
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-gold);
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: 90rem;               /* 1440px */
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.6rem + 3.6vw, 5rem);
 }
+.wrap-text { max-width: 44rem; }
+.section { padding-block: clamp(5rem, 3rem + 7vw, 10rem); }
 
+/* ---------- Type primitives ---------- */
 .display {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 380;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.headline {
+  font-family: var(--font-display);
   font-optical-sizing: auto;
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.04;
 }
+/* Serif italics come from the separately loaded italic face. */
+:is(.display, .headline, .prose-editorial) :is(em, i),
+:is(.display, .headline).italic {
+  font-family: var(--font-fraunces-italic), var(--font-display);
+  font-style: italic;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.on-dark .eyebrow { color: var(--gold-lite); }
+/* The signature "system line": a rule ending in a node. */
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 2.25rem 0 0 0 transparent;
+}
+.node-line {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-line), color-mix(in srgb, var(--gold-line) 20%, transparent));
+}
+.node-line::before, .node-line::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gold-line);
+}
+.node-line::before { left: 0; }
+.node-line::after { left: 33%; background: var(--clay); }
+
+.lead { font-size: var(--text-lead); line-height: 1.5; }
 
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
-  transition: background-size 0.3s ease;
+  transition: background-size 0.35s ease;
 }
-.link-underline:hover,
-.link-underline:focus-visible {
-  background-size: 100% 1px;
-}
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
 
 .prose-editorial {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  line-height: 1.7;
-  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  line-height: 1.65;
+  font-weight: 360;
 }
 .prose-editorial p + p { margin-top: 1.1em; }
-.prose-editorial a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-gold-line); }
-.prose-editorial h2 { font-size: 1.6rem; margin: 2em 0 0.6em; line-height: 1.2; }
-.prose-editorial ul { list-style: disc; padding-left: 1.25em; margin: 1em 0; }
-.prose-editorial blockquote { border-left: 2px solid var(--color-gold-line); padding-left: 1em; font-style: italic; }
-
-/* Secondary content only; never on the LCP element. */
-.fade-in {
-  animation: fade-in 0.7s ease 0.1s both;
+.prose-editorial a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold-line); }
+.prose-editorial h2 { font-size: 1.75rem; margin: 2em 0 0.6em; line-height: 1.2; }
+.prose-editorial ul { list-style: none; padding: 0; margin: 1em 0; }
+.prose-editorial ul > li { position: relative; padding-left: 1.5em; }
+.prose-editorial ul > li + li { margin-top: 0.6em; }
+.prose-editorial ul > li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em; width: 0.6em; height: 1px; background: var(--gold-line);
 }
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(6px); }
+.dropcap > p:first-child::first-letter {
+  float: left;
+  font-size: 4.6em;
+  line-height: 0.82;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--forest-700);
+  font-weight: 400;
+}
+
+/* ---------- Media treatments ---------- */
+.frame-shadow { box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 30px 60px -20px rgba(8, 25, 18, 0.45); }
+
+/* ---------- Motion ---------- */
+.reveal { animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

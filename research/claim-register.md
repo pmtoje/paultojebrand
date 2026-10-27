@@ -25,7 +25,7 @@ The "On site" column shows how each claim is handled in production mode (`SITE_M
 | C12 | May 2020 Medium post reproducing a third-party religious critique | EXCLUDED | S5 | Not published. It is a repost on a sensitive subject and gives no basis for stating Paul's beliefs. |
 | C13 | Built a digital operating system for the GOSA Lagos Branch Alumni Cooperative Society | VERIFIED (public repo on own account) | S6, S7 | Yes, as a featured case study, described as "ready for staging/UAT, not production", as the README states. The live URL is not linked. |
 | C14 | GOSA means Gindiri Old Students/Boys Association | NEEDS CONFIRMATION | S8 (Boys' Secondary School Gindiri) + S14 suggest it | No. The acronym is not expanded on the site. |
-| C15 | Paul's role for GOSA (member, volunteer, commissioned) | NEEDS CONFIRMATION | — | Shown as "Designer and builder (public repository)" only |
+| C15 | Paul's role for GOSA (member, volunteer, commissioned) | NEEDS CONFIRMATION | S15: repository owner; 39/40 commits authored by "Claude" (AI-assisted) | Shown as "Product owner; AI-assisted build", stating the AI assistance plainly rather than implying hand-coding. Paul to confirm the wording. |
 | C16 | Education: Plateau State University (bachelor's), Nexford University (MBA), Boys' Secondary School Gindiri | NEEDS CONFIRMATION | S8 only | No. Held as pending. |
 | C17 | Earlier roles: news reporter, class tutor, fashion designer (Golden Hands Designs) | NEEDS CONFIRMATION | S8 only | No |
 | C18 | Founder of DKTA (technology consultancy) | FIRST-PERSON (brief describes it as a research lead) | None public | Pending only (preview) |
@@ -36,3 +36,6 @@ The "On site" column shows how each claim is handled in production mode (`SITE_M
 | C23 | Medium bio "part-time digital marketer, content writer, blogger" (brainastro.com) | NEEDS CONFIRMATION | S4 (disputed) | No |
 | C24 | Any follower counts, team sizes, revenue or customer numbers | EXCLUDED | — | No invented metrics anywhere |
 | C25 | Contact email or phone | EXCLUDED until approved | ZoomInfo shows masked contact details; deliberately not collected | No. Only the contact form and LinkedIn are offered. |
+| C26 | GOSA facts: 7 build phases; 19 exportable reports (policy-setting counts differ between documents, 55 to 63, so no count is published); 26 workflow types tested for segregation of duties; load-tested on a fictional 10,000-member dataset | VERIFIED (project documentation) | S15, S16 | Yes. Labelled "per project documentation". These describe the software, **not impact or adoption**. |
+| C27 | GOSA screenshots show real cooperative members | EXCLUDED | S16 banner: all people and numbers are fictional | Screenshots are captioned "Demo data, fictional" |
+| C28 | Any photograph of Paul | NOT AVAILABLE | No accessible authorised photo (see visual-assets.md) | Portrait slot shows only in preview mode |

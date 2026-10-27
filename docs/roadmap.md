@@ -6,7 +6,9 @@
 2. Verify the LinkedIn and Medium content against the live pages. They could not be fetched during the build.
 3. Set the production domain (`NEXT_PUBLIC_SITE_URL`) and the contact variables. Send a real test message.
 4. Approve, edit or remove each draft principle.
-5. Add an authorised professional portrait (optional; the layout works without one).
+5. **Supply photographs** (see `research/visual-assets.md`): one landscape and one portrait-orientation professional photo, plus any approved project photos. This is the single biggest remaining improvement to the site's personal presence.
+6. Confirm how the GOSA role should be described (open question 18).
+7. Follow `docs/social-integration.md` to point every profile back at the site.
 
 ## First 30 days
 

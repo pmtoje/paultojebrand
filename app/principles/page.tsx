@@ -1,7 +1,8 @@
 import { Container } from "@/components/Container";
-import { PageHeader } from "@/components/PageHeader";
+import { PageHero } from "@/components/PageHero";
 import { PendingBadge } from "@/components/PendingBadge";
 import { ArrowLink } from "@/components/ArrowLink";
+import { ButtonLink } from "@/components/ButtonLink";
 import { getPrinciples } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,36 +16,43 @@ export default function PrinciplesPage() {
   const principles = getPrinciples();
   return (
     <>
-      <PageHeader eyebrow="Principles" title="How the work gets done">
+      <PageHero eyebrow="Principles" title={<>How the work <em className="text-gold-lite">gets done.</em></>}>
         Each principle points to the project or essay it comes from.
-      </PageHeader>
-      <Container className="py-16">
+      </PageHero>
+      <Container className="py-16 lg:py-24">
         {principles.length > 0 ? (
-          <ol className="divide-y divide-rule border-y border-rule">
+          <ol>
             {principles.map((p, i) => (
-              <li key={p.title} className="grid gap-4 py-10 md:grid-cols-12">
-                <p className="display text-5xl text-gold-line md:col-span-2" aria-hidden="true">
+              <li key={p.title} className="grid gap-6 border-t border-rule py-14 lg:grid-cols-12">
+                <p aria-hidden="true" className="display text-[clamp(4.5rem,3rem+5vw,9rem)] leading-none text-gold-line lg:col-span-3">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <div className="md:col-span-7">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h2 className="font-serif text-3xl">{p.title}</h2>
+                <div className="lg:col-span-6">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <h2 className="headline text-[length:var(--text-h3)] lg:text-5xl">{p.title}</h2>
                     <PendingBadge approval={p.approval} />
                   </div>
-                  <p className="prose-editorial mt-4">{p.body}</p>
+                  <p className="prose-editorial mt-6 text-ink-soft">{p.body}</p>
                 </div>
-                <p className="text-sm md:col-span-3 md:pt-3">
-                  <span className="block text-ink-muted">Seen in</span>
-                  <ArrowLink href={p.evidence.href}>{p.evidence.label}</ArrowLink>
+                <p className="text-sm lg:col-span-3 lg:pt-4">
+                  <span className="eyebrow mb-3 flex">Seen in</span>
+                  <ArrowLink href={p.evidence.href} className="text-forest-700">{p.evidence.label}</ArrowLink>
                 </p>
               </li>
             ))}
           </ol>
         ) : (
-          <div className="max-w-2xl border-l-4 border-gold-line bg-surface p-8">
-            <p className="font-serif text-2xl">This page is being written with Paul.</p>
-            <p className="mt-3 text-ink-muted">Until then, his essays are the best guide to how he thinks.</p>
-            <p className="mt-6"><ArrowLink href="/writing">Read the writing</ArrowLink></p>
+          <div className="grid gap-10 lg:grid-cols-12">
+            <p className="headline text-[length:var(--text-h2)] lg:col-span-8">
+              This page is being written with Paul.
+            </p>
+            <div className="lg:col-span-4 lg:pt-4">
+              <p className="lead text-ink-soft">Until then, his essays and case studies are the best guide to how he works.</p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <ButtonLink href="/writing">Read the writing</ButtonLink>
+                <ButtonLink href="/work" variant="outline">See the work</ButtonLink>
+              </div>
+            </div>
           </div>
         )}
       </Container>

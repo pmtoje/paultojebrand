@@ -10,7 +10,7 @@ export function ArrowLink({ href, children, external = false, className = "" }: 
       </span>
     </>
   );
-  const cls = `group inline-flex items-center gap-2 font-medium text-forest ${className}`;
+  const cls = `group inline-flex items-center gap-2 font-semibold ${className}`;
   return external ? (
     <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
       {content}

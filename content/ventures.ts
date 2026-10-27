@@ -11,7 +11,7 @@ export const ventures: Venture[] = [
     name: "GOSA cooperative operating system",
     category: "active",
     stage: "In staging",
-    involvement: "Designer and builder",
+    involvement: "Product owner (AI-assisted build)",
     description: "Operations software for an alumni cooperative society in Lagos.",
     projectSlug: "gosa-cooperative-operating-system",
     approval: "approved",

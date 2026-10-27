@@ -2,6 +2,8 @@
 
 The official personal website of Paul Toje. It is built with Next.js 16 (App Router), TypeScript and Tailwind CSS 4. Content lives in version-controlled files, so there is no CMS, database or tracking.
 
+The visual identity is documented in [`docs/design-system.md`](docs/design-system.md), and the image sources in [`research/visual-assets.md`](research/visual-assets.md).
+
 > **Before launch:** read [`research/open-questions.md`](research/open-questions.md). Several parts of the site wait on Paul's confirmation.
 
 ## Quick start
@@ -49,6 +51,7 @@ If any of the three contact variables is missing, the form still validates input
 app/                 Routes (App Router), sitemap, robots, manifest, OG image
   api/contact/       Contact form endpoint (POST)
 components/          Presentational and client components
+  visuals/           Map, device frames and diagrams
 content/             All site copy and data. Edit content here, not in components.
   site.ts            Positioning, navigation, confirmed social profiles
   bio.ts             Short, extended and media biographies
@@ -56,7 +59,10 @@ content/             All site copy and data. Edit content here, not in component
   ventures.ts        Ventures and initiatives
   principles.ts      Principles (drafts awaiting approval)
   writing/*.md       Writing entries (Markdown and frontmatter; see writing/README.md)
-lib/                 Content loaders, visibility rules, SEO helpers, contact logic
+lib/                 Content loaders, visibility rules, SEO and share-image helpers, contact logic
+  geo/nigeria.ts     Generated map data (scripts/generate-map.mjs)
+public/images/work/  Genuine GOSA product screenshots (fictional demo data)
+scripts/             Map generator and screenshot importer
 research/            Source register, claim register, social account register,
                      project inventory, open questions, brand strategy
 docs/                QA and security report, post-launch roadmap
@@ -69,7 +75,9 @@ tests/unit, tests/e2e
 - **Case studies:** set a section to `null` when it isn't documented yet. The page then lists it under "Still being documented" instead of rendering an empty or invented section.
 - **Writing:** add `content/writing/<slug>.md`. For pieces first published elsewhere, set `canonicalPlatform` and `canonicalUrl`. The page then links to the original and canonicalises to it.
 - **Social links:** only add an account to `socialProfiles` in `content/site.ts` once it is marked Confirmed in `research/social-accounts.md`.
-- **Portrait:** none has been supplied, so a typographic panel stands in. To add one, put an authorised image in `public/` and replace `<Monogram />` in `app/page.tsx` with `next/image`.
+- **Portrait:** none has been supplied. Put an authorised image in `public/images/paul/` and set `portrait` in `content/site.ts`. The homepage hero and About page then use it automatically. Until then, the hero shows real work imagery, and in preview mode the About page shows a labelled placeholder.
+- **Map:** `node scripts/generate-map.mjs` regenerates `lib/geo/nigeria.ts` from Natural Earth data.
+- **Screenshots:** `node scripts/import-gosa-screens.mjs <path-to-GOSA-clone>` re-imports the GOSA screenshots as WebP.
 
 ## Deployment
 

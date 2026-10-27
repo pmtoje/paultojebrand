@@ -1,14 +1,17 @@
 import { Container } from "@/components/Container";
-import { PageHeader } from "@/components/PageHeader";
-import { SectionHeading } from "@/components/SectionHeading";
-import { ArrowLink } from "@/components/ArrowLink";
+import { PageHero } from "@/components/PageHero";
+import { SectionIntro } from "@/components/SectionIntro";
 import { PendingBadge } from "@/components/PendingBadge";
+import { PortraitSlot } from "@/components/PortraitSlot";
+import { Timeline } from "@/components/Timeline";
 import { JsonLd } from "@/components/JsonLd";
+import { SocialIcon } from "@/components/SocialIcon";
+import { ButtonLink } from "@/components/ButtonLink";
+import { NigeriaMap } from "@/components/visuals/NigeriaMap";
+import { IntersectionDiagram } from "@/components/visuals/IntersectionDiagram";
 import { bio, pendingBioFacts } from "@/content/bio";
-import { socialProfiles } from "@/content/site";
-import { getProjects } from "@/lib/content";
-import { visible } from "@/lib/visibility";
-import { categoryLabels } from "@/content/projects";
+import { portrait, socialProfiles } from "@/content/site";
+import { siteMode, visible } from "@/lib/visibility";
 import { breadcrumbJsonLd, pageMetadata, personJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,88 +22,136 @@ export const metadata = pageMetadata({
 });
 
 export default function AboutPage() {
-  const timeline = getProjects().sort((a, b) => a.year - b.year);
   const facts = visible(pendingBioFacts);
+  const showPortraitSlot = Boolean(portrait) || siteMode() !== "production";
 
   return (
     <>
       <JsonLd data={personJsonLd()} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
-      <PageHeader eyebrow="About" title="Practical systems for people and institutions">
-        {bio.short}
-      </PageHeader>
 
-      <Container className="py-20">
-        <SectionHeading index="01" eyebrow="Biography" title="The story so far" />
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="prose-editorial md:col-span-7 md:col-start-4">
+      <PageHero
+        eyebrow="About Paul"
+        title={
+          <>
+            Practical systems for people <em className="text-gold-lite">and institutions.</em>
+          </>
+        }
+        aside={
+          showPortraitSlot ? (
+            <PortraitSlot priority sizes="(min-width: 1024px) 36vw, 90vw" className="aspect-[4/5] w-full" />
+          ) : (
+            <NigeriaMap tone="dark" highlight={["lagos", "abuja", "jigawa"]} label="Map of Nigeria marking Lagos, Abuja and Jigawa State" className="w-full" />
+          )
+        }
+      >
+        {bio.short}
+      </PageHero>
+
+      {/* Biography */}
+      <section aria-labelledby="bio" className="section">
+        <Container className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">Biography</p>
+            <h2 id="bio" className="sr-only">
+              Biography
+            </h2>
+            <p className="headline mt-8 text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)] italic leading-tight text-forest-700 lg:sticky lg:top-28">{bio.thesis}</p>
+          </div>
+          <div className="prose-editorial dropcap lg:col-span-7 lg:col-start-6">
             {bio.extended.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
 
-      <Container className="py-12">
-        <SectionHeading index="02" eyebrow="Timeline" title="Documented milestones" />
-        <ol className="relative ml-2 border-l border-gold-line md:ml-[25%]">
-          {timeline.map((p) => (
-            <li key={p.slug} className="relative mb-10 pl-8 last:mb-0">
-              <span aria-hidden="true" className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-gold-line" />
-              <p className="text-sm font-semibold tabular-nums text-gold">{p.period}</p>
-              <h3 className="mt-1 font-serif text-2xl">{p.title}</h3>
-              <p className="mt-1 text-sm text-ink-muted">
-                {categoryLabels[p.category]} · {p.organisation}
-              </p>
-              <p className="mt-3">
-                <ArrowLink href={`/work/${p.slug}`}>Case study</ArrowLink>
-              </p>
-            </li>
-          ))}
-        </ol>
-      </Container>
+      {/* How it connects */}
+      <section aria-labelledby="connects" className="bg-paper py-20 lg:py-28">
+        <Container className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <IntersectionDiagram className="mx-auto w-full max-w-md" />
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="eyebrow">How it connects</p>
+            <h2 id="connects" className="headline mt-6 text-[length:var(--text-h2)]">
+              Four fields, one practical question.
+            </h2>
+            <p className="lead mt-6 text-ink-soft">
+              Banking, software, governance and community work look like separate careers. In Paul&apos;s work they meet at the same point: making something reliable enough that people can depend on it.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Timeline */}
+      <section aria-labelledby="milestones" className="on-dark section bg-forest-900 text-ivory">
+        <Container>
+          <SectionIntro dark eyebrow="Milestones" title="Documented milestones." id="milestones">
+            Only dated, sourced events appear here. Roles and outcomes still being confirmed are marked on each case study.
+          </SectionIntro>
+          <Timeline dark />
+        </Container>
+      </section>
 
       {facts.length > 0 && (
-        <Container className="py-12">
-          <SectionHeading index="03" eyebrow="Background" title="Education and roles" />
-          <dl className="grid gap-6 md:ml-[25%] md:grid-cols-2">
-            {facts.map((f) => (
-              <div key={f.label} className="border-t border-rule pt-4">
-                <dt className="flex items-center gap-3 text-sm font-semibold">
-                  {f.label} <PendingBadge approval={f.approval} />
-                </dt>
-                <dd className="mt-2 text-ink-muted">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
+        <section aria-labelledby="background" className="section">
+          <Container>
+            <SectionIntro eyebrow="Background" title="Education and roles." id="background" />
+            <dl className="grid gap-8 md:grid-cols-2 lg:ml-[25%]">
+              {facts.map((f) => (
+                <div key={f.label} className="border-t-2 border-forest-700 pt-5">
+                  <dt className="flex flex-wrap items-center gap-3 font-semibold">
+                    {f.label} <PendingBadge approval={f.approval} />
+                  </dt>
+                  <dd className="headline mt-3 text-2xl">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </section>
       )}
 
-      <Container className="py-12">
-        <SectionHeading index={facts.length ? "04" : "03"} eyebrow="For media and organisers" title="Biographies to use" />
-        <div className="grid gap-8 md:ml-[25%] md:grid-cols-2">
-          <figure className="border border-rule bg-surface p-6">
-            <figcaption className="eyebrow mb-3">Short biography</figcaption>
-            <p className="leading-relaxed">{bio.short}</p>
-          </figure>
-          <figure className="border border-rule bg-surface p-6">
-            <figcaption className="eyebrow mb-3">Media biography</figcaption>
-            <p className="leading-relaxed">{bio.media}</p>
-          </figure>
-        </div>
-        <p className="mt-8 md:ml-[25%]">
-          Verified profiles:{" "}
-          {socialProfiles.map((s, i) => (
-            <span key={s.platform}>
-              <a href={s.url} rel="me noopener noreferrer" target="_blank" className="underline underline-offset-2">
-                {s.platform}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              {i < socialProfiles.length - 1 ? ", " : "."}
-            </span>
-          ))}
-        </p>
-      </Container>
+      {/* Media */}
+      <section aria-labelledby="media" className="section bg-paper">
+        <Container>
+          <SectionIntro eyebrow="For media and organisers" title="Biographies to use." id="media">
+            Ready to copy for event programmes, articles and introductions.
+          </SectionIntro>
+          <div className="grid gap-8 lg:ml-[25%] lg:grid-cols-2">
+            <figure className="flex flex-col bg-ivory p-8">
+              <figcaption className="eyebrow mb-5">Short · {bio.short.split(" ").length} words</figcaption>
+              <p className="headline text-xl leading-relaxed">{bio.short}</p>
+            </figure>
+            <figure className="flex flex-col bg-forest-900 p-8 text-ivory">
+              <figcaption className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-lite">Media · {bio.media.split(" ").length} words</figcaption>
+              <p className="headline text-xl leading-relaxed">{bio.media}</p>
+            </figure>
+          </div>
+          <div className="mt-16 lg:ml-[25%]">
+            <h3 className="eyebrow mb-6">Verified profiles</h3>
+            <ul className="flex flex-wrap gap-4">
+              {socialProfiles.map((s) => (
+                <li key={s.platform}>
+                  <a href={s.url} rel="me noopener noreferrer" target="_blank" className="group flex min-h-14 items-center gap-4 rounded-full border border-rule bg-ivory py-2 pl-2 pr-6 hover:border-forest-700">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-700 text-ivory">
+                      <SocialIcon platform={s.platform} className="h-4 w-4" />
+                    </span>
+                    <span>
+                      <span className="block font-semibold">{s.platform}</span>
+                      <span className="block text-sm text-ink-soft">{s.handle}</span>
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-16 lg:ml-[25%]">
+            <ButtonLink href="/contact">Get in touch</ButtonLink>
+          </p>
+        </Container>
+      </section>
     </>
   );
 }

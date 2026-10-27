@@ -72,10 +72,10 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
     }
   }
 
-  const field = "mt-1 block w-full min-h-11 border bg-surface px-3 py-2 text-base text-ink aria-[invalid=true]:border-[#9b2c2c]";
+  const field = "mt-2 block w-full min-h-12 rounded-sm border bg-ivory px-4 py-3 text-base text-ink aria-[invalid=true]:border-[#9b2c2c] focus:border-forest-700";
   const errorText = (name: keyof FieldErrors) =>
     errors[name] ? (
-      <p id={`${name}-error`} className="mt-1 text-sm font-medium text-[#9b2c2c] dark:text-[#f2a7a7]">
+      <p id={`${name}-error`} className="mt-1 text-sm font-medium text-[#9b2c2c]">
         {errors[name]}
       </p>
     ) : null;
@@ -94,7 +94,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
         tabIndex={-1}
         role={positive ? "status" : "alert"}
         aria-live={positive ? "polite" : "assertive"}
-        className={showStatus ? `border-l-4 p-4 ${positive ? "border-forest bg-surface" : "border-[#9b2c2c] bg-surface"}` : "sr-only"}
+        className={showStatus ? `border-l-4 p-4 ${positive ? "border-forest-700 bg-ivory" : "border-[#9b2c2c] bg-ivory"}` : "sr-only"}
       >
         {showStatus && (
           <p>
@@ -122,7 +122,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block text-sm font-medium">
-          Organisation <span className="font-normal text-ink-muted">(optional)</span>
+          Organisation <span className="font-normal text-ink-soft">(optional)</span>
           <input name="organisation" type="text" autoComplete="organization" maxLength={150} className={`${field} border-rule`} {...a11y("organisation")} />
           {errorText("organisation")}
         </label>
@@ -144,7 +144,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
       <label className="block text-sm font-medium">
         Message <span aria-hidden="true">*</span>
         <textarea name="message" required rows={7} maxLength={5000} className={`${field} border-rule`} {...a11y("message", "message-hint")} />
-        <span id="message-hint" className="mt-1 block text-sm font-normal text-ink-muted">
+        <span id="message-hint" className="mt-1 block text-sm font-normal text-ink-soft">
           At least 20 characters. Please don&apos;t include confidential or financial information.
         </span>
         {errorText("message")}
@@ -161,7 +161,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
 
       <div>
         <label className="flex items-start gap-3 text-sm">
-          <input name="consent" type="checkbox" value="yes" required className="mt-0.5 h-5 w-5 accent-[var(--color-forest)]" {...a11y("consent")} />
+          <input name="consent" type="checkbox" value="yes" required className="mt-0.5 h-5 w-5 accent-[var(--forest-700)]" {...a11y("consent")} />
           <span>
             I have read the{" "}
             <Link href="/privacy" className="underline underline-offset-2">
@@ -173,14 +173,14 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
         {errorText("consent")}
       </div>
 
-      <p className="text-sm text-ink-muted">
+      <p className="text-sm text-ink-soft">
         <span aria-hidden="true">*</span> Required fields
       </p>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex min-h-11 items-center justify-center bg-forest px-8 py-3 text-sm font-semibold tracking-wide text-on-forest transition-colors hover:bg-forest-soft disabled:opacity-70"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest-700 px-9 py-3 font-semibold tracking-wide text-ivory transition-colors hover:bg-forest-900 disabled:opacity-70"
       >
         {status === "submitting" ? "Sending…" : "Send message"}
       </button>

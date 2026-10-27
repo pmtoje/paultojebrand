@@ -23,6 +23,12 @@ These are only the questions whose answers change what the site can say. Answer 
 11. **Faith and values.** Do you want faith or other personal values mentioned? Nothing is stated now.
 12. **Medium bio.** Is the "part-time digital marketer, content writer and blogger" bio (brainastro.com) yours?
 
+## Redesign (round 2)
+
+18. **How should your GOSA role be described?** The commit history shows the system was built with AI assistance (Claude Code) under your account. The site currently says "Product owner. AI-assisted build." Would you prefer different wording, for example naming the people you worked with at the cooperative?
+19. **Photographs.** No photograph of you could be accessed: social platforms are blocked from the build environment and your GitHub avatar is a default pattern. Please send **one landscape and one portrait-orientation professional photo** you own the rights to (2400px or larger), plus any approved photos from the Bordo project or agency banking fieldwork. A photo of people other than you also needs their consent. Drop them in `public/images/paul/` and set `portrait` in `content/site.ts`.
+20. **GOSA logo.** The cooperative's logo is in the repository (`public/images/gosa-logo.jpeg`) but is **not used** without the cooperative's permission. Do you have it?
+
 ## Practical
 
 13. **Portrait.** Please send a professional portrait you own the rights to. The layout works without one.

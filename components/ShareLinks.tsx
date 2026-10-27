@@ -17,7 +17,7 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
               href={l.href}
               target={l.name === "Email" ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center border border-rule px-4 text-sm hover:border-forest hover:text-forest"
+              className="inline-flex min-h-11 items-center rounded-full border border-rule px-5 text-sm font-medium hover:border-forest-700 hover:text-forest-700"
             >
               {l.name}
               <span className="sr-only">: share this page{l.name === "Email" ? "" : " (opens in a new tab)"}</span>

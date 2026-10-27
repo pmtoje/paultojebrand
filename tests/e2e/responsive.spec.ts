@@ -9,7 +9,7 @@ test("no horizontal overflow and fonts load", async ({ page }) => {
   }
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check('16px "Newsreader"') || [...document.fonts].some((f) => f.status === "loaded"))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('16px "Fraunces"') || [...document.fonts].some((f) => f.status === "loaded"))).toBe(true);
 });
 
 test("layout is stable after load (CLS)", async ({ page }) => {
@@ -31,7 +31,7 @@ test("reduced motion disables animation", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await page.goto("http://localhost:3200/");
-  const duration = await page.locator(".fade-in").first().evaluate((el) => getComputedStyle(el).animationDuration);
+  const duration = await page.locator(".reveal").first().evaluate((el) => getComputedStyle(el).animationDuration);
   expect(parseFloat(duration)).toBeLessThan(0.01);
   await ctx.close();
 });

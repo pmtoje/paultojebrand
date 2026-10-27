@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
-import { PageHeader } from "@/components/PageHeader";
+import { PageHero } from "@/components/PageHero";
 import { WritingCard } from "@/components/WritingCard";
 import { ArrowLink } from "@/components/ArrowLink";
 import { getWriting, writingCategories } from "@/lib/writing";
@@ -27,12 +27,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!label || entries.length === 0) notFound();
   return (
     <>
-      <PageHeader eyebrow="Writing · Category" title={label} />
-      <Container className="py-16">
+      <PageHero eyebrow="Writing · Category" title={label} />
+      <Container className="py-16 lg:py-24">
         <ul>
-          {entries.map((e) => <li key={e.slug}><WritingCard entry={e} headingLevel="h2" /></li>)}
+          {entries.map((e) => <li key={e.slug}><WritingCard entry={e} headingLevel="h2" layout="row" /></li>)}
         </ul>
-        <p className="mt-10"><ArrowLink href="/writing">All writing</ArrowLink></p>
+        <p className="mt-12"><ArrowLink href="/writing" className="text-forest-700">All writing</ArrowLink></p>
       </Container>
     </>
   );

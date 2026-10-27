@@ -55,6 +55,43 @@ test.describe("every public route", () => {
   });
 });
 
+test.describe("imagery", () => {
+  test("every image on every route loads, has alt text, and screenshots are labelled fictional", async ({ page }) => {
+    test.setTimeout(120_000); // scrolls through all 15 routes to load lazy images
+    for (const route of allRoutes) {
+      await page.goto(route);
+      // Scroll so lazy images load.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+      });
+      await page.waitForLoadState("networkidle");
+      const imgs = await page.locator("img").evaluateAll((els) =>
+        els.map((e) => ({ src: (e as HTMLImageElement).currentSrc, ok: (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0, alt: e.getAttribute("alt") })),
+      );
+      for (const img of imgs) {
+        expect(img.ok, `${route} ${img.src}`).toBe(true);
+        expect(img.alt?.length, `${route} ${img.src} alt`).toBeGreaterThan(10);
+      }
+    }
+    await page.goto("/work/gosa-cooperative-operating-system");
+    const captions = await page.locator("#gallery figcaption").allTextContents();
+    expect(captions.length).toBeGreaterThanOrEqual(6);
+    for (const c of captions) expect(c).toContain("fictional");
+  });
+
+  test("homepage hero shows real work imagery above the fold", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const hero = page.locator("section[aria-labelledby='hero-title']");
+    const img = hero.locator("img").first();
+    await expect(img).toBeVisible();
+    const box = await img.boundingBox();
+    expect(box!.y).toBeLessThan(900);
+    expect(box!.width).toBeGreaterThan(400);
+    await expect(hero.getByRole("link", { name: "Explore my work" })).toBeInViewport();
+  });
+});
+
 test.describe("content rules", () => {
   test("only confirmed social profiles are linked", async ({ page }) => {
     await page.goto("/");
@@ -81,6 +118,8 @@ test.describe("content rules", () => {
     await page.goto("/ventures");
     await expect(page.getByRole("heading", { name: "DKTA" })).toBeVisible();
     await expect(page.getByText("Awaiting confirmation").first()).toBeVisible();
+    await page.goto("/about");
+    await expect(page.getByText("An approved portrait of Paul goes here")).toBeVisible();
     const robots = await page.locator('meta[name="robots"]').getAttribute("content");
     expect(robots).toContain("noindex");
   });

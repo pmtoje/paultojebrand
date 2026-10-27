@@ -18,7 +18,7 @@ export function WritingExplorer({ entries, categories }: { entries: WritingEntry
 
   return (
     <div>
-      <div className="mb-8 grid gap-4 sm:grid-cols-3" role="search">
+      <div className="mb-10 grid gap-4 rounded-sm bg-paper p-6 sm:grid-cols-3" role="search">
         <label className="text-sm font-medium sm:col-span-2">
           Search writing
           <input
@@ -26,7 +26,7 @@ export function WritingExplorer({ entries, categories }: { entries: WritingEntry
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Title, topic or tag"
-            className="mt-1 block min-h-11 w-full border border-rule bg-surface px-3 text-base text-ink placeholder:text-ink-muted"
+            className="mt-2 block min-h-12 w-full rounded-sm border border-rule bg-ivory px-3 text-base text-ink placeholder:text-ink-soft"
           />
         </label>
         <label className="text-sm font-medium">
@@ -34,7 +34,7 @@ export function WritingExplorer({ entries, categories }: { entries: WritingEntry
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as WritingCategory | "all")}
-            className="mt-1 block min-h-11 w-full border border-rule bg-surface px-3 text-base text-ink"
+            className="mt-2 block min-h-12 w-full rounded-sm border border-rule bg-ivory px-3 text-base text-ink"
           >
             <option value="all">All categories</option>
             {used.map((c) => (
@@ -45,19 +45,19 @@ export function WritingExplorer({ entries, categories }: { entries: WritingEntry
           </select>
         </label>
       </div>
-      <p role="status" aria-live="polite" className="mb-2 text-sm text-ink-muted">
+      <p role="status" aria-live="polite" className="mb-2 text-sm text-ink-soft">
         {results.length} {results.length === 1 ? "piece" : "pieces"}
       </p>
       {results.length ? (
         <ul>
           {results.map((e) => (
             <li key={e.slug}>
-              <WritingCard entry={e} headingLevel="h2" />
+              <WritingCard entry={e} headingLevel="h2" layout="row" />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="border border-dashed border-rule p-8 text-center text-ink-muted">Nothing matches that search.</p>
+        <p className="border border-dashed border-rule p-8 text-center text-ink-soft">Nothing matches that search.</p>
       )}
     </div>
   );

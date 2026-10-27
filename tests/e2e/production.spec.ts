@@ -18,6 +18,8 @@ test.describe("production mode", () => {
     await expect(page.getByText("This page is being written with Paul.")).toBeVisible();
     await page.goto("/about");
     await expect(page.getByText("Nexford")).toHaveCount(0);
+    await expect(page.getByText("Preview only")).toHaveCount(0);
+    await expect(page.getByRole("img", { name: /Map of Nigeria/ })).toBeVisible();
   });
 
   test("is indexable with sitemap and robots", async ({ page, request }) => {
@@ -47,6 +49,17 @@ test.describe("production mode", () => {
     });
     expect(res.status()).toBe(503);
     expect((await res.json()).outcome).toBe("unavailable");
+  });
+
+  test("case studies and articles have their own share images", async ({ page, request }) => {
+    for (const route of ["/work/gosa-cooperative-operating-system", "/writing/the-politics-of-the-corporate-world"]) {
+      await page.goto(route);
+      const og = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+      expect(og).toContain(`${route}/opengraph-image`);
+      const res = await request.get(new URL(og!).pathname + new URL(og!).search);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["content-type"]).toBe("image/png");
+    }
   });
 
   test("Open Graph image renders", async ({ request }) => {

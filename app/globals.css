@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+:root {
+  --color-ground: #f7f3ea;      /* warm ivory */
+  --color-surface: #fffdf8;
+  --color-ink: #22242a;         /* charcoal */
+  --color-ink-muted: #565a61;
+  --color-rule: #ddd5c4;
+  --color-forest: #1f3a2e;      /* deep forest green */
+  --color-forest-soft: #2c4f3f;
+  --color-on-forest: #f7f3ea;
+  --color-panel: #1f3a2e;
+  --color-on-panel: #f7f3ea;
+  --color-gold: #7a5e28;        /* muted gold, darkened to meet AA on ivory */
+  --color-gold-line: #a8874a;
+  --color-focus: #1f3a2e;
+  --color-pending-bg: #f3e9d2;
+  --color-pending-ink: #5c4718;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #121a16;
+    --color-surface: #18221d;
+    --color-ink: #ece6d9;
+    --color-ink-muted: #b4ad9f;
+    --color-rule: #2f3b34;
+    --color-forest: #9cc2ad;
+    --color-forest-soft: #b8d6c6;
+    --color-on-forest: #121a16;
+    --color-panel: #1d3328;
+    --color-on-panel: #ece6d9;
+    --color-gold: #d1b47a;
+    --color-gold-line: #a8874a;
+    --color-focus: #d1b47a;
+    --color-pending-bg: #3a2f17;
+    --color-pending-ink: #f0dcae;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--color-ground);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-rule: var(--color-rule);
+  --color-forest: var(--color-forest);
+  --color-forest-soft: var(--color-forest-soft);
+  --color-on-forest: var(--color-on-forest);
+  --color-panel: var(--color-panel);
+  --color-on-panel: var(--color-on-panel);
+  --color-gold: var(--color-gold);
+  --color-gold-line: var(--color-gold-line);
+  --color-pending-bg: var(--color-pending-bg);
+  --color-pending-ink: var(--color-pending-ink);
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-ground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--color-forest);
+  color: var(--color-on-forest);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Editorial primitives ---------- */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+.prose-editorial {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.prose-editorial p + p { margin-top: 1.1em; }
+.prose-editorial a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-gold-line); }
+.prose-editorial h2 { font-size: 1.6rem; margin: 2em 0 0.6em; line-height: 1.2; }
+.prose-editorial ul { list-style: disc; padding-left: 1.25em; margin: 1em 0; }
+.prose-editorial blockquote { border-left: 2px solid var(--color-gold-line); padding-left: 1em; font-style: italic; }
+
+/* Secondary content only; never on the LCP element. */
+.fade-in {
+  animation: fade-in 0.7s ease 0.1s both;
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

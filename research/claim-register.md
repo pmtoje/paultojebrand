@@ -1,0 +1,38 @@
+# Claim Register
+
+Status key:
+
+- **VERIFIED:** supported by reliable evidence.
+- **FIRST-PERSON:** supplied by Paul and not independently corroborated.
+- **NEEDS CONFIRMATION:** unresolved.
+- **EXCLUDED:** not published.
+
+The "On site" column shows how each claim is handled in production mode (`SITE_MODE=production`). Content marked `pending` in `content/` only appears in preview mode and always carries a visible "Awaiting confirmation" label.
+
+| # | Claim | Status | Evidence | On site |
+|---|---|---|---|---|
+| C1 | Paul Toje is a Nigerian professional | FIRST-PERSON | Brief; S8 | Yes |
+| C2 | Works or worked at Sterling Bank Plc | FIRST-PERSON + weak corroboration | Brief (from LinkedIn S1); S8 aggregator | Yes, worded as "has worked in agency banking with Sterling Bank's non-interest banking business". No current-employment claim. |
+| C3 | Job title "Product Manager, Agency Banking, Sterling Alternative Finance" | NEEDS CONFIRMATION | S8 only (aggregator) | No. Held as pending. |
+| C4 | Agency banking network development project starting Nov 2017, with Sterling Alternative Finance | FIRST-PERSON | Brief (from LinkedIn S1) | Yes, as an employer project. Scope and outcomes are marked "to be confirmed". |
+| C5 | Measurable outcomes of the agency network (agents, locations, volumes) | NEEDS CONFIRMATION | None | No. Nothing is published until Paul supplies figures that can be disclosed. |
+| C6 | Sterling Alternative Finance became The Alternative Bank Ltd (CBN approval 26 Jun 2023) | VERIFIED (context) | S9 | Yes, as background context only |
+| C7 | Bordo Village (Jigawa) rural project, Aug 2021, in conjunction with HelpMum | FIRST-PERSON | Brief (from LinkedIn S1). No public corroboration found (S13). | Yes, as a community initiative. Role and outcomes are marked "to be confirmed". |
+| C8 | HelpMum's broader achievements (awards, kits, international expansion) | EXCLUDED from attribution | S13 | Never attributed to Paul. HelpMum is described neutrally as a partner organisation. |
+| C9 | The Nigeria Health Watch story about Bordo women buying a vehicle | EXCLUDED from attribution | S12 does not mention Paul or HelpMum | Not linked to Paul anywhere |
+| C10 | Wrote "Innovation: The Key to Nigeria's Development", Medium, 18 Feb 2023 | VERIFIED (authorship via own account) | S2, brief | Yes. Title, date and link only. No summary, because the text could not be read. |
+| C11 | Wrote "The politics of the corporate world.", Medium, 3 Mar 2023 | VERIFIED (own account; date from snippet) | S3 | Yes. Title, date and link, with a one-line topic description taken from the indexed summary. |
+| C12 | May 2020 Medium post reproducing a third-party religious critique | EXCLUDED | S5 | Not published. It is a repost on a sensitive subject and gives no basis for stating Paul's beliefs. |
+| C13 | Built a digital operating system for the GOSA Lagos Branch Alumni Cooperative Society | VERIFIED (public repo on own account) | S6, S7 | Yes, as a featured case study, described as "ready for staging/UAT, not production", as the README states. The live URL is not linked. |
+| C14 | GOSA means Gindiri Old Students/Boys Association | NEEDS CONFIRMATION | S8 (Boys' Secondary School Gindiri) + S14 suggest it | No. The acronym is not expanded on the site. |
+| C15 | Paul's role for GOSA (member, volunteer, commissioned) | NEEDS CONFIRMATION | — | Shown as "Designer and builder (public repository)" only |
+| C16 | Education: Plateau State University (bachelor's), Nexford University (MBA), Boys' Secondary School Gindiri | NEEDS CONFIRMATION | S8 only | No. Held as pending. |
+| C17 | Earlier roles: news reporter, class tutor, fashion designer (Golden Hands Designs) | NEEDS CONFIRMATION | S8 only | No |
+| C18 | Founder of DKTA (technology consultancy) | FIRST-PERSON (brief describes it as a research lead) | None public | Pending only (preview) |
+| C19 | ALTBOX / Altphones distribution concept | FIRST-PERSON | None public | Pending only, labelled "Concept" |
+| C20 | StitchWorks Collective, garment Common Facility Center in Jos | FIRST-PERSON | None public | Pending only, labelled "Proposed" |
+| C21 | Wakeel agency banking work | FIRST-PERSON | None public | Pending only |
+| C22 | Values: faith, purpose, service, etc. | EXCLUDED until approved | No first-person public evidence (C12 is a repost) | Not stated as beliefs. The Principles page uses working principles drawn from documented work, marked pending approval. |
+| C23 | Medium bio "part-time digital marketer, content writer, blogger" (brainastro.com) | NEEDS CONFIRMATION | S4 (disputed) | No |
+| C24 | Any follower counts, team sizes, revenue or customer numbers | EXCLUDED | — | No invented metrics anywhere |
+| C25 | Contact email or phone | EXCLUDED until approved | ZoomInfo shows masked contact details; deliberately not collected | No. Only the contact form and LinkedIn are offered. |

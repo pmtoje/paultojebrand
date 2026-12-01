@@ -15,6 +15,8 @@ const originals = path.join(root, "assets-original", "photography");
 const publicDir = path.join(root, "public", "images");
 const manifestPath = path.join(root, "content", "photography-manifest.json");
 const checkOnly = process.argv.includes("--check");
+// --only=id1,id2 limits processing to those photos (AVIF encoding of 12MP originals is slow).
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const files = fs.existsSync(originals) ? fs.readdirSync(originals) : [];
@@ -23,6 +25,7 @@ const find = (name) => name && files.find((f) => f.toLowerCase() === name.toLowe
 let processed = 0;
 const missing = [];
 for (const entry of manifest.photos) {
+  if (only && !only.includes(entry.id)) continue;
   // Match the original filename, or any file named after the photo's id (e.g. paul-professional-portrait-1.jpg).
   const file = find(entry.originalFilename) ?? files.find((f) => path.parse(f).name.toLowerCase() === entry.id);
   if (!file) {

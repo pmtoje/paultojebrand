@@ -493,7 +493,8 @@
         "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
       ],
       "derivatives": null,
-      "notes": "Candidate for the homepage hero; the best approved one wins."
+      "notes": "Candidate for the homepage hero; the best approved one wins.",
+      "heroCandidate": true
     },
     {
       "id": "paul-professional-portrait-2",
@@ -526,7 +527,8 @@
         "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
       ],
       "derivatives": null,
-      "notes": "Candidate for the homepage hero; the best approved one wins."
+      "notes": "Candidate for the homepage hero; the best approved one wins.",
+      "heroCandidate": true
     },
     {
       "id": "paul-professional-portrait-3",
@@ -559,7 +561,8 @@
         "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
       ],
       "derivatives": null,
-      "notes": "Candidate for the homepage hero; the best approved one wins."
+      "notes": "Candidate for the homepage hero; the best approved one wins.",
+      "heroCandidate": true
     },
     {
       "id": "paul-professional-portrait-4",
@@ -592,7 +595,447 @@
         "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
       ],
       "derivatives": null,
-      "notes": "Candidate for the homepage hero; the best approved one wins."
+      "notes": "Candidate for the homepage hero; the best approved one wins.",
+      "heroCandidate": true
+    },
+    {
+      "id": "paul-forest-kaftan",
+      "originalFilename": "20220220_091420.jpg",
+      "optimisedFilename": "paul-forest-kaftan",
+      "editorialCategory": "Full-length portrait in a green kaftan",
+      "category": "portraits",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje smiling, standing full-length in a forest-green kaftan on a porch with potted palms",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": "2022-02-20",
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 20%",
+        "mobile": "50% 18%"
+      },
+      "featured": false,
+      "pages": [
+        "/",
+        "/about",
+        "/speaking"
+      ],
+      "priority": 11,
+      "crop": null,
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/portraits/paul-forest-kaftan",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-forest-kaftan-thumb.webp",
+        "social": "/images/_review/social/paul-forest-kaftan-1200x630.jpg"
+      },
+      "notes": "Strongest full-length portrait in the folder; its green echoes the brand palette. Candidate hero or press photo. Date from filename.",
+      "heroCandidate": true
+    },
+    {
+      "id": "paul-office-candid-2",
+      "originalFilename": "IMG_0280.HEIC",
+      "optimisedFilename": "paul-office-candid-2",
+      "editorialCategory": "Natural professional portrait (companion)",
+      "category": "portraits",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje mid-conversation in a grey button-down shirt, in an office",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "45% 30%",
+        "mobile": "45% 28%"
+      },
+      "featured": false,
+      "pages": [
+        "/speaking",
+        "/about"
+      ],
+      "priority": 12,
+      "crop": null,
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/portraits/paul-office-candid-2",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-office-candid-2-thumb.webp",
+        "social": "/images/_review/social/paul-office-candid-2-1200x630.jpg"
+      },
+      "notes": "Taken moments before IMG_0281. Tighter framing; useful as a second press portrait."
+    },
+    {
+      "id": "paul-white-kaftan",
+      "originalFilename": "20211003_094839.jpg",
+      "optimisedFilename": "paul-white-kaftan",
+      "editorialCategory": "Portrait in a white kaftan and patterned cap",
+      "category": "culture",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje in a white kaftan, a patterned cap and clear glasses, standing against a dark wall",
+      "caption": "Against the dark.",
+      "confirmedDate": null,
+      "dateToVerify": "2021-10-03",
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 22%",
+        "mobile": "50% 20%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work"
+      ],
+      "priority": 13,
+      "crop": null,
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/culture/paul-white-kaftan",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-white-kaftan-thumb.webp",
+        "social": "/images/_review/social/paul-white-kaftan-1200x630.jpg"
+      },
+      "notes": "Striking editorial contrast. Paul may describe the attire in his own words."
+    },
+    {
+      "id": "paul-black-agbada",
+      "originalFilename": "20211218_125617.jpg",
+      "optimisedFilename": "paul-black-agbada",
+      "editorialCategory": "Black agbada with gold cap",
+      "category": "culture",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje in a black embroidered agbada, a gold cap and sunglasses, in a sunlit courtyard",
+      "caption": "Dressed for the occasion.",
+      "confirmedDate": null,
+      "dateToVerify": "2021-12-18",
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "48% 25%",
+        "mobile": "48% 22%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work"
+      ],
+      "priority": 14,
+      "crop": null,
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/culture/paul-black-agbada",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-black-agbada-thumb.webp",
+        "social": "/images/_review/social/paul-black-agbada-1200x630.jpg"
+      },
+      "notes": "Parked cars behind him have covered number plates."
+    },
+    {
+      "id": "paul-celebration",
+      "originalFilename": "IMG_3568.JPG",
+      "optimisedFilename": "paul-celebration",
+      "editorialCategory": "Celebration in white agbada",
+      "category": "culture",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 810,
+      "height": 870,
+      "alt": "Paul Toje smiling at a celebration, in a white agbada and a gold velvet cap",
+      "caption": "At a celebration.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "45% 35%",
+        "mobile": "45% 35%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work"
+      ],
+      "priority": 15,
+      "crop": {
+        "left": 60,
+        "top": 0,
+        "width": 810,
+        "height": 870
+      },
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/culture/paul-celebration",
+        "widths": [
+          480,
+          768
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-celebration-thumb.webp",
+        "social": "/images/_review/social/paul-celebration-1200x630.jpg"
+      },
+      "notes": "Cropped to remove another guest and a screenshot bar. Occasion not named until Paul confirms."
+    },
+    {
+      "id": "paul-lounge",
+      "originalFilename": "IMG_2355.HEIC",
+      "optimisedFilename": "paul-lounge",
+      "editorialCategory": "Seated portrait in a lounge",
+      "category": "lifestyle",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 2580,
+      "height": 4032,
+      "alt": "Paul Toje seated cross-legged in a curved armchair, in a white shirt and jeans",
+      "caption": "A pause between things.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "45% 35%",
+        "mobile": "45% 30%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work"
+      ],
+      "priority": 16,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 2580,
+        "height": 4032
+      },
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/lifestyle/paul-lounge",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-lounge-thumb.webp",
+        "social": "/images/_review/social/paul-lounge-1200x630.jpg"
+      },
+      "notes": "Cropped on the right to remove a branded retail shelf."
+    },
+    {
+      "id": "paul-travel",
+      "originalFilename": "IMG_3190.HEIC",
+      "optimisedFilename": "paul-travel",
+      "editorialCategory": "At the airport",
+      "category": "lifestyle",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 3024,
+      "height": 2532,
+      "alt": "Paul Toje smiling in a navy kaftan in an airport departure hall",
+      "caption": "On the move.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "45% 25%",
+        "mobile": "45% 22%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work"
+      ],
+      "priority": 17,
+      "crop": {
+        "left": 0,
+        "top": 1500,
+        "width": 3024,
+        "height": 2532
+      },
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/lifestyle/paul-travel",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-travel-thumb.webp",
+        "social": "/images/_review/social/paul-travel-1200x630.jpg"
+      },
+      "notes": "Cropped to remove an advertising billboard with a phone number and email address. Destination not stated."
+    },
+    {
+      "id": "paul-poolside",
+      "originalFilename": "IMG_0444.HEIC",
+      "optimisedFilename": "paul-poolside",
+      "editorialCategory": "Poolside, looking away",
+      "category": "lifestyle",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 3024,
+      "height": 3600,
+      "alt": "Paul Toje in a cap worn backwards, seated by a pool and looking into the distance",
+      "caption": "Thinking time.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "40% 25%",
+        "mobile": "40% 22%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work"
+      ],
+      "priority": 18,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 3024,
+        "height": 3600
+      },
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/lifestyle/paul-poolside",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-poolside-thumb.webp",
+        "social": "/images/_review/social/paul-poolside-1200x630.jpg"
+      },
+      "notes": "Cropped at the bottom to remove a sportswear logo."
+    },
+    {
+      "id": "paul-2016-monday",
+      "originalFilename": "IMG_1098.PNG",
+      "optimisedFilename": "paul-2016-monday",
+      "editorialCategory": "Archive: Monday morning",
+      "category": "archive",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026 (folder review requested by the owner)",
+      "available": true,
+      "width": 540,
+      "height": 540,
+      "alt": "Paul Toje taking a selfie at a desk in a white shirt and a striped knitted tie",
+      "caption": "“Monday morning. We conquer this week.” Instagram.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "40% 35%",
+        "mobile": "40% 35%"
+      },
+      "featured": false,
+      "pages": [
+        "/",
+        "/about"
+      ],
+      "priority": 19,
+      "crop": {
+        "left": 0,
+        "top": 222,
+        "width": 540,
+        "height": 540
+      },
+      "outstanding": [
+        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/archive/paul-2016-monday",
+        "widths": [
+          480
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-2016-monday-thumb.webp",
+        "social": "/images/_review/social/paul-2016-monday-1200x630.jpg"
+      },
+      "notes": "Screenshot of Paul's own Instagram post (its_paultoje). Date not visible; same phone and interface as the 2016 post. Crop removes the interface and other users' names."
     }
   ]
 }

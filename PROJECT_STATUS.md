@@ -33,7 +33,7 @@
 1. **Review a preview deployment** and approve, edit or reject each item marked "Awaiting confirmation" or "Draft for Paul's approval".
 2. **Domain and contact inbox.** Set `NEXT_PUBLIC_SITE_URL` and the three contact variables, then send a real test message.
 3. **Photo consent.** Four photographs show other identifiable people (the school children, the institutional visit, the group selfie and the shared meal). Each needs consent, or stays unpublished.
-4. **Four professional portraits.** They are mentioned in the brief but not identified or supplied. The hero uses IMG_0281 until they are.
+4. **Approve or reject the nine proposed photos** from the folder review (`research/missing-assets.md`), including the green-kaftan portrait as the new homepage hero. No studio portraits were found. Commissioning a professional shoot would lift the site most.
 5. **Current role and title** (open question 1). The positioning describes Paul's focus without naming a current employer.
 6. **Shared rate limiter** for the contact endpoint on the chosen host.
 
@@ -49,6 +49,7 @@
 | Education and agency-banking title | `content/bio.ts` | Hidden |
 | Photo usage terms | `content/media-kit.ts` | Hidden |
 | Instagram `its_paultoje` (Probable) | `research/social-accounts.md` | Not linked |
+| Nine proposed photos from the folder review | `content/photography-manifest.json` | Preview only. Kept out of the repository. |
 
 ## 4. Decisions made (and why)
 

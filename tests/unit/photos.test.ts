@@ -14,11 +14,17 @@ const ready: PhotoEntry = {
 };
 
 describe("photography manifest", () => {
-  it("lists all ten approved photographs plus four portrait slots, with unique ids", () => {
+  it("lists the ten approved photographs, four portrait slots and nine proposals, with unique ids", () => {
     const originals = ["IMG_0281.HEIC", "20200122_082205.jpg", "IMG-20210304-WA0002.jpg", "IMG_1178.PNG", "IMG_3569.JPG", "IMG_0549.HEIC", "IMG_2946.HEIC", "IMG_1118.JPG", "IMG_5740.JPG", "FB_IMG_1575268132591.jpg"];
-    expect(photos.map((p) => p.originalFilename).filter(Boolean).sort()).toEqual([...originals].sort());
+    const names = photos.map((p) => p.originalFilename);
+    for (const o of originals) expect(names).toContain(o);
     expect(new Set(photos.map((p) => p.id)).size).toBe(photos.length);
-    expect(photos).toHaveLength(14);
+    expect(photos).toHaveLength(23);
+    // Folder-review proposals stay unpublished until Paul approves them.
+    for (const p of photos.filter((x) => x.source.includes("folder review"))) {
+      expect(p.publicationApproval, p.id).toBe("pending");
+      expect(isPublishable(p), p.id).toBe(false);
+    }
   });
 
   it("every entry has alt text, a caption, focal points and a category directory", () => {

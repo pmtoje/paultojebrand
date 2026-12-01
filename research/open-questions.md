@@ -38,7 +38,7 @@ These are only the questions whose answers change what the site can say. Answer 
 
 23. **Draft copy in your voice.** Approve or rewrite "How I think", "What comes next", the Becoming Paul reflection and the Beyond the Work introduction (`content/site.ts` → `draftCopy`).
 24. **Photo consent.** Can the school (children), the institutional visit, the group selfie and the shared meal be published? Whose consent do you have? Can you name the school or programme, the institution and the occasion?
-25. **The four professional portraits.** Which files are they? The Drive folder holds 27 other images, which were not opened.
+25. **Proposed photos.** Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
 26. **Venture candidates.** For Credit360 and ARAF (new in this brief), and Wakeel, ALTBOX/Altphones, DKTA and StitchWorks: what each is, its stage, your role, and what can be public.
 27. **Instagram `its_paultoje`.** Is it yours, and should it be linked? Do you want X or Facebook listed (exact URLs)?
 28. **Beach photo T-shirt.** It shows a church name. Is that fine to publish (see question 11)?

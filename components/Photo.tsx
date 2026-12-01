@@ -58,7 +58,7 @@ export function Photo({ id, aspect, sizes, priority = false, className = "", fra
       <figcaption className="caption mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {plate && <span className="plate-no">{plate}</span>}
         <span>{caption === true ? p.caption : caption}</span>
-        {state === "review" && <PendingBadge approval="pending" label="Awaiting consent" />}
+        {state === "review" && <PendingBadge approval="pending" label={p.thirdPartyConsent === "required" ? "Awaiting consent" : "Proposed · awaiting approval"} />}
       </figcaption>
     );
 

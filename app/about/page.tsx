@@ -196,6 +196,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:ml-[25%]">
+            <Photo id="paul-2016-monday" aspect="1 / 1" sizes="(min-width: 640px) 36vw, 100vw" plate="From the archive" zoom />
             <Photo id="paul-personal-history" aspect="4 / 3" sizes="(min-width: 640px) 36vw, 100vw" plate="Shared experiences" />
           </div>
         </Chapter>

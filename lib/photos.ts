@@ -27,6 +27,8 @@ export interface PhotoEntry {
   outstanding: string[];
   derivatives: { basePath: string; widths: number[]; formats: string[]; thumb: string; social: string } | null;
   notes: string;
+  /** May replace the candid portrait in the homepage hero once approved. */
+  heroCandidate?: boolean;
 }
 
 export const photos = manifest.photos as PhotoEntry[];
@@ -79,10 +81,15 @@ export function anyRenderable(ids: string[], mode: SiteMode = siteMode()): boole
   return ids.some((id) => shouldRender(getPhotoEntry(id), mode));
 }
 
-/** The hero portrait: the best publishable professional portrait, else the candid portrait. */
+/**
+ * The hero portrait: the best hero candidate that can render in this build
+ * (preview shows proposals, labelled; production only approved ones), else the candid portrait.
+ */
 export function heroPortraitId(mode: SiteMode = siteMode()): string {
-  const candidates = photos.filter((p) => p.id.startsWith("paul-professional-portrait-") && photoState(p) !== "missing");
-  const usable = candidates.filter((p) => mode === "preview" || photoState(p) === "ready").sort((a, b) => a.priority - b.priority);
+  const usable = photos
+    .filter((p) => p.heroCandidate && photoState(p) !== "missing")
+    .filter((p) => mode === "preview" || photoState(p) === "ready")
+    .sort((a, b) => a.priority - b.priority);
   return usable[0]?.id ?? "paul-professional-candid";
 }
 

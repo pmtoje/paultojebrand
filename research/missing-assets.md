@@ -10,7 +10,7 @@ Updated 1 December 2026. Source of truth: `content/photography-manifest.json`.
 | Google Photos album (`photos.app.goo.gl/P9TaqiEEAqdDYAb9A`) | **Blocked.** The environment's network policy refuses the host. Not retried or bypassed. |
 | Google Drive folder **"Meeeee"** (owner: Paul's Google account) | **Retrieved** through the authorised Google Drive connector attached to this session. All 10 approved originals were downloaded by file ID, read-only. Nothing in Drive was changed. |
 
-Only the ten files named in the brief were downloaded. The folder holds **27 further images** that are not on the approved list (including a passport photograph). They were not opened, downloaded or used.
+Only the ten files named in the brief were downloaded at first. On 1 December 2026 the owner asked for the rest of the folder to be reviewed. The passport photograph and three WhatsApp screenshots were deliberately **not opened**. The other 23 images were reviewed (see "Folder review" below).
 
 The originals sit in `assets-original/photography/`, which is git-ignored and never served. Several files named `.HEIC` or `.PNG` are actually JPEG data, so the pipeline identifies formats from the file contents. None of the originals carried GPS data. All EXIF and other metadata is stripped from every published derivative, and a unit test confirms this.
 
@@ -28,9 +28,31 @@ The originals sit in `assets-original/photography/`, which is git-ignored and ne
 | Professional group photograph | IMG_1118.JPG | No | Consent of six identifiable colleagues. |
 | Earlier office portrait | IMG_5740.JPG | **Yes** | Optional: the year, so it can sit on the timeline. |
 | Shared meal | FB_IMG_1575268132591.jpg | No | Consent of the two other identifiable people. |
-| Additional professional portraits ×4 | not supplied | No | **Missing.** Paul to say which files they are, or send them. The homepage hero uses IMG_0281 until then. |
+| Additional professional portraits ×4 | not supplied | No | No studio portraits were found in the folder. The green-kaftan portrait (20220220_091420) is proposed as the hero instead. |
 
 **The repository is public.** Derivatives of the four photos awaiting consent are kept in the git-ignored `public/images/_review/`, so they are never committed. The same goes for preview screenshots that show them (`qa/screenshots/preview/`).
+
+## Folder review (1 December 2026)
+
+**Proposed:** nine photos of Paul alone. They are processed and placed in layouts, but stay in the git-ignored `_review/` folder and show only in preview, labelled "Proposed · awaiting approval", until Paul sets `publicationApproval` to `"approved"` and clears `outstanding` in the manifest.
+
+| Proposed photo | Original | Placement | Note |
+|---|---|---|---|
+| Full-length portrait, green kaftan | 20220220_091420.jpg | **Homepage hero candidate**, press photo | Strongest portrait in the folder. A tighter hero crop is advisable. |
+| Candid office portrait (companion) | IMG_0280.HEIC | Press photo | Taken moments before IMG_0281 |
+| White kaftan, patterned cap | 20211003_094839.jpg | Beyond the Work: culture | — |
+| Black agbada, gold cap | 20211218_125617.jpg | Beyond the Work: culture | Number plates behind him are covered |
+| Celebration, white agbada | IMG_3568.JPG | Beyond the Work: culture | Cropped to remove another guest |
+| Seated in a lounge | IMG_2355.HEIC | Beyond the Work: on the move | Cropped to remove a branded shelf |
+| Airport departure hall | IMG_3190.HEIC | Beyond the Work: on the move | Cropped to remove a billboard with a phone number and email |
+| Poolside | IMG_0444.HEIC | Beyond the Work: on the move | Cropped to remove a sportswear logo |
+| Archive: "Monday morning. We conquer this week." | IMG_1098.PNG | About: Becoming Paul | Paul's own Instagram post. The interface and other usernames are cropped away. Date not visible. |
+
+**Not proposed:**
+- Photos with other identifiable people: 20220417_114304 and 114307 (with a child), IMG_4050, IMG_4055, IMG_1679, IMG_1744, FB_IMG_1610315058431, 20210124_100439, FB_IMG_1573151782581, FB_IMG_1573202058426 and FB_IMG_1573202051207. Each would need consent, and the last is a private moment that shouldn't be published.
+- IMG_1109: a duplicate of IMG_5740.
+- IMG_3567: a screenshot of someone else's story, showing their name (and a lower-quality copy of IMG_3568).
+- IMG_5933, 20210701_153032 and 20211101_204302: casual selfies, too low-resolution or weak for the site.
 
 ## To clear a photograph
 

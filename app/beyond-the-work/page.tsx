@@ -13,6 +13,8 @@ export const metadata = pageMetadata({
 });
 
 const ids = ["paul-coffee-portrait", "paul-cultural-portrait", "paul-coastal-reflection", "paul-personal-history", "paul-professional-relationships"];
+const cultureSequence = ["paul-white-kaftan", "paul-black-agbada", "paul-celebration"];
+const onTheMove = ["paul-travel", "paul-lounge", "paul-poolside"];
 
 export default function BeyondPage() {
   const any = hasPhotos(ids);
@@ -63,6 +65,16 @@ export default function BeyondPage() {
             </div>
           </section>
 
+          {hasPhotos(cultureSequence) && (
+            <section aria-label="Culture and identity, continued" className="pb-[clamp(4.5rem,2.5rem+7vw,10rem)]">
+              <div className="wrap grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-12">
+                <Photo id="paul-white-kaftan" aspect="3 / 4" sizes="(min-width: 1024px) 30vw, 50vw" plate="Pl. 02a" className="lg:col-span-4" zoom />
+                <Photo id="paul-black-agbada" aspect="3 / 4" sizes="(min-width: 1024px) 30vw, 50vw" plate="Pl. 02b" className="lg:col-span-4 lg:mt-24" zoom />
+                <Photo id="paul-celebration" aspect="1 / 1" sizes="(min-width: 1024px) 30vw, 100vw" plate="Pl. 02c" className="col-span-2 lg:col-span-4 lg:mt-48" zoom />
+              </div>
+            </section>
+          )}
+
           <section aria-labelledby="perspective" className="section-tight bg-paper">
             <div className="wrap grid items-end gap-12 lg:grid-cols-12">
               <div className="reveal order-2 lg:order-1 lg:col-span-5 lg:pb-20">
@@ -75,6 +87,26 @@ export default function BeyondPage() {
             </div>
           </section>
 
+          {hasPhotos(onTheMove) && (
+            <section aria-labelledby="move" className="section">
+              <div className="wrap">
+                <div className="grid gap-6 lg:grid-cols-12">
+                  <p className="folio lg:col-span-3">On the move</p>
+                  <h2 id="move" className="headline max-w-2xl text-[clamp(1.6rem,1.3rem+1.2vw,2.5rem)] lg:col-span-8">
+                    Departure halls, quiet corners, <em>and the time in between.</em>
+                  </h2>
+                </div>
+                <div className="mt-14 grid gap-6 sm:gap-8 lg:grid-cols-12">
+                  <Photo id="paul-travel" aspect="6 / 5" sizes="(min-width: 1024px) 58vw, 100vw" plate="Pl. 04" className="lg:col-span-7" zoom />
+                  <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:col-span-5">
+                    <Photo id="paul-lounge" aspect="3 / 4" sizes="(min-width: 1024px) 20vw, 50vw" plate="Pl. 05" zoom />
+                    <Photo id="paul-poolside" aspect="3 / 4" sizes="(min-width: 1024px) 20vw, 50vw" plate="Pl. 06" className="mt-16" zoom />
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
           <section aria-labelledby="people" className="section inverse">
             <div className="wrap">
               <p className="folio">People and shared experiences</p>
@@ -82,8 +114,8 @@ export default function BeyondPage() {
                 Nobody builds <em>alone.</em>
               </h2>
               <div className="mt-14 grid gap-8 md:grid-cols-12">
-                <Photo id="paul-personal-history" aspect="4 / 3" sizes="(min-width: 768px) 50vw, 100vw" plate="Pl. 04" className="md:col-span-6" zoom />
-                <Photo id="paul-professional-relationships" aspect="4 / 3" sizes="(min-width: 768px) 42vw, 100vw" plate="Pl. 05" className="md:col-span-5 md:col-start-8 md:mt-24" zoom />
+                <Photo id="paul-personal-history" aspect="4 / 3" sizes="(min-width: 768px) 50vw, 100vw" plate="Pl. 07" className="md:col-span-6" zoom />
+                <Photo id="paul-professional-relationships" aspect="4 / 3" sizes="(min-width: 768px) 42vw, 100vw" plate="Pl. 08" className="md:col-span-5 md:col-start-8 md:mt-24" zoom />
               </div>
               <p className="caption mt-10 max-w-xl">Other people in these photographs are not named, and the photographs publish only with their consent.</p>
             </div>

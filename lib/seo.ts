@@ -3,6 +3,9 @@ import { site, socialProfiles } from "@/content/site";
 import { absoluteUrl, SITE_URL } from "./site-url";
 import { siteMode } from "./visibility";
 
+/** Feed discovery link. Repeated in every page's `alternates`, because a page's `alternates` replaces the root one. */
+const feedTypes = { "application/atom+xml": [{ url: "/feed.xml", title: `${site.name} — Writing` }] };
+
 export function pageMetadata({
   title,
   description,
@@ -20,7 +23,7 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: canonical ?? path },
+    alternates: { canonical: canonical ?? path, types: feedTypes },
     openGraph: { title, description, url: path, type, siteName: site.name, locale: site.locale },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -35,6 +38,7 @@ export const rootMetadata: Metadata = {
   creator: site.name,
   // Preview deployments must never be indexed.
   robots: siteMode() === "production" ? { index: true, follow: true } : { index: false, follow: false },
+  alternates: { types: feedTypes },
   formatDetection: { telephone: false, email: false, address: false },
 };
 

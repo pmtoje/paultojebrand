@@ -35,7 +35,7 @@ test.describe("writing", () => {
   test("search and category filter", async ({ page }) => {
     await page.goto("/writing");
     const count = page.getByRole("status").filter({ hasText: /piece/ });
-    await expect(count).toHaveText("2 pieces");
+    await expect(count).toHaveText("3 pieces"); // preview includes the pending draft essay
     await page.getByLabel("Search writing").fill("bureaucracy");
     await expect(count).toHaveText("1 piece");
     await expect(page.getByRole("heading", { level: 2, name: "The politics of the corporate world." })).toBeVisible();
@@ -173,5 +173,29 @@ test.describe("security headers", () => {
       const js = await (await request.get(src)).text();
       expect(js).not.toMatch(/RESEND_API_KEY|CONTACT_TO_EMAIL|CONTACT_FROM_EMAIL/);
     }
+  });
+});
+
+test.describe("feed and media kit", () => {
+  test("Atom feed is served, discoverable and includes the draft essay in preview", async ({ page, request }) => {
+    const res = await request.get("/feed.xml");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("application/atom+xml");
+    const xml = await res.text();
+    expect(xml).toContain("<title>Writing the Rulebook First</title>");
+    expect(xml).toContain('<content type="html">');
+    await page.goto("/about");
+    expect(await page.locator('link[rel="alternate"][type="application/atom+xml"]').getAttribute("href")).toContain("/feed.xml");
+  });
+
+  test("media kit copies biographies and offers a text download", async ({ page, context, request }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/media");
+    await page.getByRole("button", { name: "Copy short biography" }).click();
+    await expect(page.getByRole("status").first()).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^Paul Toje is a Nigerian/);
+    const txt = await request.get("/media/bios.txt");
+    expect(txt.headers()["content-disposition"]).toContain("paul-toje-biographies.txt");
+    expect(await txt.text()).toContain("SHORT (");
   });
 });

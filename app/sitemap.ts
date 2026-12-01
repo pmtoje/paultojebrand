@@ -4,7 +4,7 @@ import { getWriting } from "@/lib/writing";
 import { absoluteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/about", "/work", "/ventures", "/writing", "/principles", "/contact", "/privacy"];
+  const pages = ["/", "/about", "/work", "/ventures", "/writing", "/principles", "/contact", "/media", "/privacy"];
   const writing = getWriting();
   return [
     ...pages.map((p) => ({ url: absoluteUrl(p), changeFrequency: "monthly" as const, priority: p === "/" ? 1 : 0.7 })),

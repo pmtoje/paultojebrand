@@ -29,6 +29,11 @@ These are only the questions whose answers change what the site can say. Answer 
 19. **Photographs.** No photograph of you could be accessed: social platforms are blocked from the build environment and your GitHub avatar is a default pattern. Please send **one landscape and one portrait-orientation professional photo** you own the rights to (2400px or larger), plus any approved photos from the Bordo project or agency banking fieldwork. A photo of people other than you also needs their consent. Drop them in `public/images/paul/` and set `portrait` in `content/site.ts`.
 20. **GOSA logo.** The cooperative's logo is in the repository (`public/images/gosa-logo.jpeg`) but is **not used** without the cooperative's permission. Do you have it?
 
+## Round 3 (media kit and writing)
+
+21. **Photo terms.** The media kit at `/media` drafts terms for using your photographs (editorial use, crop but don't alter, credit "Courtesy of Paul Toje", no advertising). Approve or edit them in `content/media-kit.ts`, then set `approval: "approved"`.
+22. **First essay.** "Writing the Rulebook First" (`content/writing/writing-the-rulebook-first.md`) is a draft in your voice, built only from the GOSA project's documentation. Check especially the first-person framing ("I have been building", "we") against how you describe your role (question 18). Edit it freely, set the publication date, then set `approval: "approved"`.
+
 ## Practical
 
 13. **Portrait.** Please send a professional portrait you own the rights to. The layout works without one.

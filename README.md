@@ -50,6 +50,8 @@ If any of the three contact variables is missing, the form still validates input
 ```
 app/                 Routes (App Router), sitemap, robots, manifest, OG image
   api/contact/       Contact form endpoint (POST)
+  feed.xml/          Atom feed of writing (native articles carry full text)
+  media/             Media kit page; media/bios.txt is the plain-text bio download
 components/          Presentational and client components
   visuals/           Map, device frames and diagrams
 content/             All site copy and data. Edit content here, not in components.
@@ -58,6 +60,7 @@ content/             All site copy and data. Edit content here, not in component
   projects.ts        Case studies
   ventures.ts        Ventures and initiatives
   principles.ts      Principles (drafts awaiting approval)
+  media-kit.ts       Media topics and photo usage terms
   writing/*.md       Writing entries (Markdown and frontmatter; see writing/README.md)
 lib/                 Content loaders, visibility rules, SEO and share-image helpers, contact logic
   geo/nigeria.ts     Generated map data (scripts/generate-map.mjs)

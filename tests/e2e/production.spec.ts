@@ -62,6 +62,15 @@ test.describe("production mode", () => {
     }
   });
 
+  test("feed and media kit hide drafts", async ({ page, request }) => {
+    const xml = await (await request.get("/feed.xml")).text();
+    expect(xml).toContain("https://paultoje.com/feed.xml");
+    expect(xml).not.toContain("Writing the Rulebook First");
+    await page.goto("/media");
+    await expect(page.getByText("Terms of use")).toHaveCount(0);
+    await expect(page.getByText("Approved photographs are being prepared")).toBeVisible();
+  });
+
   test("Open Graph image renders", async ({ request }) => {
     const res = await request.get("/opengraph-image");
     expect(res.status()).toBe(200);

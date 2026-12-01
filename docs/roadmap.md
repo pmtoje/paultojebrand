@@ -12,7 +12,7 @@
 
 ## First 30 days
 
-- Publish the first essay in the proposed **"Systems for the Last Mile"** series (see `research/brand-strategy.md`) as a native Markdown article. Native articles get full reading-time, sitemap and article-page treatment.
+- Publish the first essay in the proposed **"Systems for the Last Mile"** series. *A draft, "Writing the Rulebook First", is in `content/writing/` awaiting Paul's approval (open question 22).*
 - Fill in the agency banking case study once disclosure is cleared: role, regions and approved metrics.
 - Add a shared-store rate limiter (e.g. Upstash) or a Vercel firewall rule for `/api/contact`.
 - Register the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap.
@@ -22,8 +22,8 @@
 
 - Publish one essay a month, and cross-post to Medium with the canonical URL pointing at the site.
 - Publish venture entries (DKTA, Wakeel, ALTBOX/Altphones, StitchWorks) as each is confirmed, with an honest stage label.
-- Add an RSS/Atom feed for writing.
-- Add a downloadable media kit (bios already exist; add a portrait and headshot terms).
+- ~~Add an RSS/Atom feed for writing.~~ Done: `/feed.xml` (Atom).
+- Media kit: done at `/media`, with copyable and downloadable bios. Still needs a portrait and Paul's approval of the photo terms (open question 21).
 - Optional, privacy-respecting analytics with disclosure, e.g. Vercel Web Analytics, which is cookieless.
 
 ## 3–12 months

@@ -22,6 +22,16 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link href="/media" className="link-underline text-ivory/85 hover:text-ivory">
+                Media kit
+              </Link>
+            </li>
+            <li>
+              <a href="/feed.xml" type="application/atom+xml" className="link-underline text-ivory/85 hover:text-ivory">
+                Writing feed
+              </a>
+            </li>
+            <li>
               <Link href="/privacy" className="link-underline text-ivory/85 hover:text-ivory">
                 Privacy
               </Link>

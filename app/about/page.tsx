@@ -147,8 +147,9 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-          <p className="mt-16 lg:ml-[25%]">
-            <ButtonLink href="/contact">Get in touch</ButtonLink>
+          <p className="mt-16 flex flex-wrap gap-4 lg:ml-[25%]">
+            <ButtonLink href="/media">Full media kit</ButtonLink>
+            <ButtonLink href="/contact" variant="outline">Get in touch</ButtonLink>
           </p>
         </Container>
       </section>

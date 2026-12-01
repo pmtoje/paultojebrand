@@ -1,4 +1,4 @@
-export const staticRoutes = ["/", "/about", "/work", "/ventures", "/writing", "/principles", "/contact", "/privacy"];
+export const staticRoutes = ["/", "/about", "/work", "/ventures", "/writing", "/principles", "/contact", "/media", "/privacy"];
 
 export const detailRoutes = [
   "/work/gosa-cooperative-operating-system",

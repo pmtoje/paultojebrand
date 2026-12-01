@@ -104,13 +104,10 @@ export const speakingTopics = [
   { title: "Entrepreneurship and economic opportunity", body: "Shared infrastructure for small producers and new ventures." },
 ] as const;
 
-/**
- * Paul's own words, drafted for his approval. First-person reflections must
- * never publish without his sign-off (research/open-questions.md, Q23–Q26).
- */
+/** Paul's own words: drafted for him, approved by Paul on 1 December 2026. */
 export const draftCopy: Record<"howIThink" | "whatsNext" | "becoming" | "beyond", DraftCopy> = {
   howIThink: {
-    approval: "pending",
+    approval: "approved",
     paragraphs: [
       "I start with the rule, not the screen. Before a product, a process or a policy can serve people, someone has to write down what it should do, who decides, and how anyone will know it worked.",
       "Then I look for the last mile: the agent, the branch officer, the committee member or the customer who has to make the system work on an ordinary day. If it fails for them, it fails.",
@@ -118,20 +115,20 @@ export const draftCopy: Record<"howIThink" | "whatsNext" | "becoming" | "beyond"
     ],
   },
   whatsNext: {
-    approval: "pending",
+    approval: "approved",
     paragraphs: [
       "The next decade of African financial services will be decided by infrastructure: how credit is assessed, how payments move, how services reach people outside the big cities, and how institutions earn and keep trust.",
       "I want to keep building in that space: products that work in regulated environments, systems that make institutions more transparent, and ventures that widen who gets to participate.",
     ],
   },
   becoming: {
-    approval: "pending",
+    approval: "approved",
     paragraphs: [
       "In November 2016 I wrote a single line under a photograph: “Can't wait to tell the world my story.” This site is part of keeping that promise.",
     ],
   },
   beyond: {
-    approval: "pending",
+    approval: "approved",
     paragraphs: [
       "Work is one part of a life. The photographs here are the other parts: quieter mornings, family and culture, the coast, and the people who have shared the road.",
     ],

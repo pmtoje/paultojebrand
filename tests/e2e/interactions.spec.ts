@@ -22,7 +22,7 @@ test.describe("perspectives", () => {
   test("search and category filter, with an empty state", async ({ page }) => {
     await page.goto("/perspectives");
     const count = page.getByRole("status").filter({ hasText: /piece/ });
-    await expect(count).toHaveText("3 pieces"); // preview includes the essay in review
+    await expect(count).toHaveText("3 pieces");
     await page.getByLabel("Search perspectives").fill("bureaucracy");
     await expect(count).toHaveText("1 piece");
     await expect(page.getByRole("heading", { level: 2, name: "The politics of the corporate world." })).toBeVisible();
@@ -38,7 +38,6 @@ test.describe("perspectives", () => {
     await expect(page.locator(".reading-progress")).toHaveCount(1);
     await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
     await expect(page.getByRole("region", { name: "About the author" })).toContainText("Paul Toje");
-    await expect(page.getByText("In review · Awaiting confirmation")).toBeVisible();
     await page.goto("/perspectives/the-politics-of-the-corporate-world");
     const share = page.getByRole("link", { name: /share this page/ }).filter({ hasText: "LinkedIn" });
     await expect(share).toHaveAttribute("href", /linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Fmedium\.com/);

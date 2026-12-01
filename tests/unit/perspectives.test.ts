@@ -15,10 +15,10 @@ describe("perspectives loader", () => {
     expect(innovation?.state).toBe("published");
   });
 
-  it("the AI-assisted essay draft is not published", () => {
-    const draft = loadAllPerspectives().find((e) => e.slug === "writing-the-rulebook-first")!;
-    expect(draft.state).not.toBe("published");
-    expect(getPerspectives("production").map((e) => e.slug)).not.toContain("writing-the-rulebook-first");
+  it("the AI-drafted essay is published only because Paul approved it", () => {
+    const essay = loadAllPerspectives().find((e) => e.slug === "writing-the-rulebook-first")!;
+    expect(essay.state).toBe("published");
+    expect(getPerspectives("production").map((e) => e.slug)).toContain("writing-the-rulebook-first");
   });
 
   it("applies the editorial workflow: review hidden, past-dated scheduled shown in production", () => {

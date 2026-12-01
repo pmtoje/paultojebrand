@@ -15,8 +15,9 @@ test.describe("production mode", () => {
     await expect(page.getByRole("heading", { name: /^Wakeel: agency banking/ })).toHaveCount(1);
     await page.goto("/about");
     await expect(page.getByText("Nexford")).toHaveCount(0);
-    await expect(page.getByText("I start with the rule")).toHaveCount(0);
-    await expect(page.getByText("What I believe")).toHaveCount(0);
+    // Paul approved the first-person copy and principles on 1 December 2026.
+    await expect(page.getByText("I start with the rule")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "What I believe" })).toBeVisible();
     // Cleared photographs publish, including those with other people once consent is recorded.
     await expect(page.getByRole("img", { name: /grey button-down shirt/ }).first()).toBeVisible();
     await page.goto("/impact");
@@ -35,7 +36,7 @@ test.describe("production mode", () => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("https://paultoje.com/work/gosa-cooperative-operating-system");
     expect(sitemap).not.toContain("/perspectives/innovation-the-key-to-nigerias-development");
-    expect(sitemap).not.toContain("writing-the-rulebook-first");
+    expect(sitemap).toContain("/perspectives/writing-the-rulebook-first");
     expect(sitemap).toContain("https://paultoje.com/beyond-the-work");
   });
 
@@ -67,10 +68,10 @@ test.describe("production mode", () => {
     }
   });
 
-  test("feed and speaking kit hide drafts", async ({ page, request }) => {
+  test("feed carries the published essay; speaking kit hides unapproved terms", async ({ page, request }) => {
     const xml = await (await request.get("/feed.xml")).text();
     expect(xml).toContain("https://paultoje.com/feed.xml");
-    expect(xml).not.toContain("Writing the Rulebook First");
+    expect(xml).toContain("Writing the Rulebook First");
     await page.goto("/speaking");
     await expect(page.getByText("Terms of use")).toHaveCount(0);
     await expect(page.getByRole("link", { name: /^Download \(\d+ × \d+\)$/ }).first()).toBeVisible();

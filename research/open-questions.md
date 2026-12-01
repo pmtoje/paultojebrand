@@ -19,7 +19,7 @@ These are only the questions whose answers change what the site can say. Answer 
 
 ## Voice and values
 
-10. **Principles.** The Principles page is a draft drawn from your documented work. Approve, edit or replace each one. *(They show as "Awaiting confirmation" until approved.)*
+10. ~~**Principles.**~~ **Approved (1 Dec 2026).** Original question: The Principles page is a draft drawn from your documented work. Approve, edit or replace each one. *(They show as "Awaiting confirmation" until approved.)*
 11. **Faith and values.** Do you want faith or other personal values mentioned? Nothing is stated now.
 12. **Medium bio.** Is the "part-time digital marketer, content writer and blogger" bio (brainastro.com) yours?
 
@@ -32,11 +32,11 @@ These are only the questions whose answers change what the site can say. Answer 
 ## Round 3 (media kit and writing)
 
 21. **Photo terms.** The media kit at `/media` drafts terms for using your photographs (editorial use, crop but don't alter, credit "Courtesy of Paul Toje", no advertising). Approve or edit them in `content/media-kit.ts`, then set `approval: "approved"`.
-22. **First essay.** "Writing the Rulebook First" (`content/writing/writing-the-rulebook-first.md`) is a draft in your voice, built only from the GOSA project's documentation. Check especially the first-person framing ("I have been building", "we") against how you describe your role (question 18). Edit it freely, set the publication date, then set `approval: "approved"`.
+22. ~~**First essay.**~~ **Approved and published (1 Dec 2026).** Original question: "Writing the Rulebook First" (`content/writing/writing-the-rulebook-first.md`) is a draft in your voice, built only from the GOSA project's documentation. Check especially the first-person framing ("I have been building", "we") against how you describe your role (question 18). Edit it freely, set the publication date, then set `approval: "approved"`.
 
 ## Round 4 (redesign v3)
 
-23. **Draft copy in your voice.** Approve or rewrite "How I think", "What comes next", the Becoming Paul reflection and the Beyond the Work introduction (`content/site.ts` → `draftCopy`).
+23. ~~**Draft copy in your voice.**~~ **Approved and published (1 Dec 2026).** Original question: Approve or rewrite "How I think", "What comes next", the Becoming Paul reflection and the Beyond the Work introduction (`content/site.ts` → `draftCopy`).
 24. **Photo consent.** Can the school (children), the institutional visit, the group selfie and the shared meal be published? Whose consent do you have? Can you name the school or programme, the institution and the occasion?
 25. ~~**Proposed photos.**~~ **Answered (1 Dec 2026):** all nine approved, with the green kaftan as the hero. Original question: Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
 26. **Confirmed work (round 5).** Now published from your confirmation and the repositories. Still needed:

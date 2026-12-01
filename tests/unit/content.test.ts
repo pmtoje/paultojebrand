@@ -22,11 +22,12 @@ describe("visibility", () => {
     expect(isVisible({ approval: "approved" }, "production")).toBe(true);
   });
 
-  it("production never exposes unconfirmed ventures, principles or first-person drafts", () => {
+  it("production publishes confirmed work and Paul's approved first-person copy", () => {
     const prod = getProjects("production").map((v) => v.slug);
     for (const slug of ["dkta", "wakeel", "altbox-altshops", "stitchworks-collective", "araf-retail-asset-factory", "pay-with-araf", "credit360"]) expect(prod).toContain(slug);
-    expect(getPrinciples("production")).toHaveLength(0);
-    for (const d of Object.values(draftCopy)) expect(isVisible(d, "production")).toBe(false);
+    // Approved by Paul on 1 December 2026.
+    expect(getPrinciples("production")).toHaveLength(5);
+    for (const d of Object.values(draftCopy)) expect(isVisible(d, "production")).toBe(true);
     expect(isVisible(photoTerms, "production")).toBe(false);
   });
 });

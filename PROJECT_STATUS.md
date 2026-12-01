@@ -42,9 +42,9 @@
 | Item | File | Default |
 |---|---|---|
 | Hero and positioning copy (from the brief) | `content/site.ts` | Published (owner-supplied) |
-| How I think · What comes next · Becoming Paul reflection · Beyond the Work intro | `content/site.ts` → `draftCopy` | Hidden in production |
-| Principles ("What I believe") | `content/principles.ts` | Hidden |
-| Essay "Writing the Rulebook First" | `content/perspectives/writing-the-rulebook-first.md` | `state: review` (hidden) |
+| How I think · What comes next · Becoming Paul reflection · Beyond the Work intro | `content/site.ts` → `draftCopy` | **Published** (approved 1 Dec 2026) |
+| Principles ("What I believe") | `content/principles.ts` | **Published** (approved 1 Dec 2026) |
+| Essay "Writing the Rulebook First" | `content/perspectives/writing-the-rulebook-first.md` | **Published** (approved 1 Dec 2026) |
 | Confirmed work: ARAF, Pay with ARAF, WakeelBoost, Wakeel, AltBox/AltShops hub, StitchWorks, DKTA, LendTrack and Blindside websites | `content/projects.ts` | **Published**. Bank clearance granted 1 Dec 2026. All roles confirmed. |
 | Credit360 and Mission to Mangu | `content/projects.ts` | **Published** |
 | Education and agency-banking title | `content/bio.ts` | Hidden |

@@ -5,7 +5,7 @@ category: product-strategy
 kind: essay
 summary: "Why the GOSA cooperative system was built from the society's policy manual outward, and what that order of work protects."
 tags: [Cooperatives, Governance, Software, Systems for the Last Mile]
-state: review
+state: published
 featured: true
 citations:
   - label: "GOSA public repository (README, ROADMAP, Phase 7 acceptance, October 2026 audit)"

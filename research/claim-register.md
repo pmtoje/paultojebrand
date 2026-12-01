@@ -64,3 +64,4 @@ The "On site" column shows how each claim is handled in production mode (`SITE_M
 | C51 | Altphones: Paul worked with the team on last-mile sales of the phones | FIRST-PERSON (Paul, 1 Dec 2026) | Message | Yes. The status moves from Concept to a launched initiative. |
 | C52 | Blindside has been screened in four Nigerian cities so far | FIRST-PERSON (Paul, 1 Dec 2026) | Message | Yes. Cities and dates not yet stated. |
 | C53 | The four earlier Drive photos with other people in them (school visit, institutional visit, colleagues, shared meal) may be published | OWNER CONFIRMATION (Paul, 1 Dec 2026) | Message | Yes. Other people, the school, the institution and the occasions are not named. |
+| C54 | First-person copy approved for publication: "How I think", "What comes next", the Becoming Paul reflection, the Beyond the Work introduction, the five principles, and the essay "Writing the Rulebook First" | OWNER APPROVAL (Paul, 1 Dec 2026) | Message | Yes |

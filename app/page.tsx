@@ -8,7 +8,7 @@ import { Monogram } from "@/components/brand/Monogram";
 import { draftCopy, engagements, fields, hero, introduction, milestones, speakingTopics } from "@/content/site";
 import { getProjects } from "@/lib/content";
 import { featuredPerspective, formatDate, getPerspectives, perspectiveCategories, perspectiveKinds } from "@/lib/perspectives";
-import { heroPortraitId } from "@/lib/photos";
+import { getPhotoEntry, heroPortraitId } from "@/lib/photos";
 import { isVisible } from "@/lib/visibility";
 import { personJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -21,6 +21,7 @@ export default function HomePage() {
   const featured = featuredPerspective(perspectives);
   const more = perspectives.filter((p) => p.slug !== featured?.slug).slice(0, 4);
   const portraitId = heroPortraitId();
+  const heroMagnify = getPhotoEntry(portraitId).heroMagnify ?? 1;
 
   // The 2016 post itself is verified (photo and caption); only the first-person reflection awaits approval.
   const showBecoming = hasPhotos(["paul-2016-archive"]);
@@ -57,6 +58,7 @@ export default function HomePage() {
             <Photo
               id={portraitId}
               aspect="3 / 4"
+              magnify={heroMagnify}
               priority
               sizes="(min-width: 1024px) 33vw, 100vw"
               plate="Pl. 01"

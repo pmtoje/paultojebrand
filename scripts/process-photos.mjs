@@ -42,8 +42,9 @@ for (const entry of manifest.photos) {
   const cleared = isCleared(entry);
   const root = cleared ? publicDir : path.join(publicDir, "_review");
   const result = await processPhoto(path.join(originals, file), entry, root, cleared ? "/images" : "/images/_review");
-  for (const stale of [path.join(publicDir, entry.category), path.join(publicDir, "_review", entry.category)]) {
-    if (stale === path.join(root, entry.category)) continue;
+  // Remove copies left in the other location (published vs review), share crops included.
+  const other = cleared ? path.join(publicDir, "_review") : publicDir;
+  for (const stale of [path.join(other, entry.category), path.join(other, "social")]) {
     for (const f of fs.existsSync(stale) ? fs.readdirSync(stale) : []) if (f.startsWith(`${entry.id}-`)) fs.rmSync(path.join(stale, f));
   }
   const sample = path.join(root, entry.category, `${entry.id}-${result.derivatives.widths[0]}.webp`);

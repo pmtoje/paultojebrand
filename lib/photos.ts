@@ -29,6 +29,8 @@ export interface PhotoEntry {
   notes: string;
   /** May replace the candid portrait in the homepage hero once approved. */
   heroCandidate?: boolean;
+  /** Enlargement applied in the hero only, around the focal point (e.g. a tighter crop of a full-length portrait). */
+  heroMagnify?: number;
 }
 
 export const photos = manifest.photos as PhotoEntry[];

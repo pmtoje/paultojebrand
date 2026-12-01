@@ -34,11 +34,11 @@ The originals sit in `assets-original/photography/`, which is git-ignored and ne
 
 ## Folder review (1 December 2026)
 
-**Proposed:** nine photos of Paul alone. They are processed and placed in layouts, but stay in the git-ignored `_review/` folder and show only in preview, labelled "Proposed · awaiting approval", until Paul sets `publicationApproval` to `"approved"` and clears `outstanding` in the manifest.
+**Approved (1 December 2026):** nine photos of Paul alone, proposed in the folder review and approved by Paul. They are published, and the green-kaftan portrait is now the homepage hero, shown at a closer crop (`heroMagnify`).
 
-| Proposed photo | Original | Placement | Note |
+| Photo | Original | Placement | Note |
 |---|---|---|---|
-| Full-length portrait, green kaftan | 20220220_091420.jpg | **Homepage hero candidate**, press photo | Strongest portrait in the folder. A tighter hero crop is advisable. |
+| Full-length portrait, green kaftan | 20220220_091420.jpg | **Homepage hero**, press photo | Strongest portrait in the folder. Shown at a closer crop in the hero. |
 | Candid office portrait (companion) | IMG_0280.HEIC | Press photo | Taken moments before IMG_0281 |
 | White kaftan, patterned cap | 20211003_094839.jpg | Beyond the Work: culture | — |
 | Black agbada, gold cap | 20211218_125617.jpg | Beyond the Work: culture | Number plates behind him are covered |

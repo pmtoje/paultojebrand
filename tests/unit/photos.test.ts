@@ -20,10 +20,10 @@ describe("photography manifest", () => {
     for (const o of originals) expect(names).toContain(o);
     expect(new Set(photos.map((p) => p.id)).size).toBe(photos.length);
     expect(photos).toHaveLength(23);
-    // Folder-review proposals stay unpublished until Paul approves them.
+    // Folder-review photos publish only because Paul approved them (1 December 2026), and only solo photos were proposed.
     for (const p of photos.filter((x) => x.source.includes("folder review"))) {
-      expect(p.publicationApproval, p.id).toBe("pending");
-      expect(isPublishable(p), p.id).toBe(false);
+      expect(p.publicationApproval, p.id).toBe("approved");
+      expect(p.thirdPartyConsent, p.id).toBe("not-required");
     }
   });
 
@@ -59,7 +59,8 @@ describe("photography manifest", () => {
       if (photoState(p) !== "ready") expect(shouldRender(p, "production")).toBe(false);
       expect(shouldRender(p, "preview")).toBe(true);
     }
-    expect(heroPortraitId("production")).toBe("paul-professional-candid");
+    // The approved green-kaftan portrait leads the hero (Paul, 1 December 2026).
+    expect(heroPortraitId("production")).toBe("paul-forest-kaftan");
   });
 
   it("originals are never committed or served", () => {

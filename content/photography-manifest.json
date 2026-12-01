@@ -612,13 +612,13 @@
       "caption": "Paul Toje.",
       "confirmedDate": null,
       "dateToVerify": "2022-02-20",
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
-        "desktop": "50% 20%",
-        "mobile": "50% 18%"
+        "desktop": "52% 3%",
+        "mobile": "52% 3%"
       },
-      "featured": false,
+      "featured": true,
       "pages": [
         "/",
         "/about",
@@ -626,11 +626,9 @@
       ],
       "priority": 11,
       "crop": null,
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/portraits/paul-forest-kaftan",
+        "basePath": "/images/portraits/paul-forest-kaftan",
         "widths": [
           480,
           768,
@@ -642,10 +640,11 @@
           "webp"
         ],
         "thumb": "paul-forest-kaftan-thumb.webp",
-        "social": "/images/_review/social/paul-forest-kaftan-1200x630.jpg"
+        "social": "/images/social/paul-forest-kaftan-1200x630.jpg"
       },
-      "notes": "Strongest full-length portrait in the folder; its green echoes the brand palette. Candidate hero or press photo. Date from filename.",
-      "heroCandidate": true
+      "notes": "Strongest full-length portrait in the folder; its green echoes the brand palette. Candidate hero or press photo. Date from filename. Approved for publication by Paul on 1 December 2026.",
+      "heroCandidate": true,
+      "heroMagnify": 1.5
     },
     {
       "id": "paul-office-candid-2",
@@ -661,7 +660,7 @@
       "caption": "Paul Toje.",
       "confirmedDate": null,
       "dateToVerify": null,
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "45% 30%",
@@ -674,11 +673,9 @@
       ],
       "priority": 12,
       "crop": null,
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/portraits/paul-office-candid-2",
+        "basePath": "/images/portraits/paul-office-candid-2",
         "widths": [
           480,
           768,
@@ -690,9 +687,9 @@
           "webp"
         ],
         "thumb": "paul-office-candid-2-thumb.webp",
-        "social": "/images/_review/social/paul-office-candid-2-1200x630.jpg"
+        "social": "/images/social/paul-office-candid-2-1200x630.jpg"
       },
-      "notes": "Taken moments before IMG_0281. Tighter framing; useful as a second press portrait."
+      "notes": "Taken moments before IMG_0281. Tighter framing; useful as a second press portrait. Approved for publication by Paul on 1 December 2026."
     },
     {
       "id": "paul-white-kaftan",
@@ -708,7 +705,7 @@
       "caption": "Against the dark.",
       "confirmedDate": null,
       "dateToVerify": "2021-10-03",
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "50% 22%",
@@ -720,11 +717,9 @@
       ],
       "priority": 13,
       "crop": null,
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/culture/paul-white-kaftan",
+        "basePath": "/images/culture/paul-white-kaftan",
         "widths": [
           480,
           768,
@@ -736,9 +731,9 @@
           "webp"
         ],
         "thumb": "paul-white-kaftan-thumb.webp",
-        "social": "/images/_review/social/paul-white-kaftan-1200x630.jpg"
+        "social": "/images/social/paul-white-kaftan-1200x630.jpg"
       },
-      "notes": "Striking editorial contrast. Paul may describe the attire in his own words."
+      "notes": "Striking editorial contrast. Paul may describe the attire in his own words. Approved for publication by Paul on 1 December 2026."
     },
     {
       "id": "paul-black-agbada",
@@ -754,7 +749,7 @@
       "caption": "Dressed for the occasion.",
       "confirmedDate": null,
       "dateToVerify": "2021-12-18",
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "48% 25%",
@@ -766,11 +761,9 @@
       ],
       "priority": 14,
       "crop": null,
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/culture/paul-black-agbada",
+        "basePath": "/images/culture/paul-black-agbada",
         "widths": [
           480,
           768,
@@ -782,9 +775,9 @@
           "webp"
         ],
         "thumb": "paul-black-agbada-thumb.webp",
-        "social": "/images/_review/social/paul-black-agbada-1200x630.jpg"
+        "social": "/images/social/paul-black-agbada-1200x630.jpg"
       },
-      "notes": "Parked cars behind him have covered number plates."
+      "notes": "Parked cars behind him have covered number plates. Approved for publication by Paul on 1 December 2026."
     },
     {
       "id": "paul-celebration",
@@ -800,7 +793,7 @@
       "caption": "At a celebration.",
       "confirmedDate": null,
       "dateToVerify": null,
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "45% 35%",
@@ -817,11 +810,9 @@
         "width": 810,
         "height": 870
       },
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/culture/paul-celebration",
+        "basePath": "/images/culture/paul-celebration",
         "widths": [
           480,
           768
@@ -831,9 +822,9 @@
           "webp"
         ],
         "thumb": "paul-celebration-thumb.webp",
-        "social": "/images/_review/social/paul-celebration-1200x630.jpg"
+        "social": "/images/social/paul-celebration-1200x630.jpg"
       },
-      "notes": "Cropped to remove another guest and a screenshot bar. Occasion not named until Paul confirms."
+      "notes": "Cropped to remove another guest and a screenshot bar. Occasion not named until Paul confirms. Approved for publication by Paul on 1 December 2026."
     },
     {
       "id": "paul-lounge",
@@ -849,7 +840,7 @@
       "caption": "A pause between things.",
       "confirmedDate": null,
       "dateToVerify": null,
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "45% 35%",
@@ -866,11 +857,9 @@
         "width": 2580,
         "height": 4032
       },
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/lifestyle/paul-lounge",
+        "basePath": "/images/lifestyle/paul-lounge",
         "widths": [
           480,
           768,
@@ -882,9 +871,9 @@
           "webp"
         ],
         "thumb": "paul-lounge-thumb.webp",
-        "social": "/images/_review/social/paul-lounge-1200x630.jpg"
+        "social": "/images/social/paul-lounge-1200x630.jpg"
       },
-      "notes": "Cropped on the right to remove a branded retail shelf."
+      "notes": "Cropped on the right to remove a branded retail shelf. Approved for publication by Paul on 1 December 2026."
     },
     {
       "id": "paul-travel",
@@ -900,7 +889,7 @@
       "caption": "On the move.",
       "confirmedDate": null,
       "dateToVerify": null,
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "45% 25%",
@@ -917,11 +906,9 @@
         "width": 3024,
         "height": 2532
       },
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/lifestyle/paul-travel",
+        "basePath": "/images/lifestyle/paul-travel",
         "widths": [
           480,
           768,
@@ -933,9 +920,9 @@
           "webp"
         ],
         "thumb": "paul-travel-thumb.webp",
-        "social": "/images/_review/social/paul-travel-1200x630.jpg"
+        "social": "/images/social/paul-travel-1200x630.jpg"
       },
-      "notes": "Cropped to remove an advertising billboard with a phone number and email address. Destination not stated."
+      "notes": "Cropped to remove an advertising billboard with a phone number and email address. Destination not stated. Approved for publication by Paul on 1 December 2026."
     },
     {
       "id": "paul-poolside",
@@ -951,7 +938,7 @@
       "caption": "Thinking time.",
       "confirmedDate": null,
       "dateToVerify": null,
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "40% 25%",
@@ -968,11 +955,9 @@
         "width": 3024,
         "height": 3600
       },
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/lifestyle/paul-poolside",
+        "basePath": "/images/lifestyle/paul-poolside",
         "widths": [
           480,
           768,
@@ -984,9 +969,9 @@
           "webp"
         ],
         "thumb": "paul-poolside-thumb.webp",
-        "social": "/images/_review/social/paul-poolside-1200x630.jpg"
+        "social": "/images/social/paul-poolside-1200x630.jpg"
       },
-      "notes": "Cropped at the bottom to remove a sportswear logo."
+      "notes": "Cropped at the bottom to remove a sportswear logo. Approved for publication by Paul on 1 December 2026."
     },
     {
       "id": "paul-2016-monday",
@@ -1002,7 +987,7 @@
       "caption": "“Monday morning. We conquer this week.” Instagram.",
       "confirmedDate": null,
       "dateToVerify": null,
-      "publicationApproval": "pending",
+      "publicationApproval": "approved",
       "thirdPartyConsent": "not-required",
       "focal": {
         "desktop": "40% 35%",
@@ -1020,11 +1005,9 @@
         "width": 540,
         "height": 540
       },
-      "outstanding": [
-        "Proposed in the folder review of 1 December 2026: Paul to approve publication"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/archive/paul-2016-monday",
+        "basePath": "/images/archive/paul-2016-monday",
         "widths": [
           480
         ],
@@ -1033,9 +1016,9 @@
           "webp"
         ],
         "thumb": "paul-2016-monday-thumb.webp",
-        "social": "/images/_review/social/paul-2016-monday-1200x630.jpg"
+        "social": "/images/social/paul-2016-monday-1200x630.jpg"
       },
-      "notes": "Screenshot of Paul's own Instagram post (its_paultoje). Date not visible; same phone and interface as the 2016 post. Crop removes the interface and other users' names."
+      "notes": "Screenshot of Paul's own Instagram post (its_paultoje). Date not visible; same phone and interface as the 2016 post. Crop removes the interface and other users' names. Approved for publication by Paul on 1 December 2026."
     }
   ]
 }

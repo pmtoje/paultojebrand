@@ -38,7 +38,7 @@ These are only the questions whose answers change what the site can say. Answer 
 
 23. **Draft copy in your voice.** Approve or rewrite "How I think", "What comes next", the Becoming Paul reflection and the Beyond the Work introduction (`content/site.ts` → `draftCopy`).
 24. **Photo consent.** Can the school (children), the institutional visit, the group selfie and the shared meal be published? Whose consent do you have? Can you name the school or programme, the institution and the occasion?
-25. **Proposed photos.** Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
+25. ~~**Proposed photos.**~~ **Answered (1 Dec 2026):** all nine approved, with the green kaftan as the hero. Original question: Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
 26. **Confirmed work (round 5).** Now published from your confirmation and the repositories. Still needed:
    - **Answered 1 Dec 2026:** roles (co-founder of DKTA and StitchWorks, founding product manager of Wakeel; DKTA built the AltShop/AltBox hub), bank clearance (granted), team credits (co-product managers, engineers and DevOps), LendTrack (lendtrack.ng, a recovery company), and Blindside (may be named).
    - **Blindside**: a URL or release date, when there is one.

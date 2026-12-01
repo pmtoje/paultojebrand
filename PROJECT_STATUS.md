@@ -33,7 +33,7 @@
 1. **Review a preview deployment** and approve, edit or reject each item marked "Awaiting confirmation" or "Draft for Paul's approval".
 2. **Domain and contact inbox.** Set `NEXT_PUBLIC_SITE_URL` and the three contact variables, then send a real test message.
 3. **Photo consent.** Four photographs show other identifiable people (the school children, the institutional visit, the group selfie and the shared meal). Each needs consent, or stays unpublished.
-4. **Approve or reject the nine proposed photos** from the folder review (`research/missing-assets.md`), including the green-kaftan portrait as the new homepage hero. No studio portraits were found. Commissioning a professional shoot would lift the site most.
+4. ~~Approve the nine proposed photos~~ Done (1 Dec 2026): all approved, with the green kaftan as the hero. A professional shoot would still lift the site most.
 5. ~~Current role and title~~ Done: Technical Product Manager, Strategy & Innovation, The Alternative Bank.
 6. **Shared rate limiter** for the contact endpoint on the chosen host.
 
@@ -50,7 +50,7 @@
 | Education and agency-banking title | `content/bio.ts` | Hidden |
 | Photo usage terms | `content/media-kit.ts` | Hidden |
 | Instagram `its_paultoje` (Probable) | `research/social-accounts.md` | Not linked |
-| Nine proposed photos from the folder review | `content/photography-manifest.json` | Preview only. Kept out of the repository. |
+| Nine photos from the folder review | `content/photography-manifest.json` | **Approved and published** (1 Dec 2026). The green kaftan is the hero. |
 
 ## 4. Decisions made (and why)
 

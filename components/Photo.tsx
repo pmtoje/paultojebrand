@@ -19,6 +19,8 @@ interface PhotoProps {
   zoom?: boolean;
   /** Rendered instead when the photo can't be shown in this build. */
   fallback?: ReactNode;
+  /** Crop tighter than the frame by enlarging around the focal point (1 = no change). */
+  magnify?: number;
 }
 
 function Picture({ p, sizes, priority }: { p: PhotoEntry; sizes: string; priority: boolean }) {
@@ -46,12 +48,12 @@ function Picture({ p, sizes, priority }: { p: PhotoEntry; sizes: string; priorit
  * Production renders only photos whose publication checks have all cleared.
  * Preview renders a labelled plate for anything outstanding, so layouts can be reviewed honestly.
  */
-export function Photo({ id, aspect, sizes, priority = false, className = "", frameClassName = "", plate, caption = true, zoom = false, fallback = null }: PhotoProps) {
+export function Photo({ id, aspect, sizes, priority = false, className = "", frameClassName = "", plate, caption = true, zoom = false, fallback = null, magnify = 1 }: PhotoProps) {
   const p = getPhotoEntry(id);
   if (!shouldRender(p)) return <>{fallback}</>;
   const state = photoState(p);
   const ratio = aspect ?? (p.width && p.height ? `${p.width} / ${p.height}` : "4 / 5");
-  const style = { aspectRatio: ratio, "--focal-d": p.focal.desktop, "--focal-m": p.focal.mobile } as CSSProperties;
+  const style = { aspectRatio: ratio, "--focal-d": p.focal.desktop, "--focal-m": p.focal.mobile, "--mag": magnify } as CSSProperties;
 
   const captionNode =
     caption === false ? null : (

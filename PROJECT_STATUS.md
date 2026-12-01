@@ -34,7 +34,7 @@
 2. **Domain and contact inbox.** Set `NEXT_PUBLIC_SITE_URL` and the three contact variables, then send a real test message.
 3. **Photo consent.** Four photographs show other identifiable people (the school children, the institutional visit, the group selfie and the shared meal). Each needs consent, or stays unpublished.
 4. **Approve or reject the nine proposed photos** from the folder review (`research/missing-assets.md`), including the green-kaftan portrait as the new homepage hero. No studio portraits were found. Commissioning a professional shoot would lift the site most.
-5. **Current role and title** (open question 1). The positioning describes Paul's focus without naming a current employer.
+5. ~~Current role and title~~ Done: Technical Product Manager, Strategy & Innovation, The Alternative Bank.
 6. **Shared rate limiter** for the contact endpoint on the chosen host.
 
 ## 3. Approvals waiting

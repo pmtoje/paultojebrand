@@ -54,6 +54,8 @@ export function personJsonLd() {
     url: SITE_URL,
     description: site.description,
     nationality: { "@type": "Country", name: site.country },
+    jobTitle: "Technical Product Manager, Strategy & Innovation",
+    worksFor: { "@type": "Organization", name: "The Alternative Bank" },
     knowsAbout: ["Digital banking", "Agency banking", "Financial inclusion", "Non-interest banking", "Payments", "Credit innovation", "Product strategy", "Cooperative governance", "Fintech"],
     sameAs: socialProfiles.map((s) => s.url),
   };

@@ -2,23 +2,22 @@ import type { Approval } from "@/lib/types";
 
 /**
  * Biographies in three lengths (about 50, 100 and 250 words). Every sentence
- * maps to claims C1, C2, C4, C7, C10, C11, C13, C15 and C30 in
+ * maps to claims C1, C2, C4, C6, C7, C10, C11, C13, C15, C30, C35, C37 and C38 in
  * research/claim-register.md. Word counts are checked in tests/unit/content.test.ts.
  */
 export const bio = {
   short:
-    "Paul Toje is a Nigerian banking, technology and product professional. He has worked on agency banking network development for Sterling Bank's non-interest banking business, taken part in a rural community project in Jigawa State, and leads the development of software that helps a Lagos cooperative run on clear, traceable rules.",
+    "Paul Toje is a Nigerian banking, technology and product professional. He is a Technical Product Manager in Strategy and Innovation at The Alternative Bank, where he handles new business and leads products in non-interest finance. He previously developed agency banking networks and has led community relief work in Plateau State.",
 
   medium:
-    "Paul Toje is a Nigerian banking, technology and product professional whose work sits where finance, innovation and institutions meet. From November 2017 he worked on developing an agency banking network for Sterling Alternative Finance, the non-interest banking business of Sterling Bank Plc, which now operates as The Alternative Bank. In 2021 he took part in a rural transformation project in Bordo Village, Jigawa State, with the social enterprise HelpMum. He writes about innovation and institutions in Nigeria, and since 2026 has led the development of a digital operating system for a Lagos alumni cooperative, built from its policy manual.",
+    "Paul Toje is a Nigerian banking, technology and product professional. He is a Technical Product Manager in Strategy and Innovation at The Alternative Bank, where he handles new business, leading products such as ARAF, a platform for retail non-interest financing, and Pay with ARAF, which brings that financing to online checkouts. From November 2017 he worked on developing an agency banking network for Sterling Alternative Finance, the business that became The Alternative Bank. He has led community relief work in Plateau State, writes about innovation and institutions in Nigeria, and builds software for member organisations.",
 
   extended: [
     "Paul Toje is a Nigerian banking, technology and product professional. His work sits where finance, innovation and institutions meet, and it keeps returning to one practical question: how do you build the networks, rules and tools that let services reach people, and let organisations run well?",
-    "From November 2017 he worked on developing an agency banking network for Sterling Alternative Finance, the non-interest banking business of Sterling Bank Plc. Agency banking lets a bank serve customers through local agents rather than branches, and it is one of the main routes to financial inclusion in Nigeria. The business now operates separately as The Alternative Bank.",
-    "In August 2021 he took part in a rural transformation project in Bordo Village, Jigawa State, carried out with the maternal-health social enterprise HelpMum.",
-    "In 2023 he published two essays on Medium: one on innovation as central to Nigeria's development, the other on how politics and bureaucracy create friction inside companies.",
-    "Since October 2026 he has turned that interest in institutions into software, leading the development of a digital operating system for the GOSA Lagos Branch Alumni Cooperative Society. It covers membership, a double-entry ledger, credit, governance and reporting, with every rule traced to the society's policy manual. The system is in staging and user acceptance testing, and is not yet handling members' real money.",
-    "His wider interests span digital banking, payments and collections, credit innovation, product strategy and entrepreneurship. He writes about how better systems can widen access to economic opportunity in Nigeria and across Africa.",
+    "Today he is a Technical Product Manager in Strategy and Innovation at The Alternative Bank, where he handles new business. His products there include ARAF, a platform for originating and managing retail non-interest financing, and Pay with ARAF, which brings that financing to online checkouts. He also led WakeelBoost, a merchant-financing work desk, and a performance hub for managers of the bank's AltShop and AltBox service points.",
+    "From November 2017 he worked on developing an agency banking network for Sterling Alternative Finance, the non-interest banking business of Sterling Bank Plc that now operates as The Alternative Bank. Agency banking lets a bank serve customers through local agents rather than branches.",
+    "Beyond banking, he took part in a rural project in Bordo Village, Jigawa State, with HelpMum in 2021, and in 2023 organised and led Mission to Mangu, a five-city donation drive for families displaced in Plateau State.",
+    "He writes about innovation and institutions in Nigeria, and has led the development of a digital operating system for a Lagos alumni cooperative, built from its policy manual. He is also behind DKTA, a technology consultancy, and StitchWorks Collective, a shared garment-production facility proposed for Jos.",
   ],
 
   /** Pull statement for the About page: a description, not a quotation. */
@@ -27,6 +26,7 @@ export const bio = {
 
 /** Drafted from aggregator data (claims C3, C16). Hidden in production until Paul confirms. */
 export const pendingBioFacts: { label: string; value: string; approval: Approval }[] = [
+  { label: "Current role", value: "Technical Product Manager, Strategy & Innovation, The Alternative Bank (new business)", approval: "approved" },
   { label: "Education", value: "Plateau State University (bachelor's); Nexford University (MBA)", approval: "pending" },
   { label: "Agency banking title", value: "Product Manager, Agency Banking, Sterling Alternative Finance", approval: "pending" },
 ];

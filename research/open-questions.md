@@ -4,7 +4,7 @@ These are only the questions whose answers change what the site can say. Answer 
 
 ## Identity and career
 
-1. **Current role.** Are you still at Sterling, or now at The Alternative Bank Ltd, or elsewhere? What is your exact current title? *(Unlocks: homepage intro and the "Now" line.)*
+1. ~~**Current role.**~~ **Answered (1 Dec 2026):** Technical Product Manager, Strategy & Innovation, The Alternative Bank (new business). Original question: Are you still at Sterling, or now at The Alternative Bank Ltd, or elsewhere? What is your exact current title? *(Unlocks: homepage intro and the "Now" line.)*
 2. **Agency banking title.** Is "Product Manager, Agency Banking, Sterling Alternative Finance" accurate, and for which dates? *(ZoomInfo only.)*
 3. **Education.** Please confirm Plateau State University (degree and subject?), the Nexford University MBA (year?) and Boys' Secondary School Gindiri. *(Unlocks: the education section of the About page.)*
 4. **Earlier work.** Should news reporting, tutoring or fashion design (Golden Hands Designs) appear in your story? If yes, give dates.
@@ -40,7 +40,7 @@ These are only the questions whose answers change what the site can say. Answer 
 24. **Photo consent.** Can the school (children), the institutional visit, the group selfie and the shared meal be published? Whose consent do you have? Can you name the school or programme, the institution and the occasion?
 25. **Proposed photos.** Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
 26. **Confirmed work (round 5).** Now published from your confirmation and the repositories. Still needed:
-   - **Your role or title** on each. They show "to be confirmed".
+   - **Your role** on Wakeel, StitchWorks and DKTA. The bank products now carry your title.
    - **Credit360**: one or two sentences on what it is. It stays hidden until then.
    - **Mission to Mangu** (now published). Do you have photos from the IDP camp visit you're happy to show, with consent from the people in them? Any figures you'd like stated, such as families reached or items delivered? Should any team members or partner organisations be credited by name? The site describes the Bassa drive (December 2021) only as context. Would you like it as its own entry?
    - **LendTrack**: the live URL, and what LendTrack does.

@@ -60,3 +60,7 @@ The "On site" column shows how each claim is handled in production mode (`SITE_M
 | C47 | Studio portrait (IMG_4350) is Paul's primary cover photo | OWNER APPROVAL (Paul, 1 Dec 2026) | Message | Yes: homepage hero and press photos |
 | C48 | Blindside is a social impact film screened from place to place to raise awareness of fraud; Paul is building its website | FIRST-PERSON (Paul, 1 Dec 2026) | Message | Yes |
 | C49 | Altphones: a distribution concept pairing financial-service points (ALTBOX) with mobile phone distribution | FIRST-PERSON (brief; Paul confirmed publication 1 Dec 2026) | Brief, message | Yes, labelled Concept. Paul's role not yet stated. |
+| C50 | Mission to Mangu: an estimated 1,000+ people were living in the camp at the time of the visit; leaders said others staying with host families came to collect relief | ESTIMATE (Paul's team, reported 1 Dec 2026) | Message | Yes, explicitly labelled as an estimate |
+| C51 | Altphones: Paul worked with the team on last-mile sales of the phones | FIRST-PERSON (Paul, 1 Dec 2026) | Message | Yes. The status moves from Concept to a launched initiative. |
+| C52 | Blindside has been screened in four Nigerian cities so far | FIRST-PERSON (Paul, 1 Dec 2026) | Message | Yes. Cities and dates not yet stated. |
+| C53 | The four earlier Drive photos with other people in them (school visit, institutional visit, colleagues, shared meal) may be published | OWNER CONFIRMATION (Paul, 1 Dec 2026) | Message | Yes. Other people, the school, the institution and the occasions are not named. |

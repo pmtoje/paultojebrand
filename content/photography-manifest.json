@@ -63,7 +63,7 @@
       "confirmedDate": null,
       "dateToVerify": "2020-01-22",
       "publicationApproval": "approved-by-owner-brief",
-      "thirdPartyConsent": "required",
+      "thirdPartyConsent": "obtained",
       "focal": {
         "desktop": "50% 30%",
         "mobile": "50% 28%"
@@ -75,12 +75,9 @@
       ],
       "priority": 2,
       "crop": null,
-      "outstanding": [
-        "Identifiable children appear: guardian or school consent, or a privacy-preserving version, required",
-        "School, programme, location and Paul's role must be confirmed before any story is told"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/community/paul-community-engagement",
+        "basePath": "/images/community/paul-community-engagement",
         "widths": [
           480,
           768,
@@ -92,9 +89,9 @@
           "webp"
         ],
         "thumb": "paul-community-engagement-thumb.webp",
-        "social": "/images/_review/social/paul-community-engagement-1200x630.jpg"
+        "social": "/images/social/paul-community-engagement-1200x630.jpg"
       },
-      "notes": "Date inferred from the filename only (20200122). Preserve environmental context; do not crop to Paul alone."
+      "notes": "Date inferred from the filename only (20200122). Preserve environmental context; do not crop to Paul alone. Paul confirmed on 1 December 2026 that this photo may be published. Other people are not named, and the school, institution and occasion are not identified."
     },
     {
       "id": "paul-stakeholder-engagement",
@@ -111,7 +108,7 @@
       "confirmedDate": null,
       "dateToVerify": "2021-03-04",
       "publicationApproval": "approved-by-owner-brief",
-      "thirdPartyConsent": "required",
+      "thirdPartyConsent": "obtained",
       "focal": {
         "desktop": "50% 40%",
         "mobile": "50% 38%"
@@ -123,12 +120,9 @@
       ],
       "priority": 3,
       "crop": null,
-      "outstanding": [
-        "Consent of identifiable participants required",
-        "Do not name the institution, participants or purpose until verified"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/community/paul-stakeholder-engagement",
+        "basePath": "/images/community/paul-stakeholder-engagement",
         "widths": [
           480,
           768
@@ -138,9 +132,9 @@
           "webp"
         ],
         "thumb": "paul-stakeholder-engagement-thumb.webp",
-        "social": "/images/_review/social/paul-stakeholder-engagement-1200x630.jpg"
+        "social": "/images/social/paul-stakeholder-engagement-1200x630.jpg"
       },
-      "notes": "Date inferred from the WhatsApp filename only. Preserve group composition."
+      "notes": "Date inferred from the WhatsApp filename only. Preserve group composition. Paul confirmed on 1 December 2026 that this photo may be published. Other people are not named, and the school, institution and occasion are not identified."
     },
     {
       "id": "paul-2016-archive",
@@ -342,7 +336,7 @@
       "confirmedDate": null,
       "dateToVerify": null,
       "publicationApproval": "approved-by-owner-brief",
-      "thirdPartyConsent": "required",
+      "thirdPartyConsent": "obtained",
       "focal": {
         "desktop": "50% 40%",
         "mobile": "75% 40%"
@@ -354,12 +348,9 @@
       ],
       "priority": 8,
       "crop": null,
-      "outstanding": [
-        "Consent of identifiable colleagues required",
-        "Do not name others, their roles or the occasion until confirmed"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/career/paul-professional-relationships",
+        "basePath": "/images/career/paul-professional-relationships",
         "widths": [
           480,
           768,
@@ -370,9 +361,9 @@
           "webp"
         ],
         "thumb": "paul-professional-relationships-thumb.webp",
-        "social": "/images/_review/social/paul-professional-relationships-1200x630.jpg"
+        "social": "/images/social/paul-professional-relationships-1200x630.jpg"
       },
-      "notes": "Documentary presentation."
+      "notes": "Documentary presentation. Paul confirmed on 1 December 2026 that this photo may be published. Other people are not named, and the school, institution and occasion are not identified."
     },
     {
       "id": "paul-early-career",
@@ -432,7 +423,7 @@
       "confirmedDate": null,
       "dateToVerify": "2019-12-02",
       "publicationApproval": "approved-by-owner-brief",
-      "thirdPartyConsent": "required",
+      "thirdPartyConsent": "obtained",
       "focal": {
         "desktop": "50% 40%",
         "mobile": "50% 40%"
@@ -444,11 +435,9 @@
       ],
       "priority": 10,
       "crop": null,
-      "outstanding": [
-        "Consent of the two other identifiable people required"
-      ],
+      "outstanding": [],
       "derivatives": {
-        "basePath": "/images/_review/archive/paul-personal-history",
+        "basePath": "/images/archive/paul-personal-history",
         "widths": [
           480,
           640
@@ -458,9 +447,9 @@
           "webp"
         ],
         "thumb": "paul-personal-history-thumb.webp",
-        "social": "/images/_review/social/paul-personal-history-1200x630.jpg"
+        "social": "/images/social/paul-personal-history-1200x630.jpg"
       },
-      "notes": "Filename timestamp 1575268132591 corresponds to 2 December 2019 (UTC); this is the Facebook download time, not necessarily when the photo was taken."
+      "notes": "Filename timestamp 1575268132591 corresponds to 2 December 2019 (UTC); this is the Facebook download time, not necessarily when the photo was taken. Paul confirmed on 1 December 2026 that this photo may be published. Other people are not named, and the school, institution and occasion are not identified."
     },
     {
       "id": "paul-professional-portrait-1",

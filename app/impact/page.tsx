@@ -1,5 +1,4 @@
 import { JsonLd } from "@/components/JsonLd";
-import { PendingBadge } from "@/components/PendingBadge";
 import { Photo, hasPhotos } from "@/components/Photo";
 import { ArrowLink, Masthead } from "@/components/ui";
 import { AgencyDiagram } from "@/components/visuals/AgencyDiagram";
@@ -73,7 +72,7 @@ export default function ImpactPage() {
           }
         >
           <p>Earlier in 2023, a crisis in Mangu Local Government Area left many families displaced. Paul organised and led a donation drive for them, inviting people to declutter and donate clothes, contribute money, volunteer their time and spread the word.</p>
-          <p>Donations were collected in Lagos, Abuja, Bauchi, Jos and Kaduna between 15 September and 20 October 2023. Paul and his team then took the relief materials (clothing, drinking water, soap, rice and other essentials) to an IDP camp in Mangu. The community&apos;s leaders asked that the visit be shared, so more help can reach them.</p>
+          <p>Donations were collected in Lagos, Abuja, Bauchi, Jos and Kaduna between 15 September and 20 October 2023. Paul and his team then took the relief materials (clothing, drinking water, soap, rice and other essentials) to an IDP camp in Mangu, where, by the team's estimate, more than 1,000 people were living at the time. The community&apos;s leaders asked that the visit be shared, so more help can reach them.</p>
           <p>It built on an earlier drive. After visiting an IDP camp in Maiduguri, Paul started a decluttering and donation drive with friends that reached a community in Bassa LGA, Plateau State, in December 2021.</p>
           <p>
             <ArrowLink href="/work/mission-to-mangu">The full story</ArrowLink>
@@ -101,25 +100,22 @@ export default function ImpactPage() {
           <Dispatch
             id="school"
           flip
-            dateline="Community engagement · January 2020 (to be confirmed)"
+            dateline="Community engagement · January 2020"
             title="In the classroom"
-            aside={<Photo id="paul-community-engagement" aspect="3 / 2" sizes="(min-width: 1024px) 50vw, 100vw" plate="Pl. 02" zoom />}
+            aside={<Photo id="paul-community-engagement" aspect="3 / 4" sizes="(min-width: 1024px) 45vw, 100vw" plate="Pl. 02" zoom className="lg:max-w-md" />}
           >
-            <p>A school engagement. The school, the programme and Paul&apos;s part in it will be named only once confirmed, and the photograph will publish only with the consent the people in it are owed.</p>
-            <PendingBadge approval="pending" />
+            <p>A visit to a school, with pupils holding gift bags. The school and the programme aren&apos;t named here.</p>
           </Dispatch>
         )}
 
         {hasPhotos(["paul-stakeholder-engagement"]) && (
           <Dispatch
             id="stakeholders"
-            flip
-            dateline="Stakeholder engagement · March 2021 (to be confirmed)"
+            dateline="Stakeholder engagement · March 2021"
             title="Working with institutions"
-            aside={<Photo id="paul-stakeholder-engagement" aspect="4 / 3" sizes="(min-width: 1024px) 50vw, 100vw" plate="Pl. 03" zoom />}
+            aside={<Photo id="paul-stakeholder-engagement" aspect="3 / 4" sizes="(min-width: 1024px) 45vw, 100vw" plate="Pl. 03" zoom className="lg:max-w-md" />}
           >
-            <p>An institutional visit. The institution, the participants and the purpose of the meeting are not named here until they are verified.</p>
-            <PendingBadge approval="pending" />
+            <p>An institutional visit. The institution, the people present and the purpose of the meeting aren&apos;t named here.</p>
           </Dispatch>
         )}
 

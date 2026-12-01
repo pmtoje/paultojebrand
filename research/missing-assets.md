@@ -30,7 +30,7 @@ The originals sit in `assets-original/photography/`, which is git-ignored and ne
 | Shared meal | FB_IMG_1575268132591.jpg | No | Consent of the two other identifiable people. |
 | Additional professional portraits ×4 | not supplied | No | No studio portraits were found in the folder. The green-kaftan portrait (20220220_091420) is proposed as the hero instead. |
 
-**The repository is public.** Derivatives of the four photos awaiting consent are kept in the git-ignored `public/images/_review/`, so they are never committed. The same goes for preview screenshots that show them (`qa/screenshots/preview/`).
+**Update, 1 December 2026:** Paul confirmed that the four photos with other people in them may be published, so they are now in the public folders, with no one named. Before that, derivatives of photos awaiting consent were kept in the git-ignored `public/images/_review/`, so they are never committed. The same goes for preview screenshots that show them (`qa/screenshots/preview/`).
 
 ## Folder review (1 December 2026)
 

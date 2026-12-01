@@ -38,9 +38,11 @@ describe("photography manifest", () => {
     }
   });
 
-  it("photos with identifiable third parties require consent", () => {
+  it("photos with identifiable third parties carry a recorded consent decision", () => {
     for (const id of ["paul-community-engagement", "paul-stakeholder-engagement", "paul-professional-relationships", "paul-personal-history"]) {
-      expect(photos.find((p) => p.id === id)!.thirdPartyConsent).toBe("required");
+      const p = photos.find((x) => x.id === id)!;
+      expect(p.thirdPartyConsent).toBe("obtained");
+      expect(p.notes).toMatch(/Paul confirmed on 1 December 2026/);
     }
   });
 

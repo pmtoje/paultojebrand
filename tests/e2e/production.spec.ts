@@ -17,14 +17,12 @@ test.describe("production mode", () => {
     await expect(page.getByText("Nexford")).toHaveCount(0);
     await expect(page.getByText("I start with the rule")).toHaveCount(0);
     await expect(page.getByText("What I believe")).toHaveCount(0);
-    // Cleared photographs publish; photos awaiting consent do not.
+    // Cleared photographs publish, including those with other people once consent is recorded.
     await expect(page.getByRole("img", { name: /grey button-down shirt/ }).first()).toBeVisible();
-    await expect(page.getByRole("img", { name: /group selfie/ })).toHaveCount(0);
     await page.goto("/impact");
-    await expect(page.getByRole("img", { name: /school courtyard/ })).toHaveCount(0);
+    await expect(page.getByRole("img", { name: /school courtyard/ })).toHaveCount(1);
     await page.goto("/");
     await expect(page.getByText("Can't wait to tell the world my story.").first()).toBeVisible();
-    await expect(page.getByRole("img", { name: /shared? a meal|sharing a meal/ })).toHaveCount(0);
   });
 
   test("is indexable with sitemap and robots", async ({ page, request }) => {

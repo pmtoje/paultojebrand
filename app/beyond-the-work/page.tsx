@@ -117,7 +117,7 @@ export default function BeyondPage() {
                 <Photo id="paul-personal-history" aspect="4 / 3" sizes="(min-width: 768px) 50vw, 100vw" plate="Pl. 07" className="md:col-span-6" zoom />
                 <Photo id="paul-professional-relationships" aspect="4 / 3" sizes="(min-width: 768px) 42vw, 100vw" plate="Pl. 08" className="md:col-span-5 md:col-start-8 md:mt-24" zoom />
               </div>
-              <p className="caption mt-10 max-w-xl">Other people in these photographs are not named, and the photographs publish only with their consent.</p>
+              <p className="caption mt-10 max-w-xl">Other people in these photographs are not named.</p>
             </div>
           </section>
         </>

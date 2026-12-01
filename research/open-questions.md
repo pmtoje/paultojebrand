@@ -41,10 +41,9 @@ These are only the questions whose answers change what the site can say. Answer 
 25. ~~**Proposed photos.**~~ **Answered (1 Dec 2026):** all nine approved, with the green kaftan as the hero. Original question: Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
 26. **Confirmed work (round 5).** Now published from your confirmation and the repositories. Still needed:
    - **Answered 1 Dec 2026:** Credit360 (the "Oyinda" repository, now published), roles (co-founder of DKTA and StitchWorks, founding product manager of Wakeel; DKTA built the AltShop/AltBox hub), bank clearance (granted), team credits (co-product managers, engineers and DevOps), LendTrack (lendtrack.ng, a recovery company), and Blindside (may be named).
-   - **Blindside**: a URL or release date, when there is one.
+   - **Blindside**: the website URL and the four screening cities, when you'd like them listed.
    - **Wakeel** (now published as live since 2023): any figures you can share, such as agents, states or customers served.
    - **Mission to Mangu** (photos and video published 1 Dec 2026, with the community leaders' permission). Any figures you'd like stated, such as families reached or items delivered? Should any team members or partner organisations be credited by name? The site describes the Bassa drive (December 2021) only as context. Would you like it as its own entry?
-   - **Altphones** (published as a concept): your role, and whether it has moved beyond concept.
 27. **Instagram `its_paultoje`.** Is it yours, and should it be linked? Do you want X or Facebook listed (exact URLs)?
 28. **Beach photo T-shirt.** It shows a church name. Is that fine to publish (see question 11)?
 29. **Résumé.** Should the site offer a downloadable résumé? If so, please supply an approved PDF.

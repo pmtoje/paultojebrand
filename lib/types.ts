@@ -45,7 +45,7 @@ export interface CaseStudySections {
   lessons: SectionBody;
 }
 
-export type CoverKind = "gosa" | "agency" | "bordo" | "mangu" | "type";
+export type CoverKind = "gosa" | "agency" | "bordo" | "mangu" | "photo" | "type";
 
 export interface ProjectImage {
   src: string;
@@ -82,6 +82,12 @@ export interface Project {
   tags: string[];
   cover: CoverKind;
   gallery?: ProjectImage[];
+  /** Photo used as the cover when `cover` is "photo" (manifest id). */
+  coverPhoto?: string;
+  /** Documentary photographs from content/photography-manifest.json, shown as a sequence. */
+  photos?: string[];
+  /** A short documentary clip, served from public/video. Loads only when played. */
+  video?: { src: string; poster: string; caption: string; label: string };
   facts?: { items: ProjectFact[]; source: string };
   /** Slugs of related perspectives. */
   related?: string[];

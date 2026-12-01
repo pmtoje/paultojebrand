@@ -27,7 +27,7 @@ export default function HomePage() {
   const showBecoming = hasPhotos(["paul-2016-archive"]);
   const beyondIds = ["paul-coffee-portrait", "paul-cultural-portrait", "paul-coastal-reflection"];
   const showBeyond = hasPhotos(beyondIds);
-  const impactIds = ["paul-community-engagement", "paul-stakeholder-engagement"];
+  const impactIds = ["mangu-relief-gathering", "mangu-relief-unloading"];
 
   return (
     <>
@@ -270,8 +270,8 @@ export default function HomePage() {
           <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12">
             {hasPhotos(impactIds) && (
               <>
-                <Photo id="paul-community-engagement" aspect="3 / 4" sizes="(min-width: 1024px) 40vw, 100vw" plate="Pl. 02" className="lg:col-span-5" />
-                <Photo id="paul-stakeholder-engagement" aspect="3 / 4" sizes="(min-width: 1024px) 33vw, 100vw" plate="Pl. 03" className="lg:col-span-4 lg:col-start-8 lg:mt-40" />
+                <Photo id="mangu-relief-gathering" aspect="4 / 3" sizes="(min-width: 1024px) 58vw, 100vw" plate="Pl. 02 · Mission to Mangu" className="lg:col-span-7" />
+                <Photo id="mangu-relief-unloading" aspect="3 / 4" sizes="(min-width: 1024px) 33vw, 100vw" plate="Pl. 03" className="lg:col-span-4 lg:col-start-9 lg:mt-32" />
               </>
             )}
             <div className="grid gap-12 md:grid-cols-3 lg:col-span-12 lg:mt-12">

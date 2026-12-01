@@ -1019,6 +1019,410 @@
         "social": "/images/social/paul-2016-monday-1200x630.jpg"
       },
       "notes": "Screenshot of Paul's own Instagram post (its_paultoje). Date not visible; same phone and interface as the 2016 post. Crop removes the interface and other users' names. Approved for publication by Paul on 1 December 2026."
+    },
+    {
+      "id": "paul-studio-portrait",
+      "originalFilename": "IMG_4350.jpeg",
+      "optimisedFilename": "paul-studio-portrait",
+      "editorialCategory": "Studio portrait",
+      "category": "portraits",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 2012,
+      "height": 2576,
+      "alt": "Paul Toje in a navy suit, white shirt and black knitted tie, seated against a pale panelled wall",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 30%",
+        "mobile": "50% 25%"
+      },
+      "featured": true,
+      "pages": [
+        "/",
+        "/speaking",
+        "/about"
+      ],
+      "priority": 0,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/portraits/paul-studio-portrait",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-studio-portrait-thumb.webp",
+        "social": "/images/social/paul-studio-portrait-1200x630.jpg"
+      },
+      "notes": "Professional studio portrait supplied by Paul as the primary cover photo.",
+      "heroCandidate": true
+    },
+    {
+      "id": "mangu-relief-gathering",
+      "originalFilename": "IMG_1043.jpeg",
+      "optimisedFilename": "mangu-relief-gathering",
+      "editorialCategory": "Mission to Mangu: the gathering",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 2016,
+      "height": 1512,
+      "alt": "Displaced families gathered at a camp in Mangu, around bags of donated clothes and supplies unloaded from two cars",
+      "caption": "Relief materials arrive at the camp, Mangu, 2023.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "55% 70%",
+        "mobile": "55% 70%"
+      },
+      "featured": true,
+      "pages": [
+        "/work/mission-to-mangu",
+        "/",
+        "/impact"
+      ],
+      "priority": 20,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-gathering",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-gathering-thumb.webp",
+        "social": "/images/social/mangu-relief-gathering-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
+    },
+    {
+      "id": "mangu-relief-team",
+      "originalFilename": "IMG_1041.jpeg",
+      "optimisedFilename": "mangu-relief-team",
+      "editorialCategory": "Mission to Mangu: team and community",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 2016,
+      "height": 1512,
+      "alt": "Volunteers kneel beside the donations, surrounded by families from the camp",
+      "caption": "The team with families at the camp.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "50% 60%",
+        "mobile": "50% 60%"
+      },
+      "featured": false,
+      "pages": [
+        "/work/mission-to-mangu"
+      ],
+      "priority": 21,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-team",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-team-thumb.webp",
+        "social": "/images/social/mangu-relief-team-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
+    },
+    {
+      "id": "mangu-relief-crouching",
+      "originalFilename": "IMG_1033.jpeg",
+      "optimisedFilename": "mangu-relief-crouching",
+      "editorialCategory": "Mission to Mangu: handing over",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 1512,
+      "height": 2016,
+      "alt": "Volunteers crouch beside packed water and boxes of supplies among families at the camp",
+      "caption": "Handing over water, soap and clothing.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "50% 60%",
+        "mobile": "50% 60%"
+      },
+      "featured": false,
+      "pages": [
+        "/work/mission-to-mangu"
+      ],
+      "priority": 22,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-crouching",
+        "widths": [
+          480,
+          768,
+          1200,
+          1512
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-crouching-thumb.webp",
+        "social": "/images/social/mangu-relief-crouching-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
+    },
+    {
+      "id": "mangu-relief-arrival",
+      "originalFilename": "IMG_0950.jpeg",
+      "optimisedFilename": "mangu-relief-arrival",
+      "editorialCategory": "Mission to Mangu: at the school building",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 2016,
+      "height": 1512,
+      "alt": "Bags of clothing and boxes of supplies laid out before families seated along a school building",
+      "caption": "At the school building that housed families.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "45% 60%",
+        "mobile": "45% 60%"
+      },
+      "featured": false,
+      "pages": [
+        "/work/mission-to-mangu",
+        "/impact"
+      ],
+      "priority": 23,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-arrival",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-arrival-thumb.webp",
+        "social": "/images/social/mangu-relief-arrival-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
+    },
+    {
+      "id": "mangu-relief-unloading",
+      "originalFilename": "IMG_0938.jpeg",
+      "optimisedFilename": "mangu-relief-unloading",
+      "editorialCategory": "Mission to Mangu: unloading",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 1512,
+      "height": 2016,
+      "alt": "Volunteers unload bags of donations from the back of a red car",
+      "caption": "Unloading the donations.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "60% 55%",
+        "mobile": "60% 55%"
+      },
+      "featured": false,
+      "pages": [
+        "/work/mission-to-mangu",
+        "/"
+      ],
+      "priority": 24,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-unloading",
+        "widths": [
+          480,
+          768,
+          1200,
+          1512
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-unloading-thumb.webp",
+        "social": "/images/social/mangu-relief-unloading-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
+    },
+    {
+      "id": "mangu-relief-documenting",
+      "originalFilename": "IMG_0999.jpeg",
+      "optimisedFilename": "mangu-relief-documenting",
+      "editorialCategory": "Mission to Mangu: telling the story",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 2016,
+      "height": 1512,
+      "alt": "A volunteer films the handover, with colourful bags of clothing in the foreground",
+      "caption": "Documenting the handover so the community's story is told.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "50% 50%",
+        "mobile": "50% 50%"
+      },
+      "featured": false,
+      "pages": [
+        "/work/mission-to-mangu"
+      ],
+      "priority": 25,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-documenting",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-documenting-thumb.webp",
+        "social": "/images/social/mangu-relief-documenting-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
+    },
+    {
+      "id": "mangu-relief-overview",
+      "originalFilename": "IMG_0991.jpeg",
+      "optimisedFilename": "mangu-relief-overview",
+      "editorialCategory": "Mission to Mangu: the distribution",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 2016,
+      "height": 1512,
+      "alt": "Seen from above, the team addresses families gathered around the donated goods",
+      "caption": "The team speaks with families before distribution.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "50% 45%",
+        "mobile": "50% 45%"
+      },
+      "featured": false,
+      "pages": [
+        "/work/mission-to-mangu"
+      ],
+      "priority": 26,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-overview",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-overview-thumb.webp",
+        "social": "/images/social/mangu-relief-overview-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
+    },
+    {
+      "id": "mangu-relief-address",
+      "originalFilename": "IMG_0989.jpeg",
+      "optimisedFilename": "mangu-relief-address",
+      "editorialCategory": "Mission to Mangu: speaking with families",
+      "category": "community",
+      "source": "Supplied directly by Paul, 1 December 2026",
+      "available": true,
+      "width": 2016,
+      "height": 1512,
+      "alt": "Members of the team speak with families gathered in the camp courtyard",
+      "caption": "Listening to families at the camp.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved",
+      "thirdPartyConsent": "obtained",
+      "focal": {
+        "desktop": "50% 45%",
+        "mobile": "50% 45%"
+      },
+      "featured": false,
+      "pages": [
+        "/work/mission-to-mangu",
+        "/impact"
+      ],
+      "priority": 27,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/community/mangu-relief-address",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "mangu-relief-address-thumb.webp",
+        "social": "/images/social/mangu-relief-address-1200x630.jpg"
+      },
+      "notes": "Community leaders at the camp gave permission to publish, to tell the community's story and help it get more support (Paul, 1 December 2026)"
     }
   ]
 }

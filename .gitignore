@@ -26,3 +26,6 @@ qa/screenshots/preview/
 
 # Private source documents (flyers, letters): never committed
 assets-original/documents/
+
+# Private original video
+assets-original/video/

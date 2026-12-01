@@ -21,6 +21,8 @@ interface PhotoProps {
   fallback?: ReactNode;
   /** Crop tighter than the frame by enlarging around the focal point (1 = no change). */
   magnify?: number;
+  /** Fill the parent's box instead of setting an aspect ratio (for covers). */
+  fill?: boolean;
 }
 
 function Picture({ p, sizes, priority }: { p: PhotoEntry; sizes: string; priority: boolean }) {
@@ -48,12 +50,12 @@ function Picture({ p, sizes, priority }: { p: PhotoEntry; sizes: string; priorit
  * Production renders only photos whose publication checks have all cleared.
  * Preview renders a labelled plate for anything outstanding, so layouts can be reviewed honestly.
  */
-export function Photo({ id, aspect, sizes, priority = false, className = "", frameClassName = "", plate, caption = true, zoom = false, fallback = null, magnify = 1 }: PhotoProps) {
+export function Photo({ id, aspect, sizes, priority = false, className = "", frameClassName = "", plate, caption = true, zoom = false, fallback = null, magnify = 1, fill = false }: PhotoProps) {
   const p = getPhotoEntry(id);
   if (!shouldRender(p)) return <>{fallback}</>;
   const state = photoState(p);
   const ratio = aspect ?? (p.width && p.height ? `${p.width} / ${p.height}` : "4 / 5");
-  const style = { aspectRatio: ratio, "--focal-d": p.focal.desktop, "--focal-m": p.focal.mobile, "--mag": magnify } as CSSProperties;
+  const style = { aspectRatio: fill ? undefined : ratio, "--focal-d": p.focal.desktop, "--focal-m": p.focal.mobile, "--mag": magnify } as CSSProperties;
 
   const captionNode =
     caption === false ? null : (
@@ -83,8 +85,8 @@ export function Photo({ id, aspect, sizes, priority = false, className = "", fra
 
   const picture = <Picture p={p} sizes={sizes} priority={priority} />;
   return (
-    <figure className={className}>
-      <div className={`photo reveal-image ${frameClassName}`} style={style}>
+    <figure className={fill ? `h-full ${className}` : className}>
+      <div className={`photo reveal-image ${fill ? "h-full w-full" : ""} ${frameClassName}`} style={style}>
         {zoom ? (
           <Lightbox alt={p.alt} caption={p.caption} large={<Picture p={p} sizes="100vw" priority={false} />}>
             {picture}

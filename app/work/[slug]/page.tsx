@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { PendingBadge } from "@/components/PendingBadge";
 import { ProjectCover } from "@/components/ProjectCover";
+import { Photo } from "@/components/Photo";
+import { getPhotoEntry } from "@/lib/photos";
 import { StatusTag } from "@/components/ui";
 import { DeviceFigure } from "@/components/visuals/Devices";
 import { AgencyDiagram } from "@/components/visuals/AgencyDiagram";
@@ -26,6 +28,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 type Key = keyof Project["sections"];
+
+const isPortrait = (id: string) => {
+  const e = getPhotoEntry(id);
+  return (e.height ?? 1) > (e.width ?? 1);
+};
+
+/** Documentary photos after the cover, in pairs (a landscape beside a portrait where possible); a leftover sits alone, centred. */
+function fieldRows(ids: string[]): string[][] {
+  const rest = ids.slice(1);
+  const rows: string[][] = [];
+  for (let i = 0; i < rest.length; i += 2) rows.push(rest.slice(i, i + 2));
+  return rows;
+}
 const order: Key[] = ["context", "challenge", "insight", "contribution", "approach", "delivered", "outcome", "lessons"];
 
 function Section({ id, n, body }: { id: Key; n: number; body: string[] }) {
@@ -174,6 +189,52 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.slug === "agency-banking-network-development" && (
           <section aria-label="How agency banking works" className="inverse -mx-4 my-12 px-6 py-16 sm:mx-0 sm:px-12">
             <AgencyDiagram />
+          </section>
+        )}
+
+        {(project.photos?.length || project.video) && (
+          <section aria-labelledby="field" className="border-t border-rule py-14">
+            <h2 id="field" className="folio">
+              From the field
+            </h2>
+            <div className="mt-10 space-y-10 lg:space-y-14">
+              {fieldRows(project.photos ?? []).map((row, r) => (
+                <div key={row.join()} className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+                  {row.map((id, i) => {
+                    const e = getPhotoEntry(id);
+                    const portrait = (e.height ?? 1) > (e.width ?? 1);
+                    const span =
+                      row.length === 1 ? "lg:col-span-8 lg:col-start-3" : portrait ? "lg:col-span-5" : row.some((x) => isPortrait(x)) ? "lg:col-span-7" : "lg:col-span-6";
+                    return (
+                      <Photo
+                        key={id}
+                        id={id}
+                        aspect={portrait ? "3 / 4" : "4 / 3"}
+                        sizes={portrait ? "(min-width: 1024px) 38vw, 100vw" : "(min-width: 1024px) 55vw, 100vw"}
+                        plate={`Pl. ${String(r * 2 + i + 1).padStart(2, "0")}`}
+                        zoom
+                        className={span}
+                      />
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+            {project.video && (
+              <figure className="mt-16 lg:ml-[25%] lg:w-[66%]">
+                <video
+                  controls
+                  preload="none"
+                  playsInline
+                  poster={project.video.poster}
+                  aria-label={project.video.label}
+                  className="aspect-video w-full bg-plate"
+                >
+                  <source src={project.video.src} type="video/mp4" />
+                </video>
+                <figcaption className="caption mt-3">{project.video.caption}</figcaption>
+              </figure>
+            )}
           </section>
         )}
 

@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
+import { ProjectCover } from "@/components/ProjectCover";
 import { Masthead } from "@/components/ui";
 import { statusLabels } from "@/content/projects";
 import { getProjects } from "@/lib/content";
@@ -12,6 +13,7 @@ export const metadata = pageMetadata({
 });
 
 export default function WorkPage() {
+  const projects = getProjects();
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
@@ -22,7 +24,7 @@ export default function WorkPage() {
         <p className="caption mb-10 max-w-3xl">
           Status key: {Object.values(statusLabels).join(" · ")}. Numbers appear only where a public source supports them.
         </p>
-          <ProjectExplorer projects={getProjects()} />
+          <ProjectExplorer projects={projects} covers={Object.fromEntries(projects.map((p) => [p.slug, <ProjectCover key={p.slug} project={p} compact />]))} />
       </div>
     </>
   );

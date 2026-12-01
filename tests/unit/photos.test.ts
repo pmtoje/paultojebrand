@@ -19,7 +19,7 @@ describe("photography manifest", () => {
     const names = photos.map((p) => p.originalFilename);
     for (const o of originals) expect(names).toContain(o);
     expect(new Set(photos.map((p) => p.id)).size).toBe(photos.length);
-    expect(photos).toHaveLength(23);
+    expect(photos).toHaveLength(32);
     // Folder-review photos publish only because Paul approved them (1 December 2026), and only solo photos were proposed.
     for (const p of photos.filter((x) => x.source.includes("folder review"))) {
       expect(p.publicationApproval, p.id).toBe("approved");
@@ -59,8 +59,8 @@ describe("photography manifest", () => {
       if (photoState(p) !== "ready") expect(shouldRender(p, "production")).toBe(false);
       expect(shouldRender(p, "preview")).toBe(true);
     }
-    // The approved green-kaftan portrait leads the hero (Paul, 1 December 2026).
-    expect(heroPortraitId("production")).toBe("paul-forest-kaftan");
+    // Paul's studio portrait is the primary cover photo (Paul, 1 December 2026).
+    expect(heroPortraitId("production")).toBe("paul-studio-portrait");
   });
 
   it("originals are never committed or served", () => {
@@ -77,5 +77,16 @@ describe("photography manifest", () => {
       expect(p.derivatives!.basePath, p.id).toMatch(/^\/images\/_review\//);
       expect(p.derivatives!.social, p.id).toMatch(/^\/images\/_review\//);
     }
+  });
+
+  it("Mangu photos publish on the community leaders' recorded permission, with no number plates", () => {
+    const mangu = photos.filter((p) => p.id.startsWith("mangu-relief-"));
+    expect(mangu.length).toBeGreaterThanOrEqual(6);
+    for (const p of mangu) {
+      expect(p.thirdPartyConsent, p.id).toBe("obtained");
+      expect(p.notes, p.id).toMatch(/leaders .*permission/);
+    }
+    // Frames showing a legible number plate (IMG_0937, IMG_0933, IMG_0944) were deliberately not used.
+    for (const f of ["IMG_0937.jpeg", "IMG_0933.jpeg", "IMG_0944.jpeg"]) expect(photos.map((p) => p.originalFilename)).not.toContain(f);
   });
 });

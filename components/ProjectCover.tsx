@@ -2,13 +2,14 @@ import type { Project } from "@/lib/types";
 import { gosaScreens } from "@/content/projects";
 import { BrowserFrame, PhoneFrame } from "./visuals/Devices";
 import { NigeriaMap } from "./visuals/NigeriaMap";
+import { Photo } from "./Photo";
 
 /**
  * The art-directed visual for each piece of work: genuine product screenshots,
  * factual maps or explanatory artwork. Never a personal photograph standing in
  * for documentary evidence of a project.
  */
-export function ProjectCover({ project, priority = false, compact = false }: { project: Pick<Project, "cover" | "title" | "stage">; priority?: boolean; compact?: boolean }) {
+export function ProjectCover({ project, priority = false, compact = false }: { project: Pick<Project, "cover" | "title" | "stage" | "coverPhoto">; priority?: boolean; compact?: boolean }) {
   if (project.cover === "gosa") {
     return (
       <div className="inverse relative h-full w-full overflow-hidden p-6 sm:p-10">
@@ -23,6 +24,9 @@ export function ProjectCover({ project, priority = false, compact = false }: { p
         <AgentNetworkArt className="h-full w-full" />
       </div>
     );
+  }
+  if (project.cover === "photo" && project.coverPhoto) {
+    return <Photo id={project.coverPhoto} fill caption={false} priority={priority} sizes="(min-width: 1024px) 60vw, 100vw" className="h-full w-full" />;
   }
   if (project.cover === "mangu") {
     return (

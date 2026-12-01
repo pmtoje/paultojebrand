@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { replaceQuery, useQueryString } from "@/lib/use-query-string";
 import { statusLabels } from "@/content/projects";
 import { filterProjects } from "@/lib/content";
 import type { Project, WorkIndustry, WorkStatus } from "@/lib/types";
-import { ProjectCover } from "./ProjectCover";
 import { PendingBadge } from "./PendingBadge";
 import { StatusTag } from "./ui";
 
-export function ProjectExplorer({ projects }: { projects: Project[] }) {
+/** Covers are rendered on the server (they read the photo manifest) and passed in by slug. */
+export function ProjectExplorer({ projects, covers }: { projects: Project[]; covers: Record<string, ReactNode> }) {
   // Filters live in the URL so a filtered view can be shared.
   const search = useQueryString();
   const q = useMemo(() => new URLSearchParams(search), [search]);
@@ -77,7 +77,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
             <li key={p.slug} className="border-b border-rule">
               <article className="grid gap-8 py-10 md:grid-cols-12 md:gap-10 lg:py-14">
                 <Link href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true" className={`block aspect-[4/3] overflow-hidden md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : ""}`}>
-                  <ProjectCover project={p} compact />
+                  {covers[p.slug]}
                 </Link>
                 <div className={`md:col-span-6 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
                   <p className="flex flex-wrap items-center gap-x-5 gap-y-2">

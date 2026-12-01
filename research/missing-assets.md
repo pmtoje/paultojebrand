@@ -60,8 +60,17 @@ The originals sit in `assets-original/photography/`, which is git-ignored and ne
 2. In the manifest, set `thirdPartyConsent` to `"obtained"` and remove the cleared lines from `outstanding`.
 3. Run `npm run photos` (it moves the photo out of `_review/`), commit, and rebuild. The layouts already hold a place for each photo.
 
+## Supplied directly (1 December 2026)
+
+| Photo | Use |
+|---|---|
+| IMG_4350, studio portrait | **Homepage hero** (primary cover photo) and press photo |
+| Eight photos from the Mission to Mangu camp visit (IMG_1043, 1041, 1033, 0950, 0938, 0999, 0991, 0989) | Mission to Mangu case study, Impact page and homepage. Published with the permission of the community leaders at the camp. |
+| 20-second video from the camp | Mission to Mangu case study. Re-encoded to 720p (5.9 MB), metadata stripped, loads only when played. |
+
+Left out: IMG_1042 (near-duplicate), IMG_0996 (tilted), and IMG_0937, IMG_0933 and IMG_0944, which show a legible car number plate.
+
 ## Still wanted
 
-- The four professional portraits, at 2400px or larger.
 - Any approved project photographs, such as Bordo Village or agency banking fieldwork, with consent from the people in them.
 - A landscape photograph of Paul for wide compositions. Every approved photo of him alone is portrait-oriented.

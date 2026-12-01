@@ -52,7 +52,8 @@ describe("content integrity", () => {
     expect(Object.values(c.sections).every((s) => s === null)).toBe(true);
     for (const p of projects.filter((x) => x.organisation === "The Alternative Bank")) {
       expect(p.credits.join(" "), p.slug).toMatch(/The Alternative Bank/);
-      expect(p.credits.join(" "), p.slug).toMatch(/AI-assisted/);
+      // Software builds must say they were AI-assisted; product roles like Wakeel aren't builds.
+      if (p.role.includes("AI-assisted")) expect(p.credits.join(" "), p.slug).toMatch(/AI-assisted/);
       // Internal bank repositories are never linked from the public site.
       for (const e of p.evidence) expect(e.url, p.slug).toBeUndefined();
     }

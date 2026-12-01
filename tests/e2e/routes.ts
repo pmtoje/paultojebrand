@@ -5,6 +5,8 @@ export const detailRoutes = [
   "/work/gosa-cooperative-operating-system",
   "/work/agency-banking-network-development",
   "/work/bordo-village-rural-transformation",
+  "/work/araf-retail-asset-factory",
+  "/work/stitchworks-collective",
   "/perspectives/innovation-the-key-to-nigerias-development",
   "/perspectives/the-politics-of-the-corporate-world",
   "/perspectives/category/technology-and-society",
@@ -14,4 +16,4 @@ export const detailRoutes = [
 export const allRoutes = [...staticRoutes, ...detailRoutes];
 
 /** Preview-only routes (pending content). */
-export const previewRoutes = ["/perspectives/writing-the-rulebook-first", "/work/wakeel", "/perspectives/category/product-strategy"];
+export const previewRoutes = ["/perspectives/writing-the-rulebook-first", "/work/credit360", "/perspectives/category/product-strategy"];

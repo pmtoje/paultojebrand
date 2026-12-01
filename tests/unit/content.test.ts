@@ -24,7 +24,8 @@ describe("visibility", () => {
 
   it("production never exposes unconfirmed ventures, principles or first-person drafts", () => {
     const prod = getProjects("production").map((v) => v.slug);
-    for (const slug of ["dkta", "wakeel", "altbox-altphones", "stitchworks-collective", "credit360", "araf"]) expect(prod).not.toContain(slug);
+    expect(prod).not.toContain("credit360");
+    for (const slug of ["dkta", "wakeel", "altbox-altshops", "stitchworks-collective", "araf-retail-asset-factory", "pay-with-araf"]) expect(prod).toContain(slug);
     expect(getPrinciples("production")).toHaveLength(0);
     for (const d of Object.values(draftCopy)) expect(isVisible(d, "production")).toBe(false);
     expect(isVisible(photoTerms, "production")).toBe(false);
@@ -45,10 +46,15 @@ describe("content integrity", () => {
     }
   });
 
-  it("candidate ventures are pending, undocumented and never claim outcomes", () => {
-    for (const p of projects.filter((x) => x.cover === "type")) {
-      expect(p.approval).toBe("pending");
-      expect(Object.values(p.sections).every((s) => s === null)).toBe(true);
+  it("unconfirmed candidates are pending and undocumented; employer work credits the employer and states AI assistance", () => {
+    const c = projects.find((x) => x.slug === "credit360")!;
+    expect(c.approval).toBe("pending");
+    expect(Object.values(c.sections).every((s) => s === null)).toBe(true);
+    for (const p of projects.filter((x) => x.organisation === "The Alternative Bank")) {
+      expect(p.credits.join(" "), p.slug).toMatch(/The Alternative Bank/);
+      expect(p.credits.join(" "), p.slug).toMatch(/AI-assisted/);
+      // Internal bank repositories are never linked from the public site.
+      for (const e of p.evidence) expect(e.url, p.slug).toBeUndefined();
     }
   });
 
@@ -114,7 +120,7 @@ describe("work filters", () => {
     expect(filterProjects(all, { status: "all", industry: "all" })).toHaveLength(all.length);
   });
   it("filters by status and industry together", () => {
-    expect(filterProjects(all, { status: "historical" }).map((p) => p.slug).sort()).toEqual(["agency-banking-network-development", "bordo-village-rural-transformation"]);
+    expect(filterProjects(all, { status: "historical" }).map((p) => p.slug).sort()).toEqual(["agency-banking-network-development", "bordo-village-rural-transformation", "wakeel", "wakeelboost"]);
     expect(filterProjects(all, { industry: "Community" }).map((p) => p.slug)).toEqual(["bordo-village-rural-transformation"]);
     expect(filterProjects(all, { status: "in-development", industry: "Community" })).toHaveLength(0);
   });

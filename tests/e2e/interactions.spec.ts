@@ -4,16 +4,16 @@ test.describe("work filters", () => {
   test("filter by status, sync to URL, survive reload, and clear", async ({ page }) => {
     await page.goto("/work");
     const count = page.getByRole("status").filter({ hasText: /entr/ });
-    await expect(count).toHaveText("9 entries");
+    await expect(count).toHaveText("13 entries");
     await page.getByLabel("Status").selectOption("historical");
     await expect(page).toHaveURL(/status=historical/);
     await expect(page.getByRole("heading", { level: 2, name: /Bordo Village/ })).toBeVisible();
     await page.reload();
     await expect(page.getByLabel("Status")).toHaveValue("historical");
-    await page.getByLabel("Industry").selectOption("Fintech");
+    await page.getByLabel("Industry").selectOption("Creative industries");
     await expect(page.getByText("No work matches those filters.")).toBeVisible();
     await page.getByRole("button", { name: "Clear filters" }).click();
-    await expect(count).toHaveText("9 entries");
+    await expect(count).toHaveText("13 entries");
     await expect(page).toHaveURL(/\/work$/);
   });
 });

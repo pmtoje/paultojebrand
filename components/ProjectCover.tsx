@@ -31,10 +31,18 @@ export function ProjectCover({ project, priority = false, compact = false }: { p
       </div>
     );
   }
+  // Typographic plate for work without approved imagery: a finished cover, not a placeholder.
+  const initial = project.title.replace(/^[^A-Za-z]+/, "").charAt(0);
   return (
-    <div className="plate-empty flex h-full w-full flex-col justify-between p-6 sm:p-8">
-      <span className="label text-bronze-ink">{project.stage}</span>
-      <span className="headline text-[clamp(1.75rem,1.2rem+2vw,3rem)] italic text-ink">{project.title}</span>
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden border border-rule bg-paper p-6 sm:p-8">
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-[0.18em] -right-[0.04em] font-serif text-[clamp(10rem,6rem+14vw,22rem)] italic leading-none text-forest opacity-[0.07]">
+        {initial}
+      </span>
+      <span className="label relative flex items-center gap-3 text-bronze-ink">
+        <span aria-hidden="true" className="h-px w-8 bg-bronze" />
+        {project.stage}
+      </span>
+      <span className="headline relative max-w-[16ch] text-[clamp(1.6rem,1.1rem+1.8vw,2.75rem)] italic text-ink">{project.title.split(":")[0]}</span>
     </div>
   );
 }

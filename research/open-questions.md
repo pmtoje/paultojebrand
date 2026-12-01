@@ -39,7 +39,16 @@ These are only the questions whose answers change what the site can say. Answer 
 23. **Draft copy in your voice.** Approve or rewrite "How I think", "What comes next", the Becoming Paul reflection and the Beyond the Work introduction (`content/site.ts` → `draftCopy`).
 24. **Photo consent.** Can the school (children), the institutional visit, the group selfie and the shared meal be published? Whose consent do you have? Can you name the school or programme, the institution and the occasion?
 25. **Proposed photos.** Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
-26. **Venture candidates.** For Credit360 and ARAF (new in this brief), and Wakeel, ALTBOX/Altphones, DKTA and StitchWorks: what each is, its stage, your role, and what can be public.
+26. **Confirmed work (round 5).** Now published from your confirmation and the repositories. Still needed:
+   - **Your role or title** on each. They show "to be confirmed".
+   - **Credit360**: one or two sentences on what it is. It stays hidden until then.
+   - **The "Mangy" project you organised.** Is this Mangu, in Plateau State? What was it, when, and what was your part? Please send the link to the social media post. Social platforms can't be reached from here.
+   - **LendTrack**: the live URL, and what LendTrack does.
+   - **Blindside**: may the film be named publicly, and is there a URL or release date?
+   - **The second contributor** on ARAF, WakeelBoost and Pay with ARAF: how should they be credited?
+   - **DKTA and the AltShop/AltBox hub**: the hub's repository is named "Dkta". Did DKTA build it for the bank?
+   - **Employer clearance**: has The Alternative Bank agreed to these internal platforms being described publicly? The site describes them only at a high level.
+   - **Altphones**: it wasn't in your confirmed list, so it has been removed. Was that right?
 27. **Instagram `its_paultoje`.** Is it yours, and should it be linked? Do you want X or Facebook listed (exact URLs)?
 28. **Beach photo T-shirt.** It shows a church name. Is that fine to publish (see question 11)?
 29. **Résumé.** Should the site offer a downloadable résumé? If so, please supply an approved PDF.

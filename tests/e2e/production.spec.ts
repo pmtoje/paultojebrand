@@ -11,9 +11,8 @@ test.describe("production mode", () => {
 
   test("unconfirmed ventures, drafts and uncleared photos are hidden", async ({ page }) => {
     await page.goto("/work");
-    for (const name of ["DKTA", "Wakeel", "ALTBOX and Altphones", "StitchWorks Collective", "Credit360", "ARAF"]) {
-      await expect(page.getByRole("heading", { name })).toHaveCount(0);
-    }
+    await expect(page.getByRole("heading", { name: "Credit360" })).toHaveCount(0);
+    for (const name of ["DKTA", "StitchWorks Collective", "Wakeel"]) await expect(page.getByRole("heading", { name, exact: true })).toHaveCount(1);
     await page.goto("/about");
     await expect(page.getByText("Nexford")).toHaveCount(0);
     await expect(page.getByText("I start with the rule")).toHaveCount(0);

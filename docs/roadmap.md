@@ -22,8 +22,8 @@
 
 - Publish one essay a month, and cross-post to Medium with the canonical URL pointing at the site.
 - Publish venture entries (DKTA, Wakeel, ALTBOX/Altphones, StitchWorks) as each is confirmed, with an honest stage label.
-- ~~Add an RSS/Atom feed for writing.~~ Done: `/feed.xml` (Atom).
-- Media kit: done at `/media`, with copyable and downloadable bios. Still needs a portrait and Paul's approval of the photo terms (open question 21).
+- ~~Add an RSS/Atom feed for writing.~~ Done: `/feed.xml` (Atom), now covering Perspectives.
+- Speaking & media kit: done at `/speaking`, with bios in 50, 100 and 250 words, topics and a downloadable kit. Still needs a portrait and Paul's approval of the photo terms (open question 21).
 - Optional, privacy-respecting analytics with disclosure, e.g. Vercel Web Analytics, which is cookieless.
 
 ## 3–12 months

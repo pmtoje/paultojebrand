@@ -1,3 +1,5 @@
+> **Superseded (1 December 2026):** photographs are now managed in `content/photography-manifest.json`, with status in `research/missing-assets.md`. The notes below are kept as history.
+
 # Visual Assets Register
 
 The order of preference used: (1) authorised photos of Paul, (2) authorised project photos, (3) official logos, (4) genuine product screenshots, (5) original diagrams based on verified facts, (6) licensed contextual photography.

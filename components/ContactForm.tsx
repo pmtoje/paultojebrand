@@ -15,7 +15,7 @@ const statusMessages: Record<Exclude<Status, "idle" | "submitting">, string> = {
   error: "Something went wrong while sending. Please try again, or reach Paul on LinkedIn.",
 };
 
-export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
+export function ContactForm({ linkedinUrl, defaultTopic = "" }: { linkedinUrl: string; defaultTopic?: string }) {
   const [localStatus, setStatus] = useState<Status>("idle");
   // After a no-JavaScript submission the server redirects back with ?status=…
   const queryStatus = new URLSearchParams(useQueryString()).get("status");
@@ -72,10 +72,10 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
     }
   }
 
-  const field = "mt-2 block w-full min-h-12 rounded-sm border bg-ivory px-4 py-3 text-base text-ink aria-[invalid=true]:border-[#9b2c2c] focus:border-forest-700";
+  const field = "mt-2 block w-full min-h-12 border bg-canvas px-4 py-3 text-base text-ink aria-[invalid=true]:border-danger focus:border-ink";
   const errorText = (name: keyof FieldErrors) =>
     errors[name] ? (
-      <p id={`${name}-error`} className="mt-1 text-sm font-medium text-[#9b2c2c]">
+      <p id={`${name}-error`} className="mt-1 text-sm font-medium text-danger">
         {errors[name]}
       </p>
     ) : null;
@@ -94,7 +94,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
         tabIndex={-1}
         role={positive ? "status" : "alert"}
         aria-live={positive ? "polite" : "assertive"}
-        className={showStatus ? `border-l-4 p-4 ${positive ? "border-forest-700 bg-ivory" : "border-[#9b2c2c] bg-ivory"}` : "sr-only"}
+        className={showStatus ? `border-l-4 bg-canvas p-4 ${positive ? "border-forest" : "border-danger"}` : "sr-only"}
       >
         {showStatus && (
           <p>
@@ -128,7 +128,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
         </label>
         <label className="block text-sm font-medium">
           Topic <span aria-hidden="true">*</span>
-          <select name="topic" required defaultValue="" className={`${field} border-rule`} {...a11y("topic")}>
+          <select name="topic" required defaultValue={defaultTopic} className={`${field} border-rule`} {...a11y("topic")}>
             <option value="" disabled>
               Choose a topic
             </option>
@@ -161,7 +161,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
 
       <div>
         <label className="flex items-start gap-3 text-sm">
-          <input name="consent" type="checkbox" value="yes" required className="mt-0.5 h-5 w-5 accent-[var(--forest-700)]" {...a11y("consent")} />
+          <input name="consent" type="checkbox" value="yes" required className="mt-0.5 h-5 w-5 accent-[var(--forest)]" {...a11y("consent")} />
           <span>
             I have read the{" "}
             <Link href="/privacy" className="underline underline-offset-2">
@@ -180,7 +180,7 @@ export function ContactForm({ linkedinUrl }: { linkedinUrl: string }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest-700 px-9 py-3 font-semibold tracking-wide text-ivory transition-colors hover:bg-forest-900 disabled:opacity-70"
+        className="btn btn-primary px-9 disabled:opacity-70"
       >
         {status === "submitting" ? "Sending…" : "Send message"}
       </button>

@@ -1,0 +1,598 @@
+{
+  "$comment": "Photography manifest. Edit focal points, alt text, captions and approvals here; run `npm run photos` after adding originals to assets-original/photography/. A photo publishes in production only when available=true, publicationApproval is 'approved' or 'approved-by-owner-brief', thirdPartyConsent is 'not-required' or 'obtained', and `outstanding` is empty. See docs/content-guide.md.",
+  "updated": "2026-12-01",
+  "photos": [
+    {
+      "id": "paul-professional-candid",
+      "originalFilename": "IMG_0281.HEIC",
+      "optimisedFilename": "paul-professional-candid",
+      "editorialCategory": "Natural professional portrait",
+      "category": "portraits",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje smiling and looking to one side, in a grey button-down shirt, in an office",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "45% 22%",
+        "mobile": "45% 20%"
+      },
+      "featured": true,
+      "pages": [
+        "/",
+        "/about",
+        "/speaking"
+      ],
+      "priority": 1,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/portraits/paul-professional-candid",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-professional-candid-thumb.webp",
+        "social": "/images/social/paul-professional-candid-1200x630.jpg"
+      },
+      "notes": "Primary About portrait; hero fallback until the four professional portraits are supplied. File is JPEG data despite the .HEIC name."
+    },
+    {
+      "id": "paul-community-engagement",
+      "originalFilename": "20200122_082205.jpg",
+      "optimisedFilename": "paul-community-engagement",
+      "editorialCategory": "School engagement",
+      "category": "community",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje standing in a paved school courtyard; behind him, young pupils in white and green uniforms hold up gift bags",
+      "caption": "A school engagement, January 2020.",
+      "confirmedDate": null,
+      "dateToVerify": "2020-01-22",
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "required",
+      "focal": {
+        "desktop": "50% 30%",
+        "mobile": "50% 28%"
+      },
+      "featured": false,
+      "pages": [
+        "/impact",
+        "/"
+      ],
+      "priority": 2,
+      "crop": null,
+      "outstanding": [
+        "Identifiable children appear: guardian or school consent, or a privacy-preserving version, required",
+        "School, programme, location and Paul's role must be confirmed before any story is told"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/community/paul-community-engagement",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-community-engagement-thumb.webp",
+        "social": "/images/_review/social/paul-community-engagement-1200x630.jpg"
+      },
+      "notes": "Date inferred from the filename only (20200122). Preserve environmental context; do not crop to Paul alone."
+    },
+    {
+      "id": "paul-stakeholder-engagement",
+      "originalFilename": "IMG-20210304-WA0002.jpg",
+      "optimisedFilename": "paul-stakeholder-engagement",
+      "editorialCategory": "Institutional visit",
+      "category": "community",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 810,
+      "height": 1080,
+      "alt": "Paul Toje with four other men, seated in a formal reception room with ornate chairs and a patterned rug",
+      "caption": "An institutional visit, March 2021.",
+      "confirmedDate": null,
+      "dateToVerify": "2021-03-04",
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "required",
+      "focal": {
+        "desktop": "50% 40%",
+        "mobile": "50% 38%"
+      },
+      "featured": false,
+      "pages": [
+        "/impact",
+        "/"
+      ],
+      "priority": 3,
+      "crop": null,
+      "outstanding": [
+        "Consent of identifiable participants required",
+        "Do not name the institution, participants or purpose until verified"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/community/paul-stakeholder-engagement",
+        "widths": [
+          480,
+          768
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-stakeholder-engagement-thumb.webp",
+        "social": "/images/_review/social/paul-stakeholder-engagement-1200x630.jpg"
+      },
+      "notes": "Date inferred from the WhatsApp filename only. Preserve group composition."
+    },
+    {
+      "id": "paul-2016-archive",
+      "originalFilename": "IMG_1178.PNG",
+      "optimisedFilename": "paul-2016-archive",
+      "editorialCategory": "The 2016 story",
+      "category": "archive",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 540,
+      "height": 530,
+      "alt": "Paul Toje in a white kaftan with a wristwatch, photographed against a white background",
+      "caption": "“Can't wait to tell the world my story.” Instagram, 2 November 2016.",
+      "confirmedDate": "2016-11-02",
+      "dateToVerify": null,
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 35%",
+        "mobile": "50% 35%"
+      },
+      "featured": false,
+      "pages": [
+        "/",
+        "/about"
+      ],
+      "priority": 4,
+      "crop": {
+        "left": 0,
+        "top": 205,
+        "width": 540,
+        "height": 530
+      },
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/archive/paul-2016-archive",
+        "widths": [
+          480
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-2016-archive-thumb.webp",
+        "social": "/images/social/paul-2016-archive-1200x630.jpg"
+      },
+      "notes": "Original is a phone screenshot of Paul's own Instagram post (account its_paultoje). The caption and the date (2 November 2016) are verified against it. The crop keeps only the photograph, removing the phone interface and other users' names."
+    },
+    {
+      "id": "paul-coffee-portrait",
+      "originalFilename": "IMG_3569.JPG",
+      "optimisedFilename": "paul-coffee-portrait",
+      "editorialCategory": "Relaxed coffee portrait",
+      "category": "lifestyle",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 638,
+      "height": 1024,
+      "alt": "Paul Toje smiling on a café sofa, holding a takeaway coffee cup",
+      "caption": "A quieter morning.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "32% 58%",
+        "mobile": "32% 58%"
+      },
+      "featured": true,
+      "pages": [
+        "/beyond-the-work",
+        "/"
+      ],
+      "priority": 5,
+      "crop": {
+        "left": 240,
+        "top": 0,
+        "width": 638,
+        "height": 1024
+      },
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/lifestyle/paul-coffee-portrait",
+        "widths": [
+          480,
+          638
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-coffee-portrait-thumb.webp",
+        "social": "/images/social/paul-coffee-portrait-1200x630.jpg"
+      },
+      "notes": "Cropped on the left to remove a bag carrying an employer's logo."
+    },
+    {
+      "id": "paul-cultural-portrait",
+      "originalFilename": "IMG_0549.HEIC",
+      "optimisedFilename": "paul-cultural-portrait",
+      "editorialCategory": "Traditional attire",
+      "category": "culture",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje in a white two-piece outfit, a navy cap and dark sunglasses, standing beside a garden fountain",
+      "caption": "In traditional attire.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "58% 28%",
+        "mobile": "58% 25%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work",
+        "/"
+      ],
+      "priority": 6,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/culture/paul-cultural-portrait",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-cultural-portrait-thumb.webp",
+        "social": "/images/social/paul-cultural-portrait-1200x630.jpg"
+      },
+      "notes": "Caption stays neutral. Paul may describe the attire and occasion in his own words; nothing is inferred from clothing."
+    },
+    {
+      "id": "paul-coastal-reflection",
+      "originalFilename": "IMG_2946.HEIC",
+      "optimisedFilename": "paul-coastal-reflection",
+      "editorialCategory": "Beach photograph",
+      "category": "lifestyle",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 3024,
+      "height": 4032,
+      "alt": "Paul Toje standing knee-deep in the sea, with fishing boats on the horizon behind him",
+      "caption": "By the coast.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "45% 40%",
+        "mobile": "45% 38%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work",
+        "/"
+      ],
+      "priority": 7,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/lifestyle/paul-coastal-reflection",
+        "widths": [
+          480,
+          768,
+          1200,
+          1920
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-coastal-reflection-thumb.webp",
+        "social": "/images/social/paul-coastal-reflection-1200x630.jpg"
+      },
+      "notes": "Portrait original (3:4), so a wide 21:9 crop would cut the subject; layouts use the full portrait frame, with the sky as negative space. The T-shirt shows a church name: flagged to Paul (open question 11 on faith)."
+    },
+    {
+      "id": "paul-professional-relationships",
+      "originalFilename": "IMG_1118.JPG",
+      "optimisedFilename": "paul-professional-relationships",
+      "editorialCategory": "Professional group photograph",
+      "category": "career",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 1032,
+      "height": 774,
+      "alt": "A group selfie of seven people outdoors, Paul Toje among them",
+      "caption": "With colleagues.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "required",
+      "focal": {
+        "desktop": "50% 40%",
+        "mobile": "75% 40%"
+      },
+      "featured": false,
+      "pages": [
+        "/about",
+        "/"
+      ],
+      "priority": 8,
+      "crop": null,
+      "outstanding": [
+        "Consent of identifiable colleagues required",
+        "Do not name others, their roles or the occasion until confirmed"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/career/paul-professional-relationships",
+        "widths": [
+          480,
+          768,
+          1032
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-professional-relationships-thumb.webp",
+        "social": "/images/_review/social/paul-professional-relationships-1200x630.jpg"
+      },
+      "notes": "Documentary presentation."
+    },
+    {
+      "id": "paul-early-career",
+      "originalFilename": "IMG_5740.JPG",
+      "optimisedFilename": "paul-early-career",
+      "editorialCategory": "Earlier office portrait",
+      "category": "career",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 810,
+      "height": 810,
+      "alt": "Paul Toje in a lilac shirt and navy tie, taking a selfie in an open-plan office",
+      "caption": "Earlier in his career.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "60% 40%",
+        "mobile": "60% 40%"
+      },
+      "featured": false,
+      "pages": [
+        "/about",
+        "/"
+      ],
+      "priority": 9,
+      "crop": null,
+      "outstanding": [],
+      "derivatives": {
+        "basePath": "/images/career/paul-early-career",
+        "widths": [
+          480,
+          768
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-early-career-thumb.webp",
+        "social": "/images/social/paul-early-career-1200x630.jpg"
+      },
+      "notes": "Colleagues in the background are small and not identifiable. Year to be confirmed before it is placed on the timeline; the caption makes no date claim."
+    },
+    {
+      "id": "paul-personal-history",
+      "originalFilename": "FB_IMG_1575268132591.jpg",
+      "optimisedFilename": "paul-personal-history",
+      "editorialCategory": "Shared meal",
+      "category": "archive",
+      "source": "Owner's Google Drive folder \"Meeeee\", retrieved through the authorised Google Drive connector on 1 December 2026",
+      "available": true,
+      "width": 640,
+      "height": 640,
+      "alt": "Paul Toje sharing a meal from yellow bowls with two friends, seated on a wooden bench",
+      "caption": "A shared meal.",
+      "confirmedDate": null,
+      "dateToVerify": "2019-12-02",
+      "publicationApproval": "approved-by-owner-brief",
+      "thirdPartyConsent": "required",
+      "focal": {
+        "desktop": "50% 40%",
+        "mobile": "50% 40%"
+      },
+      "featured": false,
+      "pages": [
+        "/beyond-the-work",
+        "/about"
+      ],
+      "priority": 10,
+      "crop": null,
+      "outstanding": [
+        "Consent of the two other identifiable people required"
+      ],
+      "derivatives": {
+        "basePath": "/images/_review/archive/paul-personal-history",
+        "widths": [
+          480,
+          640
+        ],
+        "formats": [
+          "avif",
+          "webp"
+        ],
+        "thumb": "paul-personal-history-thumb.webp",
+        "social": "/images/_review/social/paul-personal-history-1200x630.jpg"
+      },
+      "notes": "Filename timestamp 1575268132591 corresponds to 2 December 2019 (UTC); this is the Facebook download time, not necessarily when the photo was taken."
+    },
+    {
+      "id": "paul-professional-portrait-1",
+      "originalFilename": null,
+      "optimisedFilename": "paul-professional-portrait-1",
+      "editorialCategory": "Additional professional portrait",
+      "category": "portraits",
+      "source": "Separately supplied files (not yet received)",
+      "available": false,
+      "width": null,
+      "height": null,
+      "alt": "Professional portrait of Paul Toje",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 30%",
+        "mobile": "50% 25%"
+      },
+      "featured": false,
+      "pages": [
+        "/",
+        "/speaking"
+      ],
+      "priority": 0,
+      "crop": null,
+      "outstanding": [
+        "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
+      ],
+      "derivatives": null,
+      "notes": "Candidate for the homepage hero; the best approved one wins."
+    },
+    {
+      "id": "paul-professional-portrait-2",
+      "originalFilename": null,
+      "optimisedFilename": "paul-professional-portrait-2",
+      "editorialCategory": "Additional professional portrait",
+      "category": "portraits",
+      "source": "Separately supplied files (not yet received)",
+      "available": false,
+      "width": null,
+      "height": null,
+      "alt": "Professional portrait of Paul Toje",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 30%",
+        "mobile": "50% 25%"
+      },
+      "featured": false,
+      "pages": [
+        "/",
+        "/speaking"
+      ],
+      "priority": 0,
+      "crop": null,
+      "outstanding": [
+        "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
+      ],
+      "derivatives": null,
+      "notes": "Candidate for the homepage hero; the best approved one wins."
+    },
+    {
+      "id": "paul-professional-portrait-3",
+      "originalFilename": null,
+      "optimisedFilename": "paul-professional-portrait-3",
+      "editorialCategory": "Additional professional portrait",
+      "category": "portraits",
+      "source": "Separately supplied files (not yet received)",
+      "available": false,
+      "width": null,
+      "height": null,
+      "alt": "Professional portrait of Paul Toje",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 30%",
+        "mobile": "50% 25%"
+      },
+      "featured": false,
+      "pages": [
+        "/",
+        "/speaking"
+      ],
+      "priority": 0,
+      "crop": null,
+      "outstanding": [
+        "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
+      ],
+      "derivatives": null,
+      "notes": "Candidate for the homepage hero; the best approved one wins."
+    },
+    {
+      "id": "paul-professional-portrait-4",
+      "originalFilename": null,
+      "optimisedFilename": "paul-professional-portrait-4",
+      "editorialCategory": "Additional professional portrait",
+      "category": "portraits",
+      "source": "Separately supplied files (not yet received)",
+      "available": false,
+      "width": null,
+      "height": null,
+      "alt": "Professional portrait of Paul Toje",
+      "caption": "Paul Toje.",
+      "confirmedDate": null,
+      "dateToVerify": null,
+      "publicationApproval": "pending",
+      "thirdPartyConsent": "not-required",
+      "focal": {
+        "desktop": "50% 30%",
+        "mobile": "50% 25%"
+      },
+      "featured": false,
+      "pages": [
+        "/",
+        "/speaking"
+      ],
+      "priority": 0,
+      "crop": null,
+      "outstanding": [
+        "File not yet supplied: the Meeeee folder holds 27 further images outside the approved list; Paul to say which four are the professional portraits"
+      ],
+      "derivatives": null,
+      "notes": "Candidate for the homepage hero; the best approved one wins."
+    }
+  ]
+}

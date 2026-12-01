@@ -5,7 +5,7 @@
 function Node({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
   return (
     <div className="relative z-10 flex flex-col items-center text-center">
-      <div className="flex h-20 w-20 items-center justify-center rounded-full border border-gold-line bg-forest-900 text-gold-lite sm:h-24 sm:w-24">{icon}</div>
+      <div className="flex h-20 w-20 items-center justify-center rounded-full border border-current/40 text-current sm:h-24 sm:w-24">{icon}</div>
       <p className="headline mt-5 text-2xl">{title}</p>
       <p className="mt-2 max-w-[15rem] text-sm leading-relaxed opacity-80">{body}</p>
     </div>
@@ -18,8 +18,8 @@ export function AgencyDiagram({ className = "" }: { className?: string }) {
   return (
     <figure className={className}>
       <div className="relative grid gap-12 md:grid-cols-3 md:gap-6">
-        <div aria-hidden="true" className="absolute left-1/2 top-10 hidden h-px w-2/3 -translate-x-1/2 border-t border-dashed border-gold-line md:block" />
-        <div aria-hidden="true" className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 border-l border-dashed border-gold-line md:hidden" />
+        <div aria-hidden="true" className="absolute left-1/2 top-10 hidden h-px w-2/3 -translate-x-1/2 border-t border-dashed border-current/35 md:block" />
+        <div aria-hidden="true" className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 border-l border-dashed border-current/35 md:hidden" />
         <Node
           title="Licensed bank"
           body="Holds the licence, the accounts and the risk. Sets the rules every agent follows."

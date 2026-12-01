@@ -1,16 +1,16 @@
-import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Container } from "@/components/Container";
-import { PendingBadge } from "@/components/PendingBadge";
-import { ArrowLink } from "@/components/ArrowLink";
+import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { PendingBadge } from "@/components/PendingBadge";
 import { ProjectCover } from "@/components/ProjectCover";
+import { StatusTag } from "@/components/ui";
 import { DeviceFigure } from "@/components/visuals/Devices";
 import { AgencyDiagram } from "@/components/visuals/AgencyDiagram";
-import { NigeriaMap } from "@/components/visuals/NigeriaMap";
-import { categoryLabels, sectionHeadings, statusLabels } from "@/content/projects";
+import { sectionHeadings } from "@/content/projects";
 import { getProject, getProjects, undocumentedSections } from "@/lib/content";
+import { getPerspectives } from "@/lib/perspectives";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
 import type { Project } from "@/lib/types";
 
 export const dynamicParams = false;
@@ -26,20 +26,43 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 type Key = keyof Project["sections"];
-const order: Key[] = ["overview", "problem", "context", "role", "organisation", "constraints", "execution", "delivered", "outcomes", "lessons", "status"];
+const order: Key[] = ["context", "challenge", "insight", "contribution", "approach", "delivered", "outcome", "lessons"];
 
-function Section({ id, title, body }: { id: Key; title: string; body: string[] }) {
+function Section({ id, n, body }: { id: Key; n: number; body: string[] }) {
   const asList = id === "delivered" && body.length > 1;
   return (
-    <section id={id} aria-labelledby={`h-${id}`} className="grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8">
-      <h2 id={`h-${id}`} className="eyebrow self-start md:col-span-3 md:pt-2">
-        {title}
+    <section id={id} aria-labelledby={`h-${id}`} className="reveal grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8 lg:py-16">
+      <h2 id={`h-${id}`} className="folio self-start md:col-span-3 md:pt-1.5">
+        <span className="num">{String(n).padStart(2, "0")}</span>
+        <span>{sectionHeadings[id]}</span>
       </h2>
-      <div className="md:col-span-9">
+      <div className="md:col-span-8 lg:col-span-7">
         {asList ? (
-          <ul className="prose-editorial">{body.map((b) => <li key={b.slice(0, 32)}>{b}</li>)}</ul>
+          <ul className="space-y-4">
+            {body.map((b) => {
+              const [head, ...tail] = b.split(": ");
+              return (
+                <li key={b.slice(0, 32)} className="grid grid-cols-[1.25rem_1fr] text-[1.0625rem] leading-relaxed">
+                  <span aria-hidden="true" className="text-bronze-ink">—</span>
+                  <span>
+                    {tail.length ? (
+                      <>
+                        <strong className="font-semibold">{head}:</strong> {tail.join(": ")}
+                      </>
+                    ) : (
+                      b
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         ) : (
-          <div className="prose-editorial">{body.map((b) => <p key={b.slice(0, 32)}>{b}</p>)}</div>
+          <div className={`prose-plain ${id === "insight" ? "headline text-[clamp(1.4rem,1.2rem+0.8vw,1.9rem)] italic" : "text-[1.0625rem] leading-[1.8]"}`}>
+            {body.map((b) => (
+              <p key={b.slice(0, 32)}>{b}</p>
+            ))}
+          </div>
         )}
       </div>
     </section>
@@ -54,9 +77,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const missing = undocumentedSections(project);
   const documented = order.filter((k) => project.sections[k]);
   const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
+  const related = getPerspectives().filter((p) => project.related?.includes(p.slug));
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.summary,
+          url: absoluteUrl(`/work/${project.slug}`),
+          creator: { "@type": "Person", "@id": `${absoluteUrl("/")}#person`, name: "Paul Toje" },
+          about: project.tags,
+        }}
+      />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -65,172 +100,177 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         ])}
       />
 
-      {/* Hero */}
-      <header className="on-dark bg-forest-900 text-ivory">
-        <Container className="pb-14 pt-12 sm:pt-16">
-          <nav aria-label="Breadcrumb" className="mb-12 text-sm text-ivory/70">
+      <header className="border-b border-rule">
+        <div className="wrap pb-12 pt-10 sm:pt-14">
+          <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
             <ol className="flex flex-wrap gap-2">
-              <li><Link href="/" className="link-underline">Home</Link> <span aria-hidden="true">/</span></li>
-              <li><Link href="/work" className="link-underline">Work</Link> <span aria-hidden="true">/</span></li>
-              <li aria-current="page" className="text-ivory">{project.title}</li>
+              <li>
+                <Link href="/work" className="link">
+                  Work
+                </Link>{" "}
+                <span aria-hidden="true">/</span>
+              </li>
+              <li aria-current="page">{project.title}</li>
             </ol>
           </nav>
-          <div className="flex flex-wrap items-center gap-4">
-            <p className="eyebrow">{categoryLabels[project.category]}</p>
-            <PendingBadge approval={project.approval} />
+          <div className="mt-12 grid gap-8 lg:grid-cols-12">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-3 lg:flex-col lg:items-start lg:pt-5">
+              <StatusTag status={project.status} className="text-ink-soft" />
+              <PendingBadge approval={project.approval} />
+            </div>
+            <div className="lg:col-span-9">
+              <h1 className="display max-w-[18ch] text-[length:var(--text-h1)]">{project.title}</h1>
+              <p className="lead mt-8 max-w-2xl text-ink-soft">{project.tagline}</p>
+            </div>
           </div>
-          <h1 className="display mt-6 max-w-5xl text-[length:var(--text-h1)]">{project.title}</h1>
-          <p className="headline mt-8 max-w-3xl text-[clamp(1.4rem,1.1rem+1vw,2rem)] italic text-gold-lite">{project.tagline}</p>
-
-          <dl className="mt-14 grid gap-8 border-t border-ivory/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-ink pt-6 text-[0.9375rem] md:grid-cols-5 lg:ml-[25%]">
             {[
+              ["Status", project.stage],
+              ["Industry", project.industry],
               ["Period", project.period],
               ["Organisation", project.organisation],
               ["Paul's role", project.role],
-              ["Status", statusLabels[project.status]],
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-ivory/60">{k}</dt>
-                <dd className="mt-2 text-lg leading-snug">{v}</dd>
+                <dt className="label text-ink-soft">{k}</dt>
+                <dd className="mt-1.5">{v}</dd>
               </div>
             ))}
           </dl>
-        </Container>
+        </div>
       </header>
 
-      {/* Lead visual */}
-      {project.cover === "gosa" && (
-        <div className="bg-forest-800">
-          <Container className="pb-0 pt-4">
-            <div className="aspect-[4/3] max-h-[44rem] w-full sm:aspect-[16/8]">
-              <ProjectCover project={project} priority />
-            </div>
-          </Container>
+      {project.cover !== "type" && (
+        <div className="wrap pt-10 lg:pt-14">
+          <div className="aspect-[16/9] overflow-hidden lg:aspect-[21/9]">
+            <ProjectCover project={project} priority />
+          </div>
+          {project.cover === "gosa" && <p className="caption mt-3">Demo data: all people and figures in these screenshots are fictional.</p>}
         </div>
       )}
-      {project.cover === "agency" && (
-        <section aria-label="How agency banking works" className="on-dark bg-forest-950 py-20 text-ivory">
-          <Container>
-            <AgencyDiagram />
-          </Container>
-        </section>
-      )}
-      {project.cover === "bordo" && (
-        <section aria-label="Location" className="on-dark bg-[#1a2c22] py-14 text-ivory">
-          <Container className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <NigeriaMap tone="dark" highlight={["jigawa", "lagos"]} label="Map of Nigeria marking Jigawa State in the north and Lagos in the south-west" className="w-full" />
-            </div>
-            <p className="text-sm leading-relaxed text-ivory/75 lg:col-span-4">
-              Bordo Village is in Jigawa State, in the far north of Nigeria. The marker shows the state capital, Dutse. Bordo&apos;s exact location is not given in the sources.
-            </p>
-          </Container>
-        </section>
-      )}
 
-      {/* Facts strip */}
       {project.facts && (
-        <section aria-labelledby="facts" className="bg-paper">
-          <Container className="py-14">
-            <h2 id="facts" className="sr-only">Documented facts</h2>
-            <dl className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-              {project.facts.items.map((f) => (
-                <div key={f.label} className="border-l-2 border-gold-line pl-5">
-                  <dt className="sr-only">{f.label}</dt>
-                  <dd>
-                    <span className="display block text-[clamp(2.75rem,2rem+3vw,5rem)] text-forest-700">{f.value}</span>
-                    <span className="mt-2 block leading-snug text-ink-soft">{f.label}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-8 text-sm text-ink-soft">Source: {project.facts.source}</p>
-          </Container>
+        <section aria-labelledby="facts" className="wrap pt-14">
+          <h2 id="facts" className="sr-only">
+            The work in numbers
+          </h2>
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-10 lg:ml-[25%] lg:grid-cols-4">
+            {project.facts.items.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse border-t border-rule pt-4">
+                <dt className="caption">{f.label}</dt>
+                <dd className="display text-[clamp(2.5rem,2rem+2vw,4rem)] text-forest">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="caption mt-6 max-w-2xl lg:ml-[25%]">Source: {project.facts.source}</p>
         </section>
       )}
 
-      {/* Body */}
-      <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:py-24">
-        <aside className="lg:col-span-3" aria-label="On this page">
-          <nav className="lg:sticky lg:top-28">
-            <p className="eyebrow mb-5">On this page</p>
-            <ol className="space-y-2 text-sm">
-              {documented.map((k) => (
-                <li key={k}>
-                  <a href={`#${k}`} className="link-underline text-ink-soft hover:text-ink">{sectionHeadings[k]}</a>
-                </li>
+      <div className="wrap py-10 lg:py-16">
+        {documented.map((k, i) => (
+          <Section key={k} id={k} n={i + 1} body={project.sections[k]!} />
+        ))}
+
+        {project.slug === "agency-banking-network-development" && (
+          <section aria-label="How agency banking works" className="inverse -mx-4 my-12 px-6 py-16 sm:mx-0 sm:px-12">
+            <AgencyDiagram />
+          </section>
+        )}
+
+        {project.gallery && (
+          <section aria-labelledby="gallery" className="border-t border-rule py-14">
+            <h2 id="gallery" className="folio">
+              Inside the product
+            </h2>
+            <div className="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-2">
+              {project.gallery.map((img, i) => (
+                <DeviceFigure key={img.src} image={img} sizes="(min-width: 768px) 45vw, 100vw" className={i % 2 ? "md:mt-20" : ""} />
               ))}
-              {project.gallery && <li><a href="#gallery" className="link-underline text-ink-soft hover:text-ink">Screens</a></li>}
-              <li><a href="#sources" className="link-underline text-ink-soft hover:text-ink">Sources</a></li>
-            </ol>
-          </nav>
-        </aside>
+            </div>
+          </section>
+        )}
 
-        <div className="lg:col-span-9">
-          {documented.map((k) => (
-            <Section key={k} id={k} title={sectionHeadings[k]} body={project.sections[k]!} />
-          ))}
+        {project.credits.length > 0 && (
+          <section aria-labelledby="credits" className="grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8">
+            <h2 id="credits" className="folio md:col-span-3">
+              Credits
+            </h2>
+            <ul className="space-y-2 text-ink-soft md:col-span-8">
+              {project.credits.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-          {project.gallery && (
-            <section id="gallery" aria-labelledby="h-gallery" className="border-t border-rule py-12">
-              <h2 id="h-gallery" className="eyebrow mb-10">Screens from the system</h2>
-              <div className="grid items-center gap-x-8 gap-y-14 md:grid-cols-6">
-                {project.gallery.map((img, i) => (
-                  <DeviceFigure
-                    key={img.src}
-                    image={img}
-                    sizes={img.device === "desktop" ? "(min-width: 1024px) 45vw, 95vw" : "(min-width: 1024px) 20vw, 70vw"}
-                    className={img.device === "mobile" ? "md:col-span-2" : i >= project.gallery!.length - 2 ? "md:col-span-3" : "md:col-span-4"}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
-
-          <section id="sources" aria-labelledby="h-sources" className="grid gap-8 border-t border-rule py-12 md:grid-cols-2">
-            <div>
-              <h2 id="h-sources" className="eyebrow mb-6">Evidence and sources</h2>
-              <ul className="space-y-5">
-                {project.evidence.map((e) => (
-                  <li key={e.label} className="border-l-2 border-forest-700 pl-4">
-                    {e.url ? <ArrowLink href={e.url} external className="text-forest-700">{e.label}</ArrowLink> : <span className="font-semibold">{e.label}</span>}
-                    <p className="mt-1 text-sm text-ink-soft">{e.note}</p>
+        {missing.length > 0 && (
+          <section aria-labelledby="undocumented" className="grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8">
+            <h2 id="undocumented" className="folio md:col-span-3">
+              Still being documented
+            </h2>
+            <div className="md:col-span-8">
+              <p className="text-ink-soft">These parts of the story will be added once Paul confirms them. Nothing is filled in by guesswork.</p>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                {missing.map((k) => (
+                  <li key={k} className="label text-ink-soft">
+                    {sectionHeadings[k]}
                   </li>
                 ))}
               </ul>
             </div>
-            {missing.length > 0 && (
-              <div className="bg-paper p-7" role="complementary" aria-label="Documentation status">
-                <h2 className="headline text-2xl">Still being documented</h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                  These parts of the story will be added once they can be verified and cleared for publication:
-                </p>
-                <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
-                  {missing.map((m) => (
-                    <li key={m} className="flex items-center gap-2">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-clay" />
-                      {sectionHeadings[m]}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </section>
-        </div>
-      </Container>
+        )}
 
-      {/* Next project */}
+        <section aria-labelledby="evidence" className="grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8">
+          <h2 id="evidence" className="folio md:col-span-3">
+            Evidence
+          </h2>
+          <ul className="space-y-5 md:col-span-8">
+            {project.evidence.map((e) => (
+              <li key={e.label}>
+                {e.url ? (
+                  <a href={e.url} target="_blank" rel="noopener noreferrer" className="link font-semibold">
+                    {e.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <span className="font-semibold">{e.label}</span>
+                )}
+                <p className="mt-1 text-[0.9375rem] text-ink-soft">{e.note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {related.length > 0 && (
+          <section aria-labelledby="related" className="grid gap-4 border-t border-rule py-12 md:grid-cols-12 md:gap-8">
+            <h2 id="related" className="folio md:col-span-3">
+              Related perspectives
+            </h2>
+            <ul className="space-y-4 md:col-span-8">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/perspectives/${r.slug}`} className="headline text-2xl hover:underline hover:decoration-1 hover:underline-offset-4">
+                    {r.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
       {next && next.slug !== project.slug && (
-        <Link href={`/work/${next.slug}`} className="on-dark group block bg-forest-950 text-ivory">
-          <Container className="grid items-center gap-8 py-16 md:grid-cols-12 lg:py-20">
-            <div className="md:col-span-8">
-              <p className="eyebrow">Next project</p>
-              <p className="headline mt-5 text-[length:var(--text-h2)]">
-                <span className="link-underline">{next.title}</span>
-              </p>
-            </div>
-            <p aria-hidden="true" className="display text-right text-8xl text-gold-lite transition-transform group-hover:translate-x-2 md:col-span-4">→</p>
-          </Container>
+        <Link href={`/work/${next.slug}`} className="group block bg-paper">
+          <div className="wrap flex flex-wrap items-end justify-between gap-6 py-14 lg:py-20">
+            <span>
+              <span className="label text-ink-soft">Next</span>
+              <span className="headline mt-3 block text-[clamp(1.75rem,1.4rem+1.6vw,3rem)] group-hover:italic">{next.title}</span>
+            </span>
+            <span aria-hidden="true" className="text-3xl transition-transform group-hover:translate-x-2">
+              →
+            </span>
+          </div>
         </Link>
       )}
     </article>

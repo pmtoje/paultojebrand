@@ -1,8 +1,8 @@
-# Quality Assurance & Security Report
+# Quality assurance, performance, accessibility and security report
 
-Updated 27 October 2026 after the redesign. Build: Next.js 16.4.3, Node 22.22.0, Chromium (Playwright 1.63.0).
+Version 3 (the "Institution Builder" redesign), 1 December 2026. Build: Next.js 16.4.6, Node 22, Chromium (Playwright 1.63.0), Lighthouse 12.
 
-All results below are from actual runs in the build environment. Lighthouse ran locally against `next start` over plain HTTP, so real-world numbers will depend on the host and the network.
+Every result below comes from an actual run in the build environment, against `next start` over local HTTP. Real-world numbers will depend on the host, the CDN and the visitor's network. Passing automated tests does not prove the site is free of bugs or fully secure.
 
 ## Results
 
@@ -10,78 +10,63 @@ All results below are from actual runs in the build environment. Lighthouse ran 
 |---|---|---|
 | TypeScript (strict) | `npm run typecheck` | Pass, 0 errors |
 | ESLint | `npm run lint` | Pass, 0 errors, 0 warnings |
-| Unit tests (Vitest) | `npm test` | **38 / 38 passed** |
-| End-to-end (Playwright) | `npm run test:e2e` | **77 passed, 0 failed, 1 skipped** (the mobile-only menu test, on the desktop project), on two consecutive full runs |
-| Production build | `npm run build` | Pass, 0 warnings, 28 routes (27 static or SSG, 1 dynamic `/api/contact`) |
-| Dependency audit | `npm audit` | 0 vulnerabilities |
-| Secret check | e2e bundle scan, plus a check that no `.env` file is tracked | No findings |
+| Unit tests (Vitest) | `npm test` | **55 / 55 passed** |
+| End-to-end (Playwright) | `npm run test:e2e` | **106 passed, 0 failed, 1 skipped** (a mobile-only test on the desktop project) |
+| Production build | `npm run build` | Pass. Every page is static or SSG except `/api/contact`. |
+| Dependency audit | `npm audit` | 0 vulnerabilities (production and development) |
+| Photo metadata | scan of all 66 published derivatives | 0 with EXIF, XMP or IPTC data |
 
-### What the e2e suite covers
+### What the tests cover
 
-- **All 15 public routes:** status 200, a single `h1`, title, description, canonical, Open Graph and valid JSON-LD. Titles are unique. The custom 404 returns status 404.
-- **Imagery (new):** every image on every route loads (`naturalWidth > 0`) and has descriptive alt text. Every GOSA gallery caption says the data is fictional. The homepage hero shows real work imagery above the fold at 1440×900, with "Explore my work" in view.
-- **Links:** every internal link on every route resolves, and external links carry `rel="noopener"`.
-- **Content rules:**
-  - Only the three confirmed profiles are linked.
-  - Medium essays keep their original title, date and link, and canonicalise to Medium.
-  - Case studies list undocumented sections instead of inventing them.
-  - Preview mode labels pending items, shows the portrait placeholder and serves `noindex`.
-  - Production hides pending items, the placeholder and aggregator-only education, and shows the map in place of the portrait.
-- **Interactions:** project filters (with URL sync, reload and clear), writing search and categories, related writing and share links.
-- **Contact form and API:**
-  - Accessible errors, with focus on the first invalid field. A valid submit works, with or without JavaScript.
-  - Cross-origin requests get 403; invalid input gets 422; oversized bodies get 413.
-  - Honeypot submissions get a decoy response.
-  - The 6th request in a window gets 429; GET gets 405.
-  - Production with no delivery configured returns 503.
-- **Security headers:** CSP, HSTS, nosniff, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`, with no `X-Powered-By`.
-- **Accessibility:** axe-core with WCAG 2.0/2.1/2.2 A and AA plus best practices on all 15 routes and the 404 page, with 0 violations, plus a check on the form's error state. The site now uses one art-directed palette and no longer follows the OS dark mode, so the separate dark-scheme pass was retired.
-- **Keyboard:** skip link, main navigation, and the full-screen mobile menu (`aria-expanded`, Escape to close), with visible focus.
-- **Responsive:** no horizontal overflow at desktop or Pixel 7 sizes. Fraunces loads, CLS stays under 0.1, and reduced motion is honoured.
-- **Production SEO:** `robots.txt`, the sitemap, Person JSON-LD with `sameAs`, and per-page Open Graph images for case studies and essays.
+- **Routes:** all 16 public routes (status 200, a single `h1`, unique title, description, canonical, Open Graph, valid JSON-LD), the 404 page, preview-only routes, and redirects from old URLs (`/writing`, `/media`, `/ventures`).
+- **Accessibility:** axe (WCAG 2.2 AA plus best practice) on every route, in **light and dark** themes. The contact form is also checked in its error state.
+- **Imagery:** every image loads and has alt text. Photos are served as AVIF and WebP with responsive sources. Originals are not served (404). The hero portrait is eager-loaded with `fetchpriority="high"`. The lightbox opens with the keyboard, closes with Escape and returns focus.
+- **Navigation:** skip link, the desktop nav and mobile drawer reach every section, the drawer closes on Escape, visible focus, theme switching applies immediately and **persists across pages**, and the system dark preference is respected.
+- **Interactions:** work filters (URL sync, reload, clear, empty state), perspectives search and categories (empty state), the article's reading progress, sources, author box and sharing, the speaking page's copy buttons, the media-kit download and the preset invitation topic.
+- **Contact:** accessible validation, successful submission (dry run), no-JavaScript fallback, same-origin check, field errors, size limit, honeypot, rate limit (5 per 10 minutes), and rejection of non-POST methods.
+- **Production mode:** no pending, draft or "awaiting" content anywhere. Unconfirmed ventures, first-person drafts and uncleared photos are hidden, while cleared photos show. The sitemap and `robots.txt` allow indexing. The feed excludes drafts. Share images render.
+- **Unit:** content integrity, banned inflated wording, bio word counts (50, 100 and 250 words), the editorial workflow (draft, review and scheduled states), the feed, contact validation, the photo manifest rules, and the image pipeline on a synthetic image carrying GPS data and a rotated orientation.
 
-### Lighthouse (production build, local, after the redesign)
+## Lighthouse (mobile profile: simulated slow 4G, mid-range phone)
 
-| Route | Mobile perf | Desktop perf | A11y | Best practices | SEO |
-|---|---|---|---|---|---|
-| `/` | 91 | 100 | 100 | 100 | 100 |
-| `/about` | 92 | 100 | 100 | 100 | 100 |
-| `/work` | 93 | 100 | 100 | 100 | 100 |
-| `/work/gosa-cooperative-operating-system` | 94 | 100 | 100 | 100 | 100 |
-| `/work/agency-banking-network-development` | 92 | 100 | 100 | 100 | 100 |
-| `/ventures` | 91 | 100 | 100 | 100 | 100 |
-| `/writing` | 93 | 100 | 100 | 100 | 100 |
-| `/writing/the-politics-of-the-corporate-world` | 93 | 100 | 100 | 100 | 100 |
-| `/principles` | 93 | 100 | 100 | 100 | 100 |
-| `/contact` | 92 | 100 | 100 | 100 | 100 |
+| Page (production build) | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 92 | 100 | 100 | 100 | 3.1 s | 0.008 | 160 ms |
+| `/about` | 86 | 100 | 100 | 100 | 3.7 s | 0 | 150 ms |
+| `/perspectives/the-politics-…` | 89 | 100 | 100 | 100 | 3.3 s | 0 | 130 ms |
+| `/speaking` | 88 | 100 | 100 | 100 | 3.5 s | 0 | 120 ms |
 
-Mobile LCP is 2.9–3.4 s under simulated slow 4G, and the LCP element is hero text. Desktop LCP is 0.7–0.8 s. CLS is at most 0.039 (`/writing` on desktop). Scores varied by about ±3 points between runs. One earlier run put `/work/gosa-…` at 89 on mobile.
+Preview-build runs of the same pages scored 86–97 for performance, with LCP between 2.1 s and 3.8 s. Simulated runs vary by several points from one run to the next. The GOSA case study scored 86, with a 3.8 s LCP (a large product screenshot).
 
-**Trade-off recorded:** switching to Fraunces's weight-only files would save about 60 KB of fonts and some mobile LCP, but it removes optical sizing and visibly degrades the display type. The optical-size files were kept, and the italic face was split out so it isn't preloaded.
+**Against the targets:** accessibility, best practices and SEO meet the targets (≥95) everywhere tested. CLS (≤0.1) and TBT are met. **Performance ≥90 and LCP ≤2.5 s are not reliably met** on the simulated slow-4G profile. Lighthouse's simulated profile is harsher than most 4G connections in Lagos, but it is representative of weaker networks.
 
-## Visual review
+Optimisations already made:
+- Self-hosted fonts. The 132 KB serif is not preloaded (this traded a brief font swap for 0.6–1.0 s of LCP). The italic is a separate 64 KB file loaded only when needed.
+- AVIF and WebP at four widths, with no upscaling and accurate `sizes`. The hero is eager and high-priority. Everything else is lazy-loaded.
+- CSS-only scroll animations and reading progress, so no animation JavaScript ships. The only client-side code is the header, theme switch, lightbox, filters and forms.
 
-Rendered screenshots were captured and inspected at 1440×900 and 390×844 for: home, About, Work, all three case studies, Ventures, Writing, an essay page, Principles, Contact and the 404 page. Defects found and fixed:
+Next steps if the target matters: serve from a CDN edge close to Lagos, inline critical CSS, subset Newsreader to the glyphs actually used, and give the hero a smaller `sizes` value on phones.
 
-1. The hero CTAs fell below the fold at 1440×900 because the two-line name was too tall. The name was reset to one line across the full width.
-2. The translucent sticky header looked grey-green over ivory. It is now solid.
-3. The case-study gallery left phones alone in rows with empty space. Screens are now paired desktop and phone, with the last row in halves.
-4. The browser frame in the GOSA feature ran into the viewport edge. The offset was removed.
-5. The mobile case-study lead image was cropped too tightly. It now uses 4:3 below `sm`.
-6. Large decorative gold numerals failed AA large-text contrast (2.8:1). `--gold-line` was darkened to #a07a38 (3.4:1).
-7. Generic sans in share images. They now use Fraunces.
+## Security review
 
-## Defects fixed in the first build (still covered by tests)
+| Area | Status |
+|---|---|
+| Response headers | CSP (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`), 2-year HSTS with preload, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` and COOP. `X-Powered-By` is removed. |
+| CSP trade-off | `script-src 'unsafe-inline'` is needed for Next.js on statically rendered pages and for the theme script that prevents a flash. There are no third-party scripts at all. |
+| Contact endpoint | Server-side zod validation, control characters stripped, single-line header fields, 16 KB body limit, same-origin check, honeypot, minimum and maximum form age, per-IP rate limit, and a never-false success message. Secrets are server-only, and a test confirms they're absent from client bundles. |
+| Rate-limit caveat | The limiter keeps its counts in memory, per instance. **Before launch,** add a shared-store or edge rate limit (see `docs/deployment.md`). |
+| HTML injection | Article HTML comes only from Markdown files in the repository. No user input is rendered as HTML. JSON-LD escapes `<`. |
+| Photos | Originals are git-ignored and never served. All metadata, including GPS, is stripped from derivatives. Uncleared photos never render in production. |
+| Privacy | No cookies, no analytics and no third-party requests. The theme choice is stored in the visitor's own browser. The privacy notice is updated to say so. |
+| Admin interface | None. Content is edited through Git, so there's no login to attack. Access control is GitHub's (turn on 2FA on the account). |
+| Publication review | Content states (`pending`, and `draft`, `review` or `scheduled`) gate production. Third-party consent gates photos. First-person drafts can't reach production unapproved. |
+| Dependencies | `npm audit`: 0 vulnerabilities. Next.js was updated to 16.4.6 for moderate advisories in 16.4.3. |
 
-Line breaks surviving in single-line contact fields, focus stolen after validation, Zod's eval probe tripping the CSP, the server-only loader leaking into client bundles, and a `playwright-core` version mismatch.
+## Known issues and limits
 
-## Known limitations and risks
-
-- **No photograph of Paul**, and no project photos. Social platforms, LinkedIn's image CDN, Wikimedia and Unsplash were all blocked by the build environment's network policy, and Paul's GitHub avatar is a default identicon. The site uses genuine product screenshots, a factual map and original diagrams instead. A portrait slot is ready (`content/site.ts → portrait`).
-- **Social research was index-only.** No Facebook, X, Instagram, TikTok, YouTube or Threads account could be found or opened, and the search tool declined some full-name person searches. See `research/social-accounts.md`.
-- **The GOSA build is AI-assisted.** The site says so, based on the commit history. Paul should confirm the wording.
-- The agency banking and Bordo case studies still lack roles, outcomes and photos. This is by design until Paul supplies them.
-- The rate limiter is per instance. The CSP allows `'unsafe-inline'` scripts (static prerendering). Contact delivery is untested against the live Resend API.
-- The placeholder domain `https://paultoje.com` stays in canonicals until `NEXT_PUBLIC_SITE_URL` is set.
-
-These are the checks that were run and what they found. They do not make the site bug-free or fully secure.
+- Performance is below 90 on some pages in Lighthouse's slow-4G simulation (see above).
+- Rate limiting is per instance, in memory.
+- The no-JavaScript contact fallback redirects to `/contact` even when the form was sent from `/speaking`.
+- Social platforms and Google Photos couldn't be reached from the build environment, so profile verification is partial (`research/social-accounts.md`).
+- HEIC decoding (via `heic-convert`) is implemented but untested on a real HEIC file. Every supplied ".HEIC" original was actually JPEG data.
+- Lighthouse and the screenshots ran in one environment, on one Chromium version. Safari and iOS rendering haven't been checked on a real device.

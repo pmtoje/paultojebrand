@@ -1,67 +1,44 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo } from "react";
 import { replaceQuery, useQueryString } from "@/lib/use-query-string";
-import type { Project, ProjectCategory, ProjectStatus } from "@/lib/types";
-import { categoryLabels, statusLabels } from "@/content/projects";
-import { filterProjects, type ProjectFilter } from "@/lib/content";
-import Link from "next/link";
+import { statusLabels } from "@/content/projects";
+import { filterProjects } from "@/lib/content";
+import type { Project, WorkIndustry, WorkStatus } from "@/lib/types";
 import { ProjectCover } from "./ProjectCover";
 import { PendingBadge } from "./PendingBadge";
-
-type FilterState = { category: ProjectCategory | "all"; status: ProjectStatus | "all"; year: number | "all" };
-const initial: FilterState = { category: "all", status: "all", year: "all" };
-
-function fromQuery(search: string, projects: Project[]): FilterState {
-  const q = new URLSearchParams(search);
-  const cat = q.get("category");
-  const st = q.get("status");
-  const yr = Number(q.get("year"));
-  return {
-    category: cat && cat in categoryLabels ? (cat as ProjectCategory) : "all",
-    status: st && st in statusLabels ? (st as ProjectStatus) : "all",
-    year: projects.some((p) => p.year === yr) ? yr : "all",
-  };
-}
+import { StatusTag } from "./ui";
 
 export function ProjectExplorer({ projects }: { projects: Project[] }) {
   // Filters live in the URL so a filtered view can be shared.
   const search = useQueryString();
-  const f = useMemo(() => fromQuery(search, projects), [search, projects]);
+  const q = useMemo(() => new URLSearchParams(search), [search]);
+  const statuses = useMemo(() => [...new Set(projects.map((p) => p.status))], [projects]);
+  const industries = useMemo(() => [...new Set(projects.map((p) => p.industry))].sort(), [projects]);
+  const st = q.get("status");
+  const ind = q.get("industry");
+  const status: WorkStatus | "all" = st && statuses.includes(st as WorkStatus) ? (st as WorkStatus) : "all";
+  const industry: WorkIndustry | "all" = ind && industries.includes(ind as WorkIndustry) ? (ind as WorkIndustry) : "all";
 
-  const update = (next: Partial<FilterState>) => {
-    const merged = { ...f, ...next };
-    const q = new URLSearchParams();
-    for (const [k, v] of Object.entries(merged)) if (v !== "all") q.set(k, String(v));
-    replaceQuery(q);
+  const update = (key: "status" | "industry", value: string) => {
+    const next = new URLSearchParams(search);
+    if (value === "all") next.delete(key);
+    else next.set(key, value);
+    replaceQuery(next);
   };
 
-  const categories = useMemo(() => [...new Set(projects.map((p) => p.category))], [projects]);
-  const statuses = useMemo(() => [...new Set(projects.map((p) => p.status))], [projects]);
-  const years = useMemo(() => [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a), [projects]);
-  const results = filterProjects(projects, f as ProjectFilter);
-  const active = f.category !== "all" || f.status !== "all" || f.year !== "all";
-
-  const selectCls = "mt-2 block min-h-12 w-full rounded-sm border border-rule bg-ivory px-3 text-base text-ink";
+  const results = filterProjects(projects, { status, industry });
+  const active = status !== "all" || industry !== "all";
+  const select = "mt-2 block min-h-12 w-full border border-rule bg-canvas px-3 text-base text-ink";
 
   return (
     <div>
-      <form aria-label="Filter projects" className="mb-8 grid gap-4 rounded-sm bg-paper p-6 sm:grid-cols-4" onSubmit={(e) => e.preventDefault()}>
-        <label className="text-sm font-medium">
-          Category
-          <select className={selectCls} value={f.category} onChange={(e) => update({ category: e.target.value as FilterState["category"] })}>
-            <option value="all">All categories</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {categoryLabels[c]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm font-medium">
-          Status
-          <select className={selectCls} value={f.status} onChange={(e) => update({ status: e.target.value as FilterState["status"] })}>
-            <option value="all">All statuses</option>
+      <form aria-label="Filter work" onSubmit={(e) => e.preventDefault()} className="grid gap-6 border-y border-ink py-6 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+        <label className="lg:col-span-4">
+          <span className="label text-ink-soft">Status</span>
+          <select className={select} value={status} onChange={(e) => update("status", e.target.value)}>
+            <option value="all">Every status</option>
             {statuses.map((s) => (
               <option key={s} value={s}>
                 {statusLabels[s]}
@@ -69,80 +46,66 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium">
-          Year
-          <select
-            className={selectCls}
-            value={String(f.year)}
-            onChange={(e) => update({ year: e.target.value === "all" ? "all" : Number(e.target.value) })}
-          >
-            <option value="all">All years</option>
-            {years.map((y) => (
-              <option key={y} value={y}>
-                {y}
+        <label className="lg:col-span-4">
+          <span className="label text-ink-soft">Industry</span>
+          <select className={select} value={industry} onChange={(e) => update("industry", e.target.value)}>
+            <option value="all">Every industry</option>
+            {industries.map((i) => (
+              <option key={i} value={i}>
+                {i}
               </option>
             ))}
           </select>
         </label>
-        <div className="flex items-end">
-          <button
-            type="button"
-            onClick={() => update(initial)}
-            disabled={!active}
-            className="min-h-12 w-full rounded-full border border-forest-700 px-4 text-sm font-semibold text-forest-700 transition-colors enabled:hover:bg-forest-700 enabled:hover:text-ivory disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            Clear filters
-          </button>
+        <div className="flex items-center gap-6 lg:col-span-4 lg:justify-end">
+          <p role="status" aria-live="polite" className="caption">
+            {results.length} {results.length === 1 ? "entry" : "entries"}
+          </p>
+          {active && (
+            <button type="button" onClick={() => replaceQuery(new URLSearchParams())} className="arrow-link text-sm">
+              Clear filters
+            </button>
+          )}
         </div>
       </form>
 
-      <p role="status" aria-live="polite" className="mb-14 text-sm text-ink-soft">
-        Showing {results.length} of {projects.length} {projects.length === 1 ? "project" : "projects"}
-      </p>
-
-      {results.length > 0 ? (
-        <ul className="space-y-20 lg:space-y-28">
+      {results.length === 0 ? (
+        <p className="headline py-16 text-3xl">No work matches those filters.</p>
+      ) : (
+        <ol>
           {results.map((p, i) => (
-            <li key={p.slug}>
-              <article className="group relative grid items-center gap-10 lg:grid-cols-12">
-                <div className={`aspect-[4/3] overflow-hidden lg:col-span-7 ${i % 2 ? "lg:order-2 lg:col-start-6" : ""}`}>
-                  <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.02]">
-                    <ProjectCover project={p} compact />
-                  </div>
-                </div>
-                <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1 lg:col-start-1" : ""}`}>
-                  <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-ink">
-                    <span>{categoryLabels[p.category]}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{p.period}</span>
+            <li key={p.slug} className="border-b border-rule">
+              <article className="grid gap-8 py-10 md:grid-cols-12 md:gap-10 lg:py-14">
+                <Link href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true" className={`block aspect-[4/3] overflow-hidden md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : ""}`}>
+                  <ProjectCover project={p} compact />
+                </Link>
+                <div className={`md:col-span-6 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
+                  <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <span className="font-serif text-lg italic text-bronze-ink">{String(i + 1).padStart(2, "0")}</span>
+                    <StatusTag status={p.status} className="text-ink-soft" />
                     <PendingBadge approval={p.approval} />
                   </p>
-                  <h2 className="headline mt-5 text-[length:var(--text-h3)] lg:text-5xl">
-                    <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">
-                      <span className="link-underline">{p.title}</span>
+                  <h2 className="headline mt-5 text-[clamp(1.75rem,1.4rem+1.4vw,2.75rem)]">
+                    <Link href={`/work/${p.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+                      {p.title}
                     </Link>
                   </h2>
-                  <p className="lead mt-5 text-ink-soft">{p.tagline}</p>
-                  <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-rule pt-6 text-sm">
+                  <p className="mt-4 max-w-xl text-ink-soft">{p.summary}</p>
+                  <dl className="mt-6 grid max-w-xl grid-cols-2 gap-4 text-[0.9375rem]">
                     <div>
-                      <dt className="text-ink-soft">Paul&apos;s role</dt>
-                      <dd className="mt-1 font-semibold">{p.role}</dd>
+                      <dt className="label text-ink-soft">Period</dt>
+                      <dd className="mt-1">{p.period}</dd>
                     </div>
                     <div>
-                      <dt className="text-ink-soft">Status</dt>
-                      <dd className="mt-1 font-semibold">{statusLabels[p.status]}</dd>
+                      <dt className="label text-ink-soft">Industry</dt>
+                      <dd className="mt-1">{p.industry}</dd>
                     </div>
                   </dl>
-                  <p className="mt-8 font-semibold text-forest-700" aria-hidden="true">
-                    Read the case study <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                  </p>
                 </div>
               </article>
             </li>
           ))}
-        </ul>
-      ) : (
-        <p className="border border-dashed border-rule p-10 text-center text-ink-soft">No projects match these filters.</p>
+        </ol>
       )}
     </div>
   );

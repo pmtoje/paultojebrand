@@ -9,15 +9,15 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
   ];
   return (
     <div>
-      <h2 className="eyebrow mb-3">Share</h2>
-      <ul className="flex flex-wrap gap-2">
+      <h2 className="label mb-3 text-ink-soft">Share</h2>
+      <ul className="flex flex-wrap gap-x-5 gap-y-1 lg:flex-col">
         {links.map((l) => (
           <li key={l.name}>
             <a
               href={l.href}
               target={l.name === "Email" ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full border border-rule px-5 text-sm font-medium hover:border-forest-700 hover:text-forest-700"
+              className="link inline-flex min-h-11 items-center text-[0.9375rem] lg:min-h-9"
             >
               {l.name}
               <span className="sr-only">: share this page{l.name === "Email" ? "" : " (opens in a new tab)"}</span>

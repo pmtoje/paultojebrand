@@ -37,6 +37,18 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   reactStrictMode: true,
+  // Old URLs from the first two versions of the site keep working.
+  async redirects() {
+    return [
+      { source: "/writing", destination: "/perspectives", permanent: true },
+      { source: "/writing/category/:category", destination: "/perspectives", permanent: true },
+      { source: "/writing/:slug", destination: "/perspectives/:slug", permanent: true },
+      { source: "/media", destination: "/speaking", permanent: true },
+      { source: "/media/bios.txt", destination: "/speaking/media-kit.txt", permanent: true },
+      { source: "/ventures", destination: "/work", permanent: true },
+      { source: "/principles", destination: "/about#beliefs", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

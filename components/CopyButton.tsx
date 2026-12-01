@@ -17,15 +17,15 @@ export function CopyButton({ text, label, dark = false }: { text: string; label:
   }
 
   const tone = dark
-    ? "border-ivory/40 text-ivory hover:border-gold-lite hover:text-gold-lite"
-    : "border-rule hover:border-forest-700 hover:text-forest-700";
+    ? "border-inverse-rule text-inverse-ink hover:border-inverse-ink"
+    : "border-rule hover:border-ink";
 
   return (
     <span className="inline-flex items-center gap-3">
-      <button type="button" onClick={copy} className={`inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium ${tone}`}>
+      <button type="button" onClick={copy} className={`inline-flex min-h-11 items-center border px-4 text-sm font-medium ${tone}`}>
         Copy<span className="sr-only"> {label}</span>
       </button>
-      <span role="status" aria-live="polite" className={`text-sm ${dark ? "text-ivory/75" : "text-ink-soft"}`}>
+      <span role="status" aria-live="polite" className={`text-sm ${dark ? "text-inverse-soft" : "text-ink-soft"}`}>
         {state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy. Select the text instead." : ""}
       </span>
     </span>

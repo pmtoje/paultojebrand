@@ -11,7 +11,7 @@ test("skip link is the first tab stop and moves focus to main", async ({ page })
 
 test("main navigation reaches every section", async ({ page, isMobile }) => {
   await page.goto("/");
-  for (const name of ["About", "Work", "Ventures", "Writing", "Principles", "Contact"]) {
+  for (const name of ["About", "Work", "Perspectives", "Impact", "Beyond the Work", "Contact"]) {
     if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
     const nav = page.getByRole("navigation", { name: isMobile ? "Main mobile" : "Main" });
     await nav.getByRole("link", { name, exact: true }).click();
@@ -43,4 +43,23 @@ test("visible focus indicator on interactive elements", async ({ page }) => {
   await input.focus();
   const outline = await input.evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).not.toBe("none");
+});
+
+test("theme switch applies immediately and persists across pages", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await bg()).toBe("rgb(245, 242, 235)");
+  await page.getByRole("button", { name: "Switch to dark theme" }).locator("visible=true").first().click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await bg()).toBe("rgb(16, 21, 18)");
+  await page.goto("/about");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "Switch to light theme" }).locator("visible=true").first()).toBeVisible();
+});
+
+test("dark system preference is honoured without a stored choice", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(16, 21, 18)");
 });

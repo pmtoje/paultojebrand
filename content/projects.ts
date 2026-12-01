@@ -1,9 +1,11 @@
 import type { Project, ProjectImage } from "@/lib/types";
 
 /**
- * Case studies. A section set to `null` has not been documented yet. The page
- * lists it under "Still being documented" rather than filling it with guesses.
- * See research/project-inventory.md for the evidence behind each entry.
+ * Work: case studies and candidate ventures, in one editorial framework.
+ * A section set to `null` has not been documented yet. The page lists it under
+ * "Still being documented" rather than filling it with guesses. Candidates from
+ * Paul's brief stay `pending` (hidden in production) until he confirms the role,
+ * stage and what may be disclosed. Evidence: research/project-inventory.md.
  */
 
 const demo = "Demo data: all people and figures are fictional.";
@@ -35,16 +37,19 @@ export const projects: Project[] = [
     tagline: "Turning a cooperative's rulebook into software that members, committees and auditors can trust.",
     summary:
       "Membership, a double-entry ledger, credit, governance and reporting for the GOSA Lagos Branch Alumni Cooperative Society. Every rule traces back to the society's policy manual.",
-    category: "technology",
-    status: "staging",
+    status: "in-development",
+    stage: "In staging and user acceptance testing",
+    industry: "Cooperative finance",
     year: 2026,
     period: "October 2026 – present",
     organisation: "GOSA Lagos Branch Alumni Cooperative Society",
-    collaborators: [],
+    credits: ["GOSA Lagos Branch Alumni Cooperative Society (client and policy owner)", "Built with AI-assisted development (Claude Code)"],
     role: "Product owner · AI-assisted build",
     location: "Lagos",
     tags: ["Cooperatives", "Ledger", "Governance", "Credit", "TypeScript"],
     cover: "gosa",
+    featured: true,
+    related: ["writing-the-rulebook-first"],
     gallery: [gosaScreens.today, gosaScreens.member, gosaScreens.policies, gosaScreens.liquidity, gosaScreens.audit, gosaScreens.offer, gosaScreens.portfolio, gosaScreens.governance],
     facts: {
       items: [
@@ -57,25 +62,21 @@ export const projects: Project[] = [
     },
     approval: "approved",
     sections: {
-      overview: [
-        "A complete operating system for a member cooperative in Lagos: joining and KYC, savings and a double-entry ledger, lending, governance and treasury, and reporting for the board and members.",
-      ],
-      problem: [
-        "A cooperative's policy manual sets out who may join, how contributions work, what members may borrow and who must approve what. Those rules only protect members' money if they are applied the same way every time, and if committees, auditors and members can check afterwards that they were.",
-      ],
       context: [
-        "The system implements the society's Cooperative Policy & Operations Manual, 2026 edition. The manual is still a draft, so many of its limits and rates have not yet been adopted by the governing body.",
+        "A member cooperative in Lagos runs on a Cooperative Policy & Operations Manual (2026 edition). The manual sets out who may join, how contributions work, what members may borrow and who must approve what. It is still a draft, so many of its limits and rates have not yet been adopted by the governing body.",
       ],
-      role: [
+      challenge: [
+        "Rules only protect members' money if they are applied the same way every time, and if committees, auditors and members can check afterwards that they were. Spreadsheets and goodwill do not give that guarantee.",
+      ],
+      insight: [
+        "Treat the policy manual as the specification. If a behaviour cannot be traced to a written rule, either the rule is missing or the behaviour is wrong. Because the manual is a draft, undecided settings must stay visibly undecided rather than receive sensible-looking defaults nobody approved.",
+      ],
+      contribution: [
         "Paul owns the product and its public repository. The commit history shows it was built through AI-assisted development (Claude Code) directed from his account. His formal role within the cooperative is being confirmed.",
       ],
-      organisation: ["GOSA Lagos Branch Alumni Cooperative Society."],
-      constraints: [
-        "Because the manual is a draft, nothing is hard-coded. Every limit, rate and threshold is a versioned policy that cites its manual section and changes only with an independent approver. Settings the manual leaves open stay switched off until decided.",
-        "Money rules are enforced in the database as well as the code: entries must balance, balances can never go negative, and the ledger is append-only.",
-      ],
-      execution: [
+      approach: [
         "The build follows the manual's own sequence: controls first, then money, then lending, then governance, reporting and member services, with hardening last.",
+        "Nothing is hard-coded. Every limit, rate and threshold is a versioned policy that cites its manual section and changes only with an independent approver. Money rules are enforced in the database as well as the code: entries must balance, balances can never go negative, and the ledger is append-only.",
       ],
       delivered: [
         "Foundation: membership, KYC, roles, maker-checker approvals and a hash-chained audit trail.",
@@ -84,11 +85,11 @@ export const projects: Project[] = [
         "Governance and treasury: committees, resolutions, conflict declarations, and a 90-day liquidity ratio that gates disbursements and investments.",
         "Reporting: an executive dashboard, financial statements, a board pack and 19 exportable reports.",
       ],
-      outcomes: [
+      outcome: [
         "According to the project's own documentation, phases 1–7 are complete for everything that can be done in-house. An October 2026 QA and security audit concluded it is ready for staging and user acceptance testing, not yet for production. The external penetration test and an assistive-technology audit are prepared but not yet performed.",
+        "It is not yet handling members' real money.",
       ],
       lessons: null,
-      status: ["In staging and user acceptance testing. It is not yet handling members' real money."],
     },
     evidence: [
       { label: "Public repository: pmtoje/GOSA", url: "https://github.com/pmtoje/GOSA", note: "Source, README, phase acceptance documents, audit and production-readiness verdict." },
@@ -100,37 +101,34 @@ export const projects: Project[] = [
     tagline: "Taking non-interest banking beyond the branch, through agents in the communities customers already use.",
     summary:
       "Developing an agency banking network for Sterling Alternative Finance, the non-interest banking business of Sterling Bank Plc, across parts of Nigeria.",
-    category: "employer",
-    status: "to-confirm",
+    status: "historical",
+    stage: "Professional contribution, from November 2017",
+    industry: "Banking & distribution",
     year: 2017,
     period: "From November 2017",
     organisation: "Sterling Alternative Finance, Sterling Bank Plc (now The Alternative Bank)",
-    collaborators: [],
+    credits: ["Sterling Alternative Finance, Sterling Bank Plc. Employer work delivered by a wider team."],
     role: "Network development (title to be confirmed)",
     location: "Nigeria",
     tags: ["Agency banking", "Financial inclusion", "Non-interest banking", "Distribution"],
     cover: "agency",
+    featured: true,
     approval: "approved",
     sections: {
-      overview: [
-        "From November 2017, Paul worked on developing an agency banking network for Sterling Alternative Finance, extending the network across parts of Nigeria.",
-      ],
-      problem: [
-        "Many Nigerians live and work far from a bank branch. Under the Central Bank of Nigeria's agent banking framework, a licensed bank can instead serve customers through third-party agents, typically local businesses, acting on its behalf. Building that network is how a bank reaches the people branches do not.",
-      ],
       context: [
         "Sterling Alternative Finance began operating in January 2014 as the non-interest banking window of Sterling Bank Plc. In June 2023 it received final approval from the Central Bank of Nigeria to operate separately, and it now trades as The Alternative Bank Limited.",
       ],
-      role: [
-        "Paul's work focused on developing the agent network. His exact title, team and responsibilities are being confirmed before they are published here.",
+      challenge: [
+        "Many Nigerians live and work far from a bank branch. Under the Central Bank of Nigeria's agent banking framework, a licensed bank can instead serve customers through third-party agents, typically local businesses, acting on its behalf. Building that network is how a bank reaches the people branches do not.",
       ],
-      organisation: ["Sterling Bank Plc, through Sterling Alternative Finance. This was employer work, not a personal venture, and nothing confidential to the bank is published here."],
-      constraints: null,
-      execution: null,
+      insight: null,
+      contribution: [
+        "From November 2017, Paul worked on developing the agent network. His exact title, team and responsibilities are being confirmed before they are published here. This was employer work, not a personal venture, and nothing confidential to the bank is published.",
+      ],
+      approach: null,
       delivered: null,
-      outcomes: null,
+      outcome: null,
       lessons: null,
-      status: null,
     },
     evidence: [
       { label: "Paul Toje on LinkedIn: project entry", url: "https://ng.linkedin.com/in/paul-toje-61a90b107", note: "First-person project listing (November 2017)." },
@@ -142,65 +140,82 @@ export const projects: Project[] = [
     title: "Bordo Village rural transformation project",
     tagline: "A community project in rural Jigawa State, in the far north of Nigeria.",
     summary: "A community project in Bordo Village, Jigawa State, carried out in conjunction with HelpMum in August 2021.",
-    category: "community",
-    status: "completed",
+    status: "historical",
+    stage: "Completed, August 2021",
+    industry: "Community",
     year: 2021,
     period: "August 2021",
     organisation: "In conjunction with HelpMum",
-    collaborators: ["HelpMum"],
+    credits: ["HelpMum (partner organisation)"],
     role: "Participant (role to be confirmed)",
     location: "Bordo Village, Jigawa State",
     tags: ["Community", "Rural development", "Northern Nigeria"],
     cover: "bordo",
     approval: "approved",
     sections: {
-      overview: [
-        "In August 2021 Paul took part in a rural transformation project in Bordo Village, Jigawa State, carried out in conjunction with HelpMum.",
-      ],
-      problem: null,
       context: [
         "Bordo is a rural community in Jigawa State, north-west Nigeria. HelpMum is a Nigerian social enterprise working on maternal and child health. This page covers Paul's involvement in one project only. HelpMum's wider work and achievements are its own.",
       ],
-      role: null,
-      organisation: ["HelpMum (partner organisation)."],
-      constraints: null,
-      execution: null,
+      challenge: null,
+      insight: null,
+      contribution: ["In August 2021 Paul took part in a rural transformation project in Bordo Village, carried out in conjunction with HelpMum. His specific role is being confirmed."],
+      approach: null,
       delivered: null,
-      outcomes: null,
+      outcome: null,
       lessons: null,
-      status: ["Completed: a single project in August 2021."],
     },
     evidence: [
       { label: "Paul Toje on LinkedIn: project entry", url: "https://ng.linkedin.com/in/paul-toje-61a90b107", note: "First-person project listing (August 2021)." },
     ],
   },
+  ...[
+    candidate("wakeel", "Wakeel", "Agency banking distribution: agent activation, field operations and reporting.", "Banking & distribution", "historical", "To be confirmed", "A public repository named Wakeelboost exists on Paul's GitHub account; its relationship to this work is unconfirmed."),
+    candidate("altbox-altphones", "ALTBOX and Altphones", "A financial-inclusion distribution concept: physical service points for financial services, combined with mobile phone distribution.", "Financial inclusion", "proposed", "Concept"),
+    candidate("credit360", "Credit360", "A retail credit innovation candidate named in Paul's brief. Scope, stage and ownership to be confirmed.", "Fintech", "in-development", "To be confirmed"),
+    candidate("araf", "ARAF", "A product candidate named in Paul's brief. Scope, stage and ownership to be confirmed.", "Fintech", "prototype", "To be confirmed", "A public TypeScript repository named ARAF exists on Paul's GitHub account."),
+    candidate("dkta", "DKTA", "A technology consultancy and enterprise-building company focused on practical technology development and business problem-solving.", "Technology", "in-development", "To be confirmed"),
+    candidate("stitchworks-collective", "StitchWorks Collective", "A proposed garment-production Common Facility Centre in Jos, giving tailors shared equipment and coordinated production contracts.", "Enterprise", "proposed", "Proposed", "A public repository named Stitch-works exists on Paul's GitHub account."),
+  ],
 ];
 
-export const categoryLabels: Record<Project["category"], string> = {
-  employer: "Professional contribution",
-  community: "Community initiative",
-  technology: "Technology build",
-};
+function candidate(slug: string, title: string, summary: string, industry: Project["industry"], status: Project["status"], stage: string, lead?: string): Project {
+  return {
+    slug,
+    title,
+    tagline: summary,
+    summary,
+    status,
+    stage,
+    industry,
+    year: 2026,
+    period: "To be confirmed",
+    organisation: "To be confirmed",
+    credits: [],
+    role: "To be confirmed",
+    tags: [industry],
+    cover: "type",
+    approval: "pending",
+    sections: { context: null, challenge: null, insight: null, contribution: null, approach: null, delivered: null, outcome: null, lessons: null },
+    evidence: [{ label: "Paul's redesign brief (1 December 2026)", note: `Named as a candidate for verification, not an approved case study.${lead ? ` ${lead}` : ""}` }],
+  };
+}
 
 export const statusLabels: Record<Project["status"], string> = {
-  active: "Active",
-  completed: "Completed",
-  staging: "In staging",
-  concept: "Concept",
-  proposed: "Proposed",
-  "to-confirm": "Status to be confirmed",
+  live: "Live product",
+  initiative: "Approved initiative",
+  prototype: "Prototype",
+  "in-development": "In development",
+  proposed: "Proposed venture",
+  historical: "Past contribution",
 };
 
 export const sectionHeadings: Record<keyof Project["sections"], string> = {
-  overview: "Overview",
-  problem: "The problem",
   context: "Context",
-  role: "Paul's role",
-  organisation: "Organisation and collaborators",
-  constraints: "Constraints and decisions",
-  execution: "Approach",
-  delivered: "What was delivered",
-  outcomes: "Verified outcomes",
-  lessons: "Lessons",
-  status: "Current status",
+  challenge: "Challenge",
+  insight: "Insight",
+  contribution: "Contribution",
+  approach: "Approach",
+  delivered: "What was built",
+  outcome: "Verified outcome",
+  lessons: "Lessons learned",
 };

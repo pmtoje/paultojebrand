@@ -34,6 +34,17 @@ These are only the questions whose answers change what the site can say. Answer 
 21. **Photo terms.** The media kit at `/media` drafts terms for using your photographs (editorial use, crop but don't alter, credit "Courtesy of Paul Toje", no advertising). Approve or edit them in `content/media-kit.ts`, then set `approval: "approved"`.
 22. **First essay.** "Writing the Rulebook First" (`content/writing/writing-the-rulebook-first.md`) is a draft in your voice, built only from the GOSA project's documentation. Check especially the first-person framing ("I have been building", "we") against how you describe your role (question 18). Edit it freely, set the publication date, then set `approval: "approved"`.
 
+## Round 4 (redesign v3)
+
+23. **Draft copy in your voice.** Approve or rewrite "How I think", "What comes next", the Becoming Paul reflection and the Beyond the Work introduction (`content/site.ts` → `draftCopy`).
+24. **Photo consent.** Can the school (children), the institutional visit, the group selfie and the shared meal be published? Whose consent do you have? Can you name the school or programme, the institution and the occasion?
+25. **The four professional portraits.** Which files are they? The Drive folder holds 27 other images, which were not opened.
+26. **Venture candidates.** For Credit360 and ARAF (new in this brief), and Wakeel, ALTBOX/Altphones, DKTA and StitchWorks: what each is, its stage, your role, and what can be public.
+27. **Instagram `its_paultoje`.** Is it yours, and should it be linked? Do you want X or Facebook listed (exact URLs)?
+28. **Beach photo T-shirt.** It shows a church name. Is that fine to publish (see question 11)?
+29. **Résumé.** Should the site offer a downloadable résumé? If so, please supply an approved PDF.
+30. **Newsletter.** Do you want one? If so, which provider (double opt-in)?
+
 ## Practical
 
 13. **Portrait.** Please send a professional portrait you own the rights to. The layout works without one.

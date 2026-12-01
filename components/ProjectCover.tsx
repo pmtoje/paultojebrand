@@ -3,31 +3,38 @@ import { gosaScreens } from "@/content/projects";
 import { BrowserFrame, PhoneFrame } from "./visuals/Devices";
 import { NigeriaMap } from "./visuals/NigeriaMap";
 
-/** The art-directed visual for each project. Uses real screenshots or factual maps, never stand-in photos. */
-export function ProjectCover({ project, priority = false, compact = false }: { project: Pick<Project, "cover">; priority?: boolean; compact?: boolean }) {
+/**
+ * The art-directed visual for each piece of work: genuine product screenshots,
+ * factual maps or explanatory artwork. Never a personal photograph standing in
+ * for documentary evidence of a project.
+ */
+export function ProjectCover({ project, priority = false, compact = false }: { project: Pick<Project, "cover" | "title" | "stage">; priority?: boolean; compact?: boolean }) {
   if (project.cover === "gosa") {
     return (
-      <div className="relative h-full w-full overflow-hidden bg-forest-800 p-6 sm:p-10">
-        <BrowserFrame image={gosaScreens.today} priority={priority} sizes="(min-width: 1024px) 50vw, 90vw" className={`frame-shadow ${compact ? "w-[92%]" : "w-[86%]"}`} />
-        <PhoneFrame
-          image={gosaScreens.member}
-          priority={priority}
-          sizes="(min-width: 1024px) 14vw, 30vw"
-          className={`frame-shadow absolute bottom-[-12%] right-[5%] ${compact ? "w-[26%]" : "w-[24%]"}`}
-        />
+      <div className="inverse relative h-full w-full overflow-hidden p-6 sm:p-10">
+        <BrowserFrame image={gosaScreens.today} priority={priority} sizes="(min-width: 1024px) 50vw, 90vw" className={compact ? "w-[92%]" : "w-[86%]"} />
+        <PhoneFrame image={gosaScreens.member} priority={priority} sizes="(min-width: 1024px) 14vw, 30vw" className={`absolute bottom-[-12%] right-[5%] ${compact ? "w-[26%]" : "w-[24%]"}`} />
       </div>
     );
   }
   if (project.cover === "agency") {
     return (
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-forest-950">
+      <div className="inverse relative flex h-full w-full items-center justify-center overflow-hidden">
         <AgentNetworkArt className="h-full w-full" />
       </div>
     );
   }
+  if (project.cover === "bordo") {
+    return (
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-paper p-6 text-forest">
+        <NigeriaMap highlight={["jigawa"]} label="Map of Nigeria marking Jigawa State" className="h-full max-h-[34rem] w-full" />
+      </div>
+    );
+  }
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#1a2c22] p-6">
-      <NigeriaMap tone="dark" highlight={["jigawa"]} label="Map of Nigeria marking Jigawa State" className="h-full max-h-[34rem] w-full" />
+    <div className="plate-empty flex h-full w-full flex-col justify-between p-6 sm:p-8">
+      <span className="label text-bronze-ink">{project.stage}</span>
+      <span className="headline text-[clamp(1.75rem,1.2rem+2vw,3rem)] italic text-ink">{project.title}</span>
     </div>
   );
 }
@@ -43,15 +50,14 @@ export function AgentNetworkArt({ className = "" }: { className?: string }) {
   });
   return (
     <svg viewBox="0 0 600 400" className={className} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <rect width="600" height="400" fill="#0b1f17" />
       {agents.map((p, i) => (
-        <line key={`l${i}`} x1={300} y1={200} x2={p.x} y2={p.y} stroke="#b48c44" strokeOpacity={p.ring === 1 ? 0.45 : 0.2} strokeWidth={1} />
+        <line key={`l${i}`} x1={300} y1={200} x2={p.x} y2={p.y} style={{ stroke: "var(--inverse-accent)" }} strokeOpacity={p.ring === 1 ? 0.5 : 0.22} strokeWidth={1} />
       ))}
       {agents.map((p, i) => (
-        <circle key={`c${i}`} cx={p.x} cy={p.y} r={p.ring === 1 ? 6 : 4.5} fill={i % 7 === 0 ? "#c0603b" : "#dcc08a"} fillOpacity={p.ring === 1 ? 0.95 : 0.7} />
+        <circle key={`c${i}`} cx={p.x} cy={p.y} r={p.ring === 1 ? 5.5 : 4} style={{ fill: i % 7 === 0 ? "var(--inverse-ink)" : "var(--inverse-accent)" }} fillOpacity={p.ring === 1 ? 0.95 : 0.65} />
       ))}
-      <circle cx={300} cy={200} r={26} fill="#1f4433" stroke="#dcc08a" strokeWidth={1.5} />
-      <path d="M288 206h24M290 206v-10M296 206v-10M304 206v-10M310 206v-10M286 196l14-9 14 9" stroke="#f4efe4" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      <circle cx={300} cy={200} r={26} fill="none" style={{ stroke: "var(--inverse-accent)" }} strokeWidth={1.5} />
+      <path d="M288 206h24M290 206v-10M296 206v-10M304 206v-10M310 206v-10M286 196l14-9 14 9" style={{ stroke: "var(--inverse-ink)" }} strokeWidth={1.6} fill="none" strokeLinecap="round" />
     </svg>
   );
 }

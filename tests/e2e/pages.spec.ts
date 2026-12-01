@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { allRoutes } from "./routes";
+import { allRoutes, previewRoutes } from "./routes";
 
 test.describe("every public route", () => {
   for (const route of allRoutes) {
@@ -47,7 +47,7 @@ test.describe("every public route", () => {
   });
 
   test("external links open safely", async ({ page }) => {
-    for (const route of ["/", "/about", "/work/gosa-cooperative-operating-system", "/writing/the-politics-of-the-corporate-world"]) {
+    for (const route of ["/", "/about", "/work/gosa-cooperative-operating-system", "/perspectives/the-politics-of-the-corporate-world"]) {
       await page.goto(route);
       const rels = await page.locator('a[target="_blank"]').evaluateAll((as) => as.map((a) => a.getAttribute("rel") ?? ""));
       for (const rel of rels) expect(rel).toContain("noopener");
@@ -57,7 +57,7 @@ test.describe("every public route", () => {
 
 test.describe("imagery", () => {
   test("every image on every route loads, has alt text, and screenshots are labelled fictional", async ({ page }) => {
-    test.setTimeout(120_000); // scrolls through all 15 routes to load lazy images
+    test.setTimeout(180_000); // scrolls through every route to load lazy images
     for (const route of allRoutes) {
       await page.goto(route);
       // Scroll so lazy images load.
@@ -74,21 +74,43 @@ test.describe("imagery", () => {
       }
     }
     await page.goto("/work/gosa-cooperative-operating-system");
-    const captions = await page.locator("#gallery figcaption").allTextContents();
+    const captions = await page.locator("section[aria-labelledby='gallery'] figcaption").allTextContents();
     expect(captions.length).toBeGreaterThanOrEqual(6);
     for (const c of captions) expect(c).toContain("fictional");
   });
 
-  test("homepage hero shows real work imagery above the fold", async ({ page }) => {
+  test("homepage hero shows an authentic portrait above the fold, not lazy-loaded", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const hero = page.locator("section[aria-labelledby='hero-title']");
     const img = hero.locator("img").first();
     await expect(img).toBeVisible();
+    await expect(img).toHaveAttribute("loading", "eager");
+    await expect(img).toHaveAttribute("fetchpriority", "high");
+    expect(await img.getAttribute("alt")).toMatch(/Paul Toje/);
     const box = await img.boundingBox();
     expect(box!.y).toBeLessThan(900);
-    expect(box!.width).toBeGreaterThan(400);
     await expect(hero.getByRole("link", { name: "Explore my work" })).toBeInViewport();
+  });
+
+  test("photographs are served as AVIF/WebP with responsive sources and no originals", async ({ page, request }) => {
+    await page.goto("/about");
+    const sources = await page.locator("picture source").evaluateAll((s) => s.map((x) => [x.getAttribute("type"), x.getAttribute("srcset")]));
+    expect(sources.some(([t]) => t === "image/avif")).toBe(true);
+    expect(sources.some(([, set]) => (set ?? "").includes("768w"))).toBe(true);
+    expect((await request.get("/assets-original/photography/IMG_0281.HEIC")).status()).toBe(404);
+  });
+
+  test("lightbox opens with the keyboard and closes with Escape", async ({ page }) => {
+    await page.goto("/about");
+    const opener = page.getByRole("button", { name: /View larger/ }).first();
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
   });
 });
 
@@ -100,27 +122,44 @@ test.describe("content rules", () => {
   });
 
   test("Medium essays keep original title, date and link", async ({ page }) => {
-    await page.goto("/writing/innovation-the-key-to-nigerias-development");
+    await page.goto("/perspectives/innovation-the-key-to-nigerias-development");
     await expect(page.locator("h1")).toHaveText("Innovation: The Key to Nigeria's Development");
-    await expect(page.locator("header time")).toHaveAttribute("datetime", "2023-02-18");
+    await expect(page.locator("header time").first()).toHaveAttribute("datetime", "2023-02-18");
     await expect(page.getByRole("link", { name: /Read on Medium/ })).toHaveAttribute("href", "https://medium.com/@pmtoje/introduction-e3b6be4bbb0c");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://medium.com/@pmtoje/introduction-e3b6be4bbb0c");
   });
 
   test("case studies list undocumented sections rather than inventing them", async ({ page }) => {
     await page.goto("/work/agency-banking-network-development");
-    const box = page.getByRole("complementary", { name: "Documentation status" });
-    await expect(box).toContainText("Verified outcomes");
-    await expect(page.getByRole("heading", { name: "Verified outcomes" })).toHaveCount(0);
+    const box = page.locator("section[aria-labelledby='undocumented']");
+    await expect(box).toContainText("Verified outcome");
+    await expect(page.getByRole("heading", { name: /Verified outcome/ })).toHaveCount(0);
   });
 
-  test("preview mode labels pending content", async ({ page }) => {
-    await page.goto("/ventures");
+  test("preview mode labels pending content and is not indexable", async ({ page }) => {
+    await page.goto("/work");
     await expect(page.getByRole("heading", { name: "DKTA" })).toBeVisible();
     await expect(page.getByText("Awaiting confirmation").first()).toBeVisible();
     await page.goto("/about");
-    await expect(page.getByText("An approved portrait of Paul goes here")).toBeVisible();
+    await expect(page.getByText("Draft for Paul's approval").first()).toBeVisible();
     const robots = await page.locator('meta[name="robots"]').getAttribute("content");
     expect(robots).toContain("noindex");
+  });
+
+  test("old URLs redirect to their new homes", async ({ request }) => {
+    for (const [from, to] of <[string, string][]>[
+      ["/writing", "/perspectives"],
+      ["/writing/the-politics-of-the-corporate-world", "/perspectives/the-politics-of-the-corporate-world"],
+      ["/media", "/speaking"],
+      ["/ventures", "/work"],
+    ]) {
+      const res = await request.get(from, { maxRedirects: 0 });
+      expect(res.status(), from).toBe(308);
+      expect(res.headers()["location"]).toContain(to);
+    }
+  });
+
+  test("preview-only routes render", async ({ page }) => {
+    for (const r of previewRoutes) expect((await page.goto(r))?.status(), r).toBe(200);
   });
 });

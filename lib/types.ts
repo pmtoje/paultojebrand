@@ -1,8 +1,12 @@
 /**
- * Content model. Every publishable item carries an `approval` flag:
- * - "approved": supported by the claim register and cleared by Paul's brief.
- * - "pending":  drafted from leads, awaiting Paul's confirmation. Hidden when
+ * Content model.
+ *
+ * Every publishable item carries an `approval` flag:
+ * - "approved": supported by the claim register and cleared by Paul.
+ * - "pending":  drafted or researched, awaiting Paul's confirmation. Hidden when
  *               SITE_MODE=production, labelled "Awaiting confirmation" otherwise.
+ *
+ * Perspectives use a richer editorial workflow (see `PublishState`).
  */
 export type Approval = "approved" | "pending";
 
@@ -12,28 +16,35 @@ export interface Evidence {
   note: string;
 }
 
-export type ProjectCategory = "employer" | "community" | "technology";
+/* ---------------------------------------------------------------- Work */
 
-export type ProjectStatus = "active" | "completed" | "staging" | "concept" | "proposed" | "to-confirm";
+/** What kind of thing a piece of work is. Drives the status label shown everywhere. */
+export type WorkStatus =
+  | "live" // a product in use
+  | "initiative" // an approved, running initiative
+  | "prototype"
+  | "in-development"
+  | "proposed"
+  | "historical"; // a past professional or community contribution
 
-/** A case-study section. `null` means not yet documented; it is listed, never invented. */
+export type WorkIndustry = "Banking & distribution" | "Community" | "Cooperative finance" | "Financial inclusion" | "Fintech" | "Technology" | "Enterprise";
+
+/** A case-study section. `null` means not yet documented: it is listed, never invented. */
 export type SectionBody = string[] | null;
 
+/** The editorial framework every case study follows. */
 export interface CaseStudySections {
-  overview: SectionBody;
-  problem: SectionBody;
   context: SectionBody;
-  role: SectionBody;
-  organisation: SectionBody;
-  constraints: SectionBody;
-  execution: SectionBody;
+  challenge: SectionBody;
+  insight: SectionBody;
+  contribution: SectionBody;
+  approach: SectionBody;
   delivered: SectionBody;
-  outcomes: SectionBody;
+  outcome: SectionBody;
   lessons: SectionBody;
-  status: SectionBody;
 }
 
-export type CoverKind = "gosa" | "agency" | "bordo";
+export type CoverKind = "gosa" | "agency" | "bordo" | "type";
 
 export interface ProjectImage {
   src: string;
@@ -52,60 +63,80 @@ export interface ProjectFact {
 
 export interface Project {
   slug: string;
+  title: string;
   /** One-line hook used in features and the case-study hero. */
   tagline: string;
-  cover: CoverKind;
-  gallery?: ProjectImage[];
-  facts?: { items: ProjectFact[]; source: string };
-  title: string;
   summary: string;
-  category: ProjectCategory;
-  status: ProjectStatus;
+  status: WorkStatus;
+  /** Free-text stage detail, e.g. "In staging and user acceptance testing". */
+  stage: string;
+  industry: WorkIndustry;
   year: number;
   period: string;
   organisation: string;
-  collaborators: string[];
+  /** People and organisations to credit. Larger teams are credited, never erased. */
+  credits: string[];
   role: string;
   location?: string;
   tags: string[];
+  cover: CoverKind;
+  gallery?: ProjectImage[];
+  facts?: { items: ProjectFact[]; source: string };
+  /** Slugs of related perspectives. */
+  related?: string[];
+  featured?: boolean;
   approval: Approval;
   sections: CaseStudySections;
   evidence: Evidence[];
 }
 
-export type VentureCategory = "founded" | "active" | "professional" | "community" | "concept";
+/* -------------------------------------------------------- Perspectives */
 
-export interface Venture {
-  slug: string;
-  name: string;
-  category: VentureCategory;
-  stage: string;
-  involvement: string;
-  description: string;
-  projectSlug?: string;
-  approval: Approval;
+/**
+ * Editorial workflow. Only `published` (and `scheduled` once its date has
+ * passed at build time) appears in production. Nothing drafted by an AI
+ * assistant is ever set to `published` without Paul's sign-off.
+ */
+export type PublishState = "draft" | "review" | "scheduled" | "published";
+
+export type PerspectiveKind = "essay" | "linkedin" | "x-thread" | "medium" | "research-note" | "reflection" | "analysis";
+
+export type PerspectiveCategory =
+  | "banking-and-fintech"
+  | "credit-and-capital"
+  | "product-strategy"
+  | "financial-inclusion"
+  | "leadership"
+  | "entrepreneurship"
+  | "technology-and-society";
+
+export interface Citation {
+  label: string;
+  url?: string;
 }
 
-export interface WritingEntry {
+export interface Perspective {
   slug: string;
   title: string;
-  date: string; // ISO yyyy-mm-dd
-  category: WritingCategory;
+  date: string; // ISO yyyy-mm-dd: original publication date
+  updated?: string;
+  category: PerspectiveCategory;
+  kind: PerspectiveKind;
   summary: string;
   /** Where the piece was originally published. Absent for site-native articles. */
   canonical?: { platform: string; url: string };
-  /** Site-native articles carry rendered HTML from Markdown. */
   html?: string;
   readingMinutes?: number;
   tags: string[];
+  featured: boolean;
+  citations: Citation[];
+  state: PublishState;
+  publishAt?: string;
+  /** Derived: draft, review and future-scheduled pieces count as pending. */
   approval: Approval;
 }
 
-export type WritingCategory =
-  | "innovation-and-development"
-  | "institutions-and-organisations"
-  | "financial-inclusion"
-  | "technology-and-systems";
+/* -------------------------------------------------------------- Other */
 
 export interface Principle {
   title: string;
@@ -118,4 +149,10 @@ export interface SocialProfile {
   platform: string;
   handle: string;
   url: string;
+}
+
+/** A passage of copy that needs Paul's approval before it publishes. */
+export interface DraftCopy {
+  approval: Approval;
+  paragraphs: string[];
 }

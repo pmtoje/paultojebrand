@@ -4,7 +4,7 @@ import { absoluteUrl, SITE_URL } from "./site-url";
 import { siteMode } from "./visibility";
 
 /** Feed discovery link. Repeated in every page's `alternates`, because a page's `alternates` replaces the root one. */
-const feedTypes = { "application/atom+xml": [{ url: "/feed.xml", title: `${site.name} — Writing` }] };
+const feedTypes = { "application/atom+xml": [{ url: "/feed.xml", title: `${site.name} — Perspectives` }] };
 
 export function pageMetadata({
   title,
@@ -31,27 +31,54 @@ export function pageMetadata({
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${site.name} — ${site.positioning}`, template: `%s — ${site.name}` },
+  title: { default: `${site.name} — Banking, technology and product`, template: `%s — ${site.name}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: SITE_URL }],
   creator: site.name,
+  alternates: { canonical: "/", types: feedTypes },
   // Preview deployments must never be indexed.
   robots: siteMode() === "production" ? { index: true, follow: true } : { index: false, follow: false },
-  alternates: { types: feedTypes },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
+const personId = `${SITE_URL}/#person`;
+
+/** Only verified facts and confirmed profiles. No invented credentials, awards or affiliations. */
 export function personJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": personId,
     name: site.name,
     url: SITE_URL,
     description: site.description,
     nationality: { "@type": "Country", name: site.country },
-    knowsAbout: ["Agency banking", "Financial inclusion", "Non-interest banking", "Business process design", "Cooperative governance", "Software systems"],
+    knowsAbout: ["Digital banking", "Agency banking", "Financial inclusion", "Non-interest banking", "Payments", "Credit innovation", "Product strategy", "Cooperative governance", "Fintech"],
     sameAs: socialProfiles.map((s) => s.url),
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: site.name,
+    description: site.description,
+    inLanguage: "en-NG",
+    publisher: { "@id": personId },
+  };
+}
+
+export function profilePageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl("/about"),
+    name: `About ${site.name}`,
+    mainEntity: personJsonLd(),
   };
 }
 

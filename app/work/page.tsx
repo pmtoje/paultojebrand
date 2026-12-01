@@ -1,24 +1,29 @@
-import { Container } from "@/components/Container";
-import { PageHero } from "@/components/PageHero";
+import { JsonLd } from "@/components/JsonLd";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
+import { Masthead } from "@/components/ui";
+import { statusLabels } from "@/content/projects";
 import { getProjects } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Work and projects",
-  description: "Case studies of Paul Toje's work: a cooperative operating system, agency banking network development, and a rural community project in Jigawa.",
+  title: "Work",
+  description: "Case studies of Paul Toje's work in agency banking, financial inclusion, cooperative finance software and community development, each labelled with its real status.",
   path: "/work",
 });
 
 export default function WorkPage() {
   return (
     <>
-      <PageHero eyebrow="Work" title={<>Projects and <em className="text-gold-lite">case studies.</em></>}>
-        A few well-documented projects rather than a long list. Each one says what kind of work it was, what Paul&apos;s role was, and what is still being confirmed.
-      </PageHero>
-      <Container className="py-16 lg:py-24">
-        <ProjectExplorer projects={getProjects()} />
-      </Container>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
+      <Masthead label="Work" title={<>Ideas into <em>institutions.</em></>}>
+        Each entry says what kind of work it is, what Paul&apos;s part in it was, and what is still being confirmed. Employer work is credited to the organisations and teams that delivered it.
+      </Masthead>
+      <div className="wrap py-14 lg:py-20">
+        <p className="caption mb-10 max-w-3xl">
+          Status key: {Object.values(statusLabels).join(" · ")}. Numbers appear only where a public source supports them.
+        </p>
+          <ProjectExplorer projects={getProjects()} />
+      </div>
     </>
   );
 }

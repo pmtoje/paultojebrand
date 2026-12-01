@@ -12,3 +12,14 @@ next-env.d.ts
 .DS_Store
 npm-debug.log*
 .next-*/
+
+# Private original photography: never commit or serve
+assets-original/photography/*
+!assets-original/photography/.gitkeep
+qa/lighthouse/*.html
+
+# Photos awaiting consent or checks: never committed to the (public) repository
+public/images/_review/
+
+# Preview screenshots can include photos awaiting consent
+qa/screenshots/preview/

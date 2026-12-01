@@ -1,54 +1,45 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("project filters", () => {
-  test("filter by category, sync to URL, survive reload, and clear", async ({ page }) => {
+test.describe("work filters", () => {
+  test("filter by status, sync to URL, survive reload, and clear", async ({ page }) => {
     await page.goto("/work");
-    const status = page.getByRole("status").filter({ hasText: "Showing" });
-    await expect(status).toHaveText("Showing 3 of 3 projects");
-
-    await page.getByLabel("Category").selectOption("community");
-    await expect(status).toHaveText("Showing 1 of 3 projects");
-    await expect(page).toHaveURL(/category=community/);
+    const count = page.getByRole("status").filter({ hasText: /entr/ });
+    await expect(count).toHaveText("9 entries");
+    await page.getByLabel("Status").selectOption("historical");
+    await expect(page).toHaveURL(/status=historical/);
     await expect(page.getByRole("heading", { level: 2, name: /Bordo Village/ })).toBeVisible();
-
     await page.reload();
-    await expect(status).toHaveText("Showing 1 of 3 projects");
-    await expect(page.getByLabel("Category")).toHaveValue("community");
-
-    await page.getByLabel("Year").selectOption("2017");
-    await expect(page.getByText("No projects match these filters.")).toBeVisible();
-
+    await expect(page.getByLabel("Status")).toHaveValue("historical");
+    await page.getByLabel("Industry").selectOption("Fintech");
+    await expect(page.getByText("No work matches those filters.")).toBeVisible();
     await page.getByRole("button", { name: "Clear filters" }).click();
-    await expect(status).toHaveText("Showing 3 of 3 projects");
+    await expect(count).toHaveText("9 entries");
     await expect(page).toHaveURL(/\/work$/);
-  });
-
-  test("status and year filters", async ({ page }) => {
-    await page.goto("/work?status=staging");
-    await expect(page.getByRole("status").filter({ hasText: "Showing" })).toHaveText("Showing 1 of 3 projects");
-    await page.goto("/work?year=2017");
-    await expect(page.getByRole("heading", { level: 2, name: /Agency banking/ })).toBeVisible();
   });
 });
 
-test.describe("writing", () => {
-  test("search and category filter", async ({ page }) => {
-    await page.goto("/writing");
+test.describe("perspectives", () => {
+  test("search and category filter, with an empty state", async ({ page }) => {
+    await page.goto("/perspectives");
     const count = page.getByRole("status").filter({ hasText: /piece/ });
-    await expect(count).toHaveText("3 pieces"); // preview includes the pending draft essay
-    await page.getByLabel("Search writing").fill("bureaucracy");
+    await expect(count).toHaveText("3 pieces"); // preview includes the essay in review
+    await page.getByLabel("Search perspectives").fill("bureaucracy");
     await expect(count).toHaveText("1 piece");
     await expect(page.getByRole("heading", { level: 2, name: "The politics of the corporate world." })).toBeVisible();
-    await page.getByLabel("Search writing").fill("zzz-nothing");
+    await page.getByLabel("Search perspectives").fill("zzz-nothing");
     await expect(page.getByText("Nothing matches that search.")).toBeVisible();
-    await page.getByLabel("Search writing").fill("");
-    await page.getByLabel("Category").selectOption("innovation-and-development");
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await page.getByLabel("Category").selectOption("technology-and-society");
     await expect(count).toHaveText("1 piece");
   });
 
-  test("article page shows related writing and share links", async ({ page }) => {
-    await page.goto("/writing/the-politics-of-the-corporate-world");
-    await expect(page.getByRole("heading", { name: "Related writing" })).toBeVisible();
+  test("article shows reading progress, sources, author and sharing", async ({ page }) => {
+    await page.goto("/perspectives/writing-the-rulebook-first");
+    await expect(page.locator(".reading-progress")).toHaveCount(1);
+    await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "About the author" })).toContainText("Paul Toje");
+    await expect(page.getByText("In review · Awaiting confirmation")).toBeVisible();
+    await page.goto("/perspectives/the-politics-of-the-corporate-world");
     const share = page.getByRole("link", { name: /share this page/ }).filter({ hasText: "LinkedIn" });
     await expect(share).toHaveAttribute("href", /linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Fmedium\.com/);
   });
@@ -74,7 +65,7 @@ test.describe("contact form", () => {
     await page.goto("/contact");
     await page.getByLabel(/^Name/).fill("Ada Obi");
     await page.getByLabel(/^Email/).fill("ada@example.com");
-    await page.getByLabel(/^Topic/).selectOption("technology");
+    await page.getByLabel(/^Topic/).selectOption("advisory");
     await page.getByLabel(/^Message/).fill("I'd like to talk about a cooperative operating system.");
     await page.getByLabel(/privacy notice/).check();
     await page.waitForTimeout(3100); // human-speed fill (bot timing check)
@@ -176,26 +167,29 @@ test.describe("security headers", () => {
   });
 });
 
-test.describe("feed and media kit", () => {
-  test("Atom feed is served, discoverable and includes the draft essay in preview", async ({ page, request }) => {
+test.describe("feed and speaking kit", () => {
+  test("Atom feed is served, discoverable and includes the essay in preview", async ({ page, request }) => {
     const res = await request.get("/feed.xml");
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toContain("application/atom+xml");
     const xml = await res.text();
     expect(xml).toContain("<title>Writing the Rulebook First</title>");
-    expect(xml).toContain('<content type="html">');
+    expect(xml).toContain("/perspectives/");
     await page.goto("/about");
     expect(await page.locator('link[rel="alternate"][type="application/atom+xml"]').getAttribute("href")).toContain("/feed.xml");
   });
 
-  test("media kit copies biographies and offers a text download", async ({ page, context, request }) => {
+  test("speaking page copies biographies, offers the kit, and presets the invitation topic", async ({ page, context, request }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto("/media");
-    await page.getByRole("button", { name: "Copy short biography" }).click();
-    await expect(page.getByRole("status").first()).toHaveText("Copied");
+    await page.goto("/speaking");
+    await page.getByRole("button", { name: "Copy about 50 words biography" }).click();
+    await expect(page.getByText("Copied")).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^Paul Toje is a Nigerian/);
-    const txt = await request.get("/media/bios.txt");
-    expect(txt.headers()["content-disposition"]).toContain("paul-toje-biographies.txt");
-    expect(await txt.text()).toContain("SHORT (");
+    await expect(page.getByLabel(/^Topic/)).toHaveValue("speaking");
+    const txt = await request.get("/speaking/media-kit.txt");
+    expect(txt.headers()["content-disposition"]).toContain("paul-toje-media-kit.txt");
+    const body = await txt.text();
+    expect(body).toContain("ABOUT 250 WORDS");
+    expect(body).toContain("TOPICS AVAILABLE FOR DISCUSSION");
   });
 });

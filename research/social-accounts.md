@@ -15,7 +15,7 @@ A matching name, photo or location is never treated as proof.
 | GitHub | (none set) | `pmtoje` | https://github.com/pmtoje | It is the authenticated owner of the repository this website lives in, and the handle matches Medium `@pmtoje`. | Profile has no name or bio. | **Confirmed** | Yes. Paul can remove it in `content/site.ts` if he prefers not to show it. |
 | X / Twitter | — | — | — | No account found under "Paul Toje" or "pmtoje". `@tojeofficial` is a different person (a singer). `@Paultje_NL` is unrelated. | — | Not found | No |
 | Facebook | — | — | — | Index returned no match. Facebook is mostly not indexed without a login. | — | Not found | No |
-| Instagram | — | — | — | No match. `instagram.com/tojeofficial` is the singer, not Paul. | — | Not found | No |
+| Instagram | (not seen) | `its_paultoje` | https://www.instagram.com/its_paultoje/ | Named as a candidate in the redesign brief. Paul's own Google Drive holds a 2016 screenshot of a post by `its_paultoje` that shows his photograph and the caption "Can't wait to tell the world my story" (IMG_1178.PNG, round 3). | The profile page itself could not be opened (network policy), so its current owner, name and bio are unverified. Accounts can be renamed or transferred. `tojeofficial` is a different person. | **Probable** | No. Linked once Paul confirms it is his and wants it shown. |
 | TikTok | — | — | — | No match. `@tojeofficial` is the singer. | — | Not found | No |
 | YouTube | — | — | — | No match. `@tojeofficial` is the singer. | — | Not found | No |
 | Threads | — | — | — | No match. | — | Not found | No |
@@ -43,3 +43,20 @@ This does **not** mean Paul has no Facebook, X or Instagram presence. It means n
 ## Paul to-do
 
 If Paul has accounts on X, Instagram, Facebook or elsewhere that he wants listed, he should send the exact URLs. They can then be added to `content/site.ts` under `socialProfiles`.
+
+## Round 3 (1 December 2026)
+
+| Platform | URL | Verification method | Result | Accessed |
+|---|---|---|---|---|
+| LinkedIn | ng.linkedin.com/in/paul-toje-61a90b107 | Direct fetch | Blocked by network policy (proxy 403, DNS refusal through the fetch agent) | 1 Dec 2026 |
+| Medium | medium.com/@pmtoje | Direct fetch | Blocked by network policy | 1 Dec 2026 |
+| Instagram | instagram.com/its_paultoje | Direct fetch, plus the owner's own archive screenshot (Google Drive) | Page blocked. Screenshot evidence supports ownership in 2016 (Probable). | 1 Dec 2026 |
+| GitHub | github.com/pmtoje | Direct fetch | Loaded. No name, bio or links set. Nine public repositories, including GOSA, ARAF, paultojebrand, Stitch-works, Wakeelboost and TID-mapping. | 1 Dec 2026 |
+| Google Photos album | photos.app.goo.gl/P9TaqiEEAqdDYAb9A | Direct fetch | Blocked by network policy | 1 Dec 2026 |
+| X, Facebook | — | Not guessed | No handle supplied. None added. | — |
+
+**Reuse restrictions:** nothing from LinkedIn, Medium or Instagram is republished. Medium essays are linked, not copied (open question 17). The 2016 Instagram photograph is used from Paul's own archive copy, cropped to remove other users' names.
+
+**GitHub repositories as leads.** The repository names ARAF, Stitch-works and Wakeelboost match venture candidates in the brief. A repository name alone doesn't establish what the product is, its stage or Paul's role, so those entries stay pending.
+
+**To complete verification,** Paul can (a) confirm Instagram `its_paultoje` and say whether to list it, (b) send exact X and Facebook URLs if he wants them listed, or (c) ask for the environment's network policy to allow linkedin.com, medium.com and instagram.com so the profiles can be read directly.

@@ -5,7 +5,7 @@ const valid = {
   name: "Ada Obi",
   email: "ada@example.com",
   organisation: "",
-  topic: "technology",
+  topic: "advisory",
   message: "I would like to discuss a cooperative system.",
   consent: "yes",
 };
@@ -71,7 +71,7 @@ describe("RateLimiter", () => {
 });
 
 describe("deliver", () => {
-  const data = { ...valid, topic: "technology" as const, consent: "yes" as const };
+  const data = { ...valid, topic: "advisory" as const, consent: "yes" as const };
   it("is unconfigured without credentials", async () => {
     expect(await deliver(data, {})).toBe("unconfigured");
   });

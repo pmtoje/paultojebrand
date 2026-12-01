@@ -1,22 +1,54 @@
-import type { SocialProfile } from "@/lib/types";
+import type { DraftCopy, SocialProfile } from "@/lib/types";
 
+/**
+ * Site-wide copy. Positioning lines come from Paul's redesign brief of
+ * 1 December 2026 (claim C30 in research/claim-register.md): they describe
+ * focus and interests, not achievements. Factual claims elsewhere stay tied
+ * to the claim register.
+ */
 export const site = {
   name: "Paul Toje",
-  positioning: "Building systems that turn ideas into opportunities.",
-  eyebrow: "Financial services · Technology · Institutions",
-  /** Hero introduction: two sentences, evidence-backed (claims C2, C4, C13). */
-  intro:
-    "Paul Toje is a Nigerian financial-services professional who builds practical systems. His work runs from agency banking networks that take banking beyond the branch to software that lets a cooperative run on its own rulebook.",
+  concept: "The Institution Builder",
+  positioning: "Banking, technology and product, at the point where ideas become institutions.",
   description:
-    "Paul Toje is a Nigerian financial-services professional and systems builder working where banking, technology and institutions meet.",
+    "Paul Toje is a Nigerian banking, technology and product professional working where finance, innovation and institutions meet, and on how better systems create economic opportunity.",
   locale: "en_NG",
   country: "Nigeria",
 } as const;
 
+export const hero = {
+  lines: ["Building systems.", "Expanding opportunity.", "Shaping what comes next."],
+  body: "I work at the intersection of banking, technology and product innovation, exploring how better systems can create meaningful opportunities for people, businesses and institutions.",
+  primary: { href: "/work", label: "Explore my work" },
+  secondary: { href: "/perspectives", label: "Read my perspectives" },
+} as const;
+
+export const introduction = {
+  statement: "Good ideas matter. Building systems that make them work matters even more.",
+  paragraphs: [
+    "A bank account means little if the nearest branch is a day's journey away. A cooperative's rulebook protects no one if it is applied differently every Thursday. An idea for a product is only as good as the process, the people and the controls that carry it into daily use.",
+    "My work sits in that gap between intention and execution: in financial services, where trust is the product; in technology, where rules become software; and in the institutions that decide who gets access to opportunity and on what terms.",
+  ],
+} as const;
+
+/** Areas of interest and experience named in Paul's brief. Interests, not claims of results. */
+export const fields = [
+  "Digital banking",
+  "Payments and collections",
+  "Product management",
+  "Credit innovation",
+  "Non-interest finance",
+  "Agency banking",
+  "Financial inclusion",
+  "Institutional transformation",
+  "Entrepreneurship",
+  "Community development",
+] as const;
+
 /**
- * Authorised portrait. Leave `null` until Paul supplies one he owns the rights
- * to (research/visual-assets.md). When set, the hero and About page use it.
- * Example: { src: "/images/paul/portrait.jpg", width: 1600, height: 2000, alt: "Paul Toje" }
+ * Authorised portrait. The hero, About and Speaking pages read the photography
+ * manifest (content/photography-manifest.json) instead; this stays for the
+ * share image and structured data once a portrait is approved.
  */
 export const portrait: { src: string; width: number; height: number; alt: string } | null = null;
 
@@ -33,30 +65,70 @@ export const socialProfiles: SocialProfile[] = [
 export const nav = [
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
-  { href: "/ventures", label: "Ventures" },
-  { href: "/writing", label: "Writing" },
-  { href: "/principles", label: "Principles" },
+  { href: "/perspectives", label: "Perspectives" },
+  { href: "/impact", label: "Impact" },
+  { href: "/beyond-the-work", label: "Beyond the Work" },
   { href: "/contact", label: "Contact" },
-] as const;
-
-export const areasOfWork = [
-  { key: "finance", title: "Financial services", body: "Agency banking and non-interest finance: getting services to people who live far from a branch." },
-  { key: "technology", title: "Technology", body: "Software that turns an organisation's written rules into processes it can run and audit." },
-  { key: "institutions", title: "Institutions", body: "Governance, incentives and controls: what makes an organisation trustworthy in practice." },
-  { key: "community", title: "Community", body: "Work alongside partners on initiatives that widen opportunity in Nigerian communities." },
 ] as const;
 
 /** Verified, dated milestones only (claims C4, C7, C10, C11, C13). */
 export const milestones = [
-  { date: "Nov 2017", year: "2017", title: "Agency banking network", body: "Network development for Sterling Alternative Finance.", href: "/work/agency-banking-network-development", kind: "Professional contribution" },
-  { date: "Aug 2021", year: "2021", title: "Bordo Village, Jigawa", body: "A rural community project with HelpMum.", href: "/work/bordo-village-rural-transformation", kind: "Community initiative" },
-  { date: "Feb 2023", year: "2023", title: "Innovation and Nigeria", body: "Essay: “Innovation: The Key to Nigeria's Development”.", href: "/writing/innovation-the-key-to-nigerias-development", kind: "Writing" },
-  { date: "Oct 2026", year: "2026", title: "GOSA cooperative system", body: "A full operating system for an alumni cooperative.", href: "/work/gosa-cooperative-operating-system", kind: "Technology build" },
+  { date: "Nov 2017", year: "2017", title: "Agency banking network", body: "Network development for Sterling Alternative Finance, the non-interest banking business of Sterling Bank Plc.", href: "/work/agency-banking-network-development", kind: "Professional" },
+  { date: "Aug 2021", year: "2021", title: "Bordo Village, Jigawa State", body: "A rural community project carried out with HelpMum.", href: "/work/bordo-village-rural-transformation", kind: "Community" },
+  { date: "Feb 2023", year: "2023", title: "Innovation and Nigeria", body: "Essay: “Innovation: The Key to Nigeria's Development”.", href: "/perspectives/innovation-the-key-to-nigerias-development", kind: "Writing" },
+  { date: "Oct 2026", year: "2026", title: "GOSA cooperative system", body: "A full operating system for an alumni cooperative, built from its policy manual.", href: "/work/gosa-cooperative-operating-system", kind: "Technology" },
 ] as const;
 
-export const collaboration = [
-  { title: "Technology & process projects", body: "Operating systems for cooperatives, member organisations and growing businesses." },
-  { title: "Financial-inclusion partnerships", body: "Distribution, agent networks and last-mile service design." },
-  { title: "Speaking & media", body: "Innovation, institutions and practical development in Nigeria." },
-  { title: "Professional connections", body: "Peers in banking, fintech and development comparing notes." },
+/** Ways to work together. Kinds of conversation, not past engagements. */
+export const engagements = [
+  { title: "Conferences and panels", body: "Keynotes, panel discussions and fireside conversations." },
+  { title: "Podcasts and interviews", body: "Long-form conversations and industry commentary." },
+  { title: "Strategic collaboration", body: "Partnerships on products, distribution and shared infrastructure." },
+  { title: "Advisory conversations", body: "Product, process and institutional design questions." },
+  { title: "Leadership opportunities", body: "Senior roles in banking, fintech and institution building." },
 ] as const;
+
+/** Topics available for discussion. Paul has not necessarily spoken on these before. */
+export const speakingTopics = [
+  { title: "The future of banking in Africa", body: "What changes when distribution, data and regulation move at the same time." },
+  { title: "Financial inclusion beyond account opening", body: "Why an account is the start of inclusion, not the measure of it." },
+  { title: "Building better credit infrastructure", body: "Rules, data and controls that let lenders say yes responsibly." },
+  { title: "Product innovation in regulated industries", body: "Shipping useful products where compliance is part of the design." },
+  { title: "Technology and institutional transformation", body: "Turning written rules into systems people can check." },
+  { title: "Scaling financial services through distribution", body: "Agents, partners and the economics of the last mile." },
+  { title: "Entrepreneurship and economic opportunity", body: "Shared infrastructure for small producers and new ventures." },
+] as const;
+
+/**
+ * Paul's own words, drafted for his approval. First-person reflections must
+ * never publish without his sign-off (research/open-questions.md, Q23–Q26).
+ */
+export const draftCopy: Record<"howIThink" | "whatsNext" | "becoming" | "beyond", DraftCopy> = {
+  howIThink: {
+    approval: "pending",
+    paragraphs: [
+      "I start with the rule, not the screen. Before a product, a process or a policy can serve people, someone has to write down what it should do, who decides, and how anyone will know it worked.",
+      "Then I look for the last mile: the agent, the branch officer, the committee member or the customer who has to make the system work on an ordinary day. If it fails for them, it fails.",
+      "And I try to be honest about readiness. Saying what is finished, what is being tested and what is still an idea is part of the work, not a footnote to it.",
+    ],
+  },
+  whatsNext: {
+    approval: "pending",
+    paragraphs: [
+      "The next decade of African financial services will be decided by infrastructure: how credit is assessed, how payments move, how services reach people outside the big cities, and how institutions earn and keep trust.",
+      "I want to keep building in that space: products that work in regulated environments, systems that make institutions more transparent, and ventures that widen who gets to participate.",
+    ],
+  },
+  becoming: {
+    approval: "pending",
+    paragraphs: [
+      "In November 2016 I wrote a single line under a photograph: “Can't wait to tell the world my story.” This site is part of keeping that promise.",
+    ],
+  },
+  beyond: {
+    approval: "pending",
+    paragraphs: [
+      "Work is one part of a life. The photographs here are the other parts: quieter mornings, family and culture, the coast, and the people who have shared the road.",
+    ],
+  },
+};

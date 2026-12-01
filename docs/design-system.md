@@ -1,63 +1,95 @@
-# Design System: "The Modern Institution Builder"
+# Design system: "The Institution Builder"
 
-## Why the first version looked weak
+*African sophistication meets global editorial practice.* Version 3, December 2026.
 
-Diagnosed from the rendered pages and the CSS, not assumed:
+The site should read like a well-edited magazine profile of someone who builds things: typographic, quiet, evidence-led and warm. It should not look like a SaaS page, a CV template or a luxury advertisement.
 
-| Problem | Cause in the code | Fix |
-|---|---|---|
-| Narrow, document-like pages | `max-w-6xl` (1152px) container on 1440px screens, and a narrow 3xl container for long text | `.wrap`: max 1440px with fluid gutters `clamp(1.25rem … 5rem)`. Long text is constrained per element, not per page. |
-| Tiny type | Body copy and cards at 14–16px; h1 capped at about 60px | Fluid scale from `--text-display` (60→184px) to `--text-body` (17px); leads at 19–24px |
-| Monotony | One card pattern repeated in every section | Distinct layouts per section: full-bleed dark feature, split artwork, map, timeline rail, typographic covers |
-| No imagery | No authorised photos, so a "PT" monogram stood in | Genuine GOSA product screenshots, a factual map, original diagrams (see `research/visual-assets.md`) |
-| Quiet type | Newsreader is a reading face, not a display face | Fraunces (optical-size axis) for display and editorial text, Inter for UI |
-| Footer was the only bold block | Light sections everywhere else | Alternating deep-forest and ivory sections throughout |
+## Principles
 
-## Three directions considered
-
-1. **The Modern Institution Builder** (chosen). Editorial serif at poster scale, deep forest and ivory sections, real product imagery, factual maps and diagrams, a gold "system line" motif. It fits the evidence (systems, institutions, finance) and stays credible.
-2. **Ledger.** Swiss grid, monospace figures, financial-statement aesthetic. Distinctive, but cold, and it reads as a fintech product page rather than a person.
-3. **Lagos Modern.** Saturated colour blocks and textile-inspired pattern. Memorable, but harder to keep serious for banking audiences, and it risks decorative cliché.
+1. **Type does the heavy lifting.** One serif at poster scale, one sans for function. No decorative icons.
+2. **Real photographs only, never as filler.** Photos are presented as plates with numbers and captions. Personal photographs are never used as evidence of projects.
+3. **Evidence is a design element.** Dated ledgers, status labels, sources and "still being documented" lists are styled as features, not hidden as footnotes.
+4. **Restraint.** Bronze appears as rules, numerals and focus accents. Forest green chapters are used sparingly. Corners are square, and pill shapes are used only for status dots.
+5. **It works with every animation off.** Motion is progressive enhancement.
 
 ## Tokens (`app/globals.css`)
 
-| Token | Value | Use |
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--canvas` | `#F5F2EB` warm ivory | `#101512` | Page ground |
+| `--paper` | `#FAF8F4` editorial paper | `#19211C` | Raised sections and panels |
+| `--ink` | `#191C1A` deep charcoal | `#F0EDE5` | Primary text |
+| `--ink-soft` | `#545852` (6.9:1) | `#B5B9B1` | Secondary text. The brief's warm grey `#777A74` is only 4.0:1 on ivory, so it is kept as `--muted` for large text and decoration |
+| `--forest` / `--accent` | `#203D32` | `#A5B9A4` (accent green) | Primary actions, links, italic emphasis |
+| `--bronze` | `#A68B60` | `#BCA275` | Rules, folio dashes, plate numbers. Never small text on ivory (2.9:1) |
+| `--bronze-ink` | `#7A6440` (5.3:1) | `#BCA275` | Small bronze labels |
+| `--rule` | `#DDDAD2` | `#2B352F` | Hairlines |
+| `--inverse` | `#203D32` | `#19211C` | "Chapter" sections and the footer |
+| `--inverse-accent` | `#D4BF98` | `#BCA275` | Bronze on forest (6.9:1) |
+
+**Theme:** explicit choice (`data-theme` on `<html>`, stored in `localStorage`) wins over system preference. An inline script applies it before first paint, so the page doesn't flash. Without JavaScript, the site follows `prefers-color-scheme`.
+
+## Type
+
+- **Newsreader** (variable, optical-size axis; SIL Open Font License) for display, headlines, statements and article text. Its optical sizing keeps 88px headlines crisp and 20px reading text sturdy.
+- **Inter** (variable; OFL) for navigation, body copy in interface sections, labels and forms.
+- Both are self-hosted from `@fontsource-variable`. No third-party font requests are made.
+
+| Class | Size (fluid, `clamp`) | Role |
 |---|---|---|
-| `--ivory` / `--paper` | #f4efe4 / #fbf8f1 | Light grounds |
-| `--ink` / `--ink-soft` | #17191c / #4d5157 | Text (`ink-soft` is about 7:1 on ivory) |
-| `--forest-950…500` | #0b1f17 → #2f6049 | Dark sections, primary actions |
-| `--gold-lite` | #dcc08a | Text and accents on forest (about 9:1) |
-| `--gold-ink` | #7a5c22 | Small gold text on ivory (about 5:1) |
-| `--gold-line` | #a07a38 | Rules, large numerals (3.4:1, large text only) |
-| `--clay` | #c0603b | Markers and the full stop in the name. Never body text. |
+| `--text-hero` | 42px (phone) → 81px (1440) → 88px max | Homepage hero |
+| `--text-h1` | 40 → 88px | Page titles |
+| `--text-h2` | 32 → 64px | Section headlines |
+| `--text-statement` | 28 → 64px | Pull statements and quotes |
+| `--text-lead` | 18 → 22px | Standfirsts |
+| `.prose-article` | 19 → 21px, line-height 1.68, about 68ch | Long-form reading, with a drop capital |
+| `.label` / `.folio` | 12px, 0.14em tracking, uppercase | Section folios ("02 — Selected work"), metadata |
 
-**Type:** `.display` (Fraunces 380, −0.035em, line-height 0.92), `.headline` (Fraunces 400, −0.02em), `.eyebrow` (Inter 600, 0.16em uppercase, with a leading rule), `.lead`, `.prose-editorial` (Fraunces 360 at 18–21px, line-height 1.65). The italic face loads separately and is not preloaded.
+Italics (`<em>`) carry the second half of most headlines ("Ideas into *institutions.*"). It is the site's typographic signature.
 
-**Signature:** the *system line*, a gold rule with a gold and a clay node (`.node-line`), placed under heroes and above the footer. Eyebrows repeat it in miniature.
+## Brand marks
+
+- **Monogram** (`components/brand/Monogram.tsx`): an original drawn PT. The T's stem doubles as the P's upright, a single shared stroke for two letters, finished with a foot and a bronze full stop. It is also used as the favicon and in share images.
+- **Wordmark** (`components/brand/Wordmark.tsx`): the monogram, a hairline divider, and PAUL TOJE in widely tracked Newsreader capitals.
+- Neither mark borrows from any employer or bank identity.
+
+## Composition
+
+- A 12-column grid inside `.wrap` (max 1536px, with gutters from 16px to 72px).
+- **Folio column:** most sections put the folio in columns 1–3 and the content in columns 4–12, like the running margin of a magazine page.
+- **Asymmetry:** photos in a sequence are offset vertically (`lg:mt-28`, `lg:mt-56`) rather than aligned in rows. Pages never use three equal cards.
+- **Chapters:** `.inverse` sections (forest) mark a change of register: Impact, Topics, Becoming Paul and the footer.
+- **Mobile is its own composition.** The hero puts the headline first and the portrait bleeds to the screen edges. Ledgers become two-column rows. The navigation is a full-screen index with numbered serif entries.
+
+## Photography
+
+- Source: `content/photography-manifest.json`, processed by `npm run photos` (see `docs/content-guide.md`).
+- Presented as **plates**: an aspect-ratio frame with per-photo focal points (separate desktop and mobile), a plate number in italic bronze, and a caption beneath. Text never overlays a subject.
+- No filters, smoothing or colour grading beyond optional per-photo `grade` values (none set). Archival photos keep their original character.
+- Preview builds draw a hatched "awaiting original" plate for anything outstanding. Production builds render only cleared photos, and layouts collapse gracefully without them.
+- Click to enlarge: an accessible `<dialog>` lightbox (Escape and backdrop click close it, and focus returns to the photo).
+
+## Motion
+
+- Scroll reveals use the CSS `animation-timeline: view()`, with no JavaScript and no scroll hijacking. Content starts at 25% opacity, never hidden, and browsers without support show it static.
+- Hero lines rise in sequence once on load (0.9s). Images settle from 104.5% scale.
+- The article reading-progress bar is a CSS scroll timeline.
+- Everything is disabled under `prefers-reduced-motion`.
 
 ## Components
 
 | Component | Purpose |
 |---|---|
-| `PageHero` | Dark opener for inner pages with an optional visual |
-| `SectionIntro` | Large index numeral, eyebrow and oversized headline |
-| `BrowserFrame`, `PhoneFrame`, `DeviceFigure` | Genuine screenshots in device chrome, with captions |
-| `ProjectCover` | Art-directed visual per project: product composite, agent-network art or map |
-| `NigeriaMap` | Natural Earth outline, halftone texture and place markers |
-| `AgencyDiagram` | Explanatory bank → agents → communities model |
-| `IntersectionDiagram` | Four fields overlapping |
-| `Timeline` | Verified milestones: horizontal on desktop, vertical on mobile |
-| `PortraitSlot` | Shows the authorised portrait when set, a labelled placeholder in preview, nothing in production |
-| `WritingCover` | Typographic cover built from the real title, coloured by category |
-| `ButtonLink` | Pill buttons: `primary`, `outline`, `gold`, `ghostLight` |
+| `SectionHead` | Folio, headline and standfirst |
+| `Masthead` | Inner-page opener |
+| `Photo` | Manifest-driven responsive `<picture>` (AVIF and WebP), focal points, plate caption, lightbox, preview placeholder |
+| `StatusTag` | Live product · Approved initiative · Prototype · In development · Proposed venture · Past contribution |
+| `PendingBadge` | Preview-only "Awaiting confirmation" or "Draft for Paul's approval" marker |
+| `ArrowLink`, `Button` | Underlined inline action. Square-cornered primary or ghost button |
+| `ProjectCover` | Genuine screenshots, factual map or explanatory art per project. Typographic plate for candidates |
+| `PerspectiveExplorer`, `ProjectExplorer` | URL-synced search and filters |
+| `ThemeToggle`, `Lightbox`, `CopyButton` | The only interactive islands, besides the header and forms |
 
-## Image rules
+## Accessibility commitments
 
-1. Never show a photo implying Paul was present or involved unless he supplied or approved it.
-2. Screenshots are captioned "Demo data: all people and figures are fictional."
-3. Maps mark only places the sources support. Bordo itself is not pinned, because its coordinates aren't published.
-4. Diagrams state that they are explanatory and contain no project data.
-
-## Responsive behaviour
-
-Breakpoints are Tailwind's defaults. The layout switches to a 12-column grid at `lg` (1024px). The navigation collapses below `lg` into a full-screen numbered menu with 44px+ targets. The hero name is one line from `sm` and wraps naturally on phones. Every route is tested for horizontal overflow at 1280px and on a Pixel 7.
+WCAG 2.2 AA contrast in both themes, visible focus, a skip link, 44px touch targets, a focus-trapped mobile drawer that closes on Escape, labelled forms with live-region feedback, alt text written from the actual photographs, and no information conveyed by colour alone (status labels pair a dot with text).

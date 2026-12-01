@@ -1,323 +1,401 @@
 import Link from "next/link";
-import { Container } from "@/components/Container";
-import { ButtonLink } from "@/components/ButtonLink";
-import { ArrowLink } from "@/components/ArrowLink";
-import { SectionIntro } from "@/components/SectionIntro";
-import { WritingCard, WritingCover } from "@/components/WritingCard";
-import { Timeline } from "@/components/Timeline";
 import { JsonLd } from "@/components/JsonLd";
-import { SocialIcon } from "@/components/SocialIcon";
-import { PortraitSlot } from "@/components/PortraitSlot";
-import { AgentNetworkArt } from "@/components/ProjectCover";
-import { BrowserFrame, PhoneFrame } from "@/components/visuals/Devices";
-import { NigeriaMap } from "@/components/visuals/NigeriaMap";
-import { IntersectionDiagram } from "@/components/visuals/IntersectionDiagram";
-import { areasOfWork, portrait, site, socialProfiles } from "@/content/site";
-import { categoryLabels, gosaScreens, statusLabels } from "@/content/projects";
-import { getProject } from "@/lib/content";
-import { getWriting } from "@/lib/writing";
-import { pageMetadata, personJsonLd } from "@/lib/seo";
-import type { Project } from "@/lib/types";
-
-export const metadata = {
-  ...pageMetadata({ title: `${site.name} — ${site.positioning}`, description: site.description, path: "/" }),
-  title: { absolute: `${site.name} — ${site.positioning}` },
-};
-
-function Meta({ project, dark = false }: { project: Project; dark?: boolean }) {
-  const items = [categoryLabels[project.category], project.period, statusLabels[project.status]];
-  return (
-    <ul className={`flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.12em] ${dark ? "text-gold-lite" : "text-gold-ink"}`}>
-      {items.map((i) => (
-        <li key={i} className={`rounded-full border px-3 py-1.5 ${dark ? "border-gold-lite/40" : "border-gold-line/60"}`}>
-          {i}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { PendingBadge } from "@/components/PendingBadge";
+import { Photo, hasPhotos } from "@/components/Photo";
+import { ProjectCover } from "@/components/ProjectCover";
+import { ArrowLink, Button, SectionHead, StatusTag } from "@/components/ui";
+import { Monogram } from "@/components/brand/Monogram";
+import { draftCopy, engagements, fields, hero, introduction, milestones, speakingTopics } from "@/content/site";
+import { getProjects } from "@/lib/content";
+import { featuredPerspective, formatDate, getPerspectives, perspectiveCategories, perspectiveKinds } from "@/lib/perspectives";
+import { heroPortraitId } from "@/lib/photos";
+import { isVisible } from "@/lib/visibility";
+import { personJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
-  const gosa = getProject("gosa-cooperative-operating-system");
-  const agency = getProject("agency-banking-network-development");
-  const bordo = getProject("bordo-village-rural-transformation");
-  const writing = getWriting();
-  const [leadEssay, ...otherEssays] = writing;
+  const projects = getProjects();
+  const approvedWork = projects.filter((p) => p.approval === "approved");
+  const [lead, ...rest] = approvedWork;
+  const candidates = projects.filter((p) => p.approval === "pending");
+  const perspectives = getPerspectives();
+  const featured = featuredPerspective(perspectives);
+  const more = perspectives.filter((p) => p.slug !== featured?.slug).slice(0, 4);
+  const portraitId = heroPortraitId();
+
+  // The 2016 post itself is verified (photo and caption); only the first-person reflection awaits approval.
+  const showBecoming = hasPhotos(["paul-2016-archive"]);
+  const beyondIds = ["paul-coffee-portrait", "paul-cultural-portrait", "paul-coastal-reflection"];
+  const showBeyond = hasPhotos(beyondIds);
+  const impactIds = ["paul-community-engagement", "paul-stakeholder-engagement"];
 
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <JsonLd data={personJsonLd()} />
 
-      {/* ───────────── Hero ───────────── */}
-      <section aria-labelledby="hero-title" className="on-dark relative overflow-hidden bg-forest-900 text-ivory">
-        <NigeriaMap tone="dark" showNeighbours={false} className="pointer-events-none absolute -right-[8%] top-[18%] hidden w-[58%] opacity-30 lg:block" />
-        <Container className="relative pb-14 pt-12 sm:pt-16 lg:pb-20 lg:pt-16">
-          <p className="eyebrow">{site.eyebrow}</p>
-          <h1 id="hero-title" className="display mt-6 text-[clamp(4rem,1rem+12vw,12rem)] sm:whitespace-nowrap">
-            Paul Toje<span className="text-clay">.</span>
-          </h1>
-          <div className="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-5">
-              <p className="headline text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] italic leading-[1.1] text-gold-lite">{site.positioning}</p>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/80">{site.intro}</p>
-              <div className="mt-9 flex flex-wrap gap-4">
-                <ButtonLink href="/work" variant="gold">
-                  Explore my work
-                </ButtonLink>
-                <ButtonLink href="/writing" variant="ghostLight">
-                  Read my thinking
-                </ButtonLink>
-              </div>
-            </div>
-
-            <div className="relative lg:col-span-7">
-              {portrait ? (
-                <PortraitSlot priority sizes="(min-width: 1024px) 50vw, 90vw" className="aspect-[4/3] w-full" />
-              ) : (
-                <figure className="reveal relative pb-4 lg:pl-[12%]">
-                  <BrowserFrame image={gosaScreens.today} priority sizes="(min-width: 1024px) 50vw, 90vw" className="frame-shadow" />
-                  <PhoneFrame image={gosaScreens.member} priority sizes="(min-width: 1024px) 13vw, 32vw" className="frame-shadow absolute -bottom-6 left-0 w-[30%] lg:w-[24%]" />
-                  <figcaption className="ml-[34%] mt-6 text-sm leading-relaxed text-ivory/70 lg:ml-[40%]">
-                    <span className="font-semibold text-ivory">Recent work:</span> the GOSA cooperative operating system.{" "}
-                    <Link href="/work/gosa-cooperative-operating-system" className="underline decoration-gold-lite underline-offset-4">
-                      See the case study
-                    </Link>
-                    . Demo data, all fictional.
-                  </figcaption>
-                </figure>
-              )}
-            </div>
-          </div>
-        </Container>
-
-        <div className="node-line" aria-hidden="true" />
-        <Container>
-          <ul className="grid grid-cols-2 divide-ivory/10 py-8 md:grid-cols-4 md:divide-x">
-            {areasOfWork.map((a, i) => (
-              <li key={a.key} className="flex items-baseline gap-3 py-2 md:px-6 md:first:pl-0">
-                <span className="text-xs tabular-nums text-gold-lite">0{i + 1}</span>
-                <span className="headline text-xl sm:text-2xl">{a.title}</span>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* ───────────── Intersection ───────────── */}
-      <section aria-labelledby="intersection" className="section">
-        <Container className="grid items-center gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="eyebrow">What Paul works on</p>
-            <h2 id="intersection" className="headline mt-6 text-[length:var(--text-h2)]">
-              From the last mile <em className="text-forest-500">to the operating system.</em>
-            </h2>
-            <p className="lead mt-8 max-w-2xl text-ink-soft">
-              Agency networks, community projects and cooperative software are different kinds of work. They share one question: how do you build the networks, rules and tools that let services reach people and let institutions earn trust?
-            </p>
-            <dl className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              {areasOfWork.map((a, i) => (
-                <div key={a.key} className="border-t border-rule pt-5">
-                  <dt className="flex items-baseline gap-3">
-                    <span className="text-xs font-semibold tabular-nums text-gold-ink">0{i + 1}</span>
-                    <span className="headline text-2xl">{a.title}</span>
-                  </dt>
-                  <dd className="mt-2 leading-relaxed text-ink-soft">{a.body}</dd>
-                </div>
+      {/* 02 — Hero */}
+      <section aria-labelledby="hero-title" className="relative overflow-hidden">
+        <div className="wrap grid gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pb-16 lg:pt-16">
+          <div className="flex flex-col lg:col-span-8 lg:pr-4 lg:pb-8">
+            <p className="label text-bronze-ink hero-fade">Paul Toje</p>
+            <h1 id="hero-title" className="display mt-7 text-[length:var(--text-hero)] sm:mt-10">
+              {hero.lines.map((line, i) => (
+                <span key={line} className={`hero-line block ${i === 2 ? "italic text-forest" : ""}`}>
+                  {i === 2 ? <em>{line}</em> : line}
+                </span>
               ))}
-            </dl>
+            </h1>
+            <div className="hero-fade mt-auto pt-10 lg:pt-14">
+              <p className="lead max-w-xl text-ink-soft">{hero.body}</p>
+              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+                <Button href={hero.primary.href}>{hero.primary.label}</Button>
+                <ArrowLink href={hero.secondary.href}>{hero.secondary.label}</ArrowLink>
+              </div>
+            </div>
           </div>
-          <div className="lg:col-span-5">
-            <IntersectionDiagram className="mx-auto w-full max-w-md" />
+          <div className="relative -mx-4 sm:mx-0 lg:col-span-4">
+            <Photo
+              id={portraitId}
+              aspect="3 / 4"
+              priority
+              sizes="(min-width: 1024px) 33vw, 100vw"
+              plate="Pl. 01"
+              className="lg:sticky lg:top-24"
+              frameClassName="w-full"
+              fallback={
+                <div className="inverse flex aspect-[4/5] w-full flex-col justify-between p-8 sm:p-10">
+                  <Monogram className="h-16 w-16 text-inverse-accent" />
+                  <p className="headline text-[clamp(1.5rem,1.2rem+1.2vw,2.2rem)] italic text-inverse-soft">Banking. Technology. Product. Institutions.</p>
+                </div>
+              }
+            />
           </div>
-        </Container>
+        </div>
+        <div className="wrap hidden pb-8 lg:block">
+          <a href="#introduction" className="scroll-cue label text-ink-soft hover:text-ink">
+            Scroll
+          </a>
+        </div>
       </section>
 
-      {/* ───────────── Selected work ───────────── */}
-      <section aria-labelledby="selected-work">
-        <Container className="pb-16">
-          <SectionIntro index="01" eyebrow="Selected work" title="Proof of work, labelled honestly." id="selected-work">
-            Three projects of three different kinds. Each says what Paul&apos;s role was and what can be verified.
-          </SectionIntro>
-        </Container>
-
-        {/* Feature: GOSA — dark, image-heavy */}
-        {gosa && (
-          <article aria-labelledby="f-gosa" className="on-dark overflow-hidden bg-forest-800 text-ivory">
-            <Container className="grid gap-16 py-20 lg:grid-cols-12 lg:py-28">
-              <div className="lg:col-span-5">
-                <Meta project={gosa} dark />
-                <h3 id="f-gosa" className="headline mt-8 text-[length:var(--text-h2)]">
-                  {gosa.title}
-                </h3>
-                <p className="lead mt-6 text-ivory/80">{gosa.tagline}</p>
-                <p className="mt-4 text-ivory/70">
-                  <span className="font-semibold text-ivory">Role:</span> {gosa.role}
-                </p>
-                {gosa.facts && (
-                  <>
-                    <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ivory/15 pt-8">
-                      {gosa.facts.items.map((f) => (
-                        <div key={f.label}>
-                          <dt className="sr-only">{f.label}</dt>
-                          <dd>
-                            <span className="display block text-[clamp(2.75rem,2rem+2.5vw,4.25rem)] text-gold-lite">{f.value}</span>
-                            <span className="mt-2 block text-sm leading-snug text-ivory/75">{f.label}</span>
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <p className="mt-6 text-xs leading-relaxed text-ivory/60">Source: project documentation. These describe the software, not adoption or impact.</p>
-                  </>
-                )}
-                <div className="mt-10">
-                  <ButtonLink href={`/work/${gosa.slug}`} variant="gold">
-                    Read the case study
-                  </ButtonLink>
-                </div>
-              </div>
-              <div className="relative lg:col-span-7">
-                <BrowserFrame image={gosaScreens.policies} sizes="(min-width: 1024px) 55vw, 95vw" className="frame-shadow" />
-                <div className="mt-8 grid grid-cols-2 gap-6 lg:absolute lg:-bottom-16 lg:left-[-6%] lg:mt-0 lg:w-[62%]">
-                  <PhoneFrame image={gosaScreens.liquidity} sizes="(min-width: 1024px) 16vw, 45vw" className="frame-shadow" />
-                  <PhoneFrame image={gosaScreens.offer} sizes="(min-width: 1024px) 16vw, 45vw" className="frame-shadow lg:translate-y-12" />
-                </div>
-              </div>
-            </Container>
-          </article>
-        )}
-
-        {/* Feature: agency banking — artwork left, text right */}
-        {agency && (
-          <article aria-labelledby="f-agency" className="bg-paper">
-            <Container className="grid items-center gap-14 py-20 lg:grid-cols-12 lg:py-28">
-              <div className="overflow-hidden rounded-sm lg:col-span-7">
-                <AgentNetworkArt className="aspect-[3/2] w-full" />
-              </div>
-              <div className="lg:col-span-5">
-                <Meta project={agency} />
-                <h3 id="f-agency" className="headline mt-8 text-[length:var(--text-h2)]">
-                  {agency.title}
-                </h3>
-                <p className="lead mt-6 text-ink-soft">{agency.tagline}</p>
-                <p className="mt-4 text-ink-soft">
-                  <span className="font-semibold text-ink">Organisation:</span> {agency.organisation}
-                </p>
-                <p className="mt-8">
-                  <ArrowLink href={`/work/${agency.slug}`} className="text-forest-700">
-                    How agency banking works, and Paul&apos;s part in it
-                  </ArrowLink>
-                </p>
-              </div>
-            </Container>
-          </article>
-        )}
-
-        {/* Feature: Bordo — map right */}
-        {bordo && (
-          <article aria-labelledby="f-bordo" className="on-dark bg-[#1a2c22] text-ivory">
-            <Container className="grid items-center gap-14 py-20 lg:grid-cols-12 lg:py-24">
-              <div className="lg:col-span-5">
-                <Meta project={bordo} dark />
-                <h3 id="f-bordo" className="headline mt-8 text-[length:var(--text-h2)]">
-                  {bordo.title}
-                </h3>
-                <p className="lead mt-6 text-ivory/80">{bordo.summary}</p>
-                <p className="mt-8">
-                  <ArrowLink href={`/work/${bordo.slug}`} className="text-gold-lite">
-                    Read the case study
-                  </ArrowLink>
-                </p>
-              </div>
-              <div className="lg:col-span-7">
-                <NigeriaMap tone="dark" highlight={["jigawa", "lagos"]} label="Map of Nigeria marking Jigawa State in the north and Lagos in the south-west" className="w-full" />
-              </div>
-            </Container>
-          </article>
-        )}
-      </section>
-
-      {/* ───────────── Story ───────────── */}
-      <section aria-labelledby="story" className="section">
-        <Container>
-          <SectionIntro index="02" eyebrow="The story so far" title="Nine years, one thread." id="story">
-            Every date below is documented. Where the record is still thin, the site says so instead of filling the gap.
-          </SectionIntro>
-          <Timeline />
-          <p className="mt-16">
-            <ButtonLink href="/about" variant="outline">
-              Read the full biography
-            </ButtonLink>
+      {/* 03 — Introduction */}
+      <section id="introduction" aria-labelledby="intro-title" className="section border-t border-rule">
+        <div className="wrap">
+          <p className="folio reveal">
+            <span className="num">01</span>
+            <span>Introduction</span>
           </p>
-        </Container>
+          <h2 id="intro-title" className="statement reveal mt-10 max-w-[22ch] lg:ml-[25%]">
+            Good ideas matter. <em>Building systems that make them work matters even more.</em>
+          </h2>
+          <div className="mt-14 grid gap-10 lg:ml-[25%] lg:grid-cols-2 lg:gap-14">
+            {introduction.paragraphs.map((p) => (
+              <p key={p.slice(0, 20)} className="reveal text-[1.0625rem] leading-[1.8] text-ink-soft">
+                {p}
+              </p>
+            ))}
+          </div>
+
+          <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <h3 className="label text-ink-soft">The record so far</h3>
+              <p className="caption mt-3 max-w-[16rem]">Dated and sourced. Roles still being confirmed are marked on each case study.</p>
+            </div>
+            <ol className="border-t border-ink lg:col-span-9">
+              {milestones.map((m) => (
+                <li key={m.title} className="border-b border-rule">
+                  <Link href={m.href} className="group grid grid-cols-[4.5rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[6rem_1fr_9rem_auto] sm:gap-x-8">
+                    <span className="font-serif text-2xl tabular-nums text-bronze-ink">{m.year}</span>
+                    <span>
+                      <span className="headline block text-[1.35rem] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{m.title}</span>
+                      <span className="mt-1 block text-[0.9375rem] text-ink-soft">{m.body}</span>
+                    </span>
+                    <span className="label hidden text-ink-soft sm:block">{m.kind}</span>
+                    <span aria-hidden="true" className="text-ink-soft transition-transform group-hover:translate-x-1">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p className="mt-12 text-[0.9375rem] leading-relaxed text-ink-soft lg:ml-[25%]">
+            <span className="label mr-3 text-bronze-ink">Fields</span>
+            {fields.join(" · ")}
+          </p>
+        </div>
       </section>
 
-      {/* ───────────── Thinking ───────────── */}
-      {leadEssay && (
-        <section aria-labelledby="thinking" className="section bg-paper">
-          <Container>
-            <SectionIntro index="03" eyebrow="Writing" title="Thinking in public." id="thinking" />
-            <div className="grid gap-12 lg:grid-cols-12">
-              <article className="group relative lg:col-span-7">
-                <div className="aspect-[16/10] overflow-hidden transition-transform duration-500 group-hover:-translate-y-1">
-                  <WritingCover entry={leadEssay} size="lg" />
+      {/* 04 — Selected work */}
+      <section aria-labelledby="work-title" className="section border-t border-rule">
+        <div className="wrap">
+          <SectionHead num="02" label="Selected work" title={<>Ideas into <em>institutions.</em></>} id="work-title">
+            Products, networks and community work, each labelled with what it is: a live product, a past contribution or a proposal still taking shape.
+          </SectionHead>
+
+          {lead && (
+            <article className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-12">
+              <Link href={`/work/${lead.slug}`} className="group block aspect-[16/11] overflow-hidden lg:col-span-7" tabIndex={-1} aria-hidden="true">
+                <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.015]">
+                  <ProjectCover project={lead} />
                 </div>
-                <p className="mt-6 text-sm text-ink-soft">
-                  <time dateTime={leadEssay.date}>{new Date(`${leadEssay.date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
-                  {leadEssay.canonical && <> · Published on {leadEssay.canonical.platform}</>}
-                </p>
-                <h3 className="headline mt-2 text-[length:var(--text-h3)]">
-                  <Link href={`/writing/${leadEssay.slug}`} className="after:absolute after:inset-0">
-                    <span className="link-underline">{leadEssay.title}</span>
+              </Link>
+              <div className="reveal flex flex-col lg:col-span-5 lg:pt-2">
+                <StatusTag status={lead.status} className="text-ink-soft" />
+                <h3 className="headline mt-5 text-[length:var(--text-h3)]">
+                  <Link href={`/work/${lead.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+                    {lead.title}
                   </Link>
                 </h3>
-                <p className="mt-3 max-w-xl text-ink-soft">{leadEssay.summary}</p>
-              </article>
-              <div className="lg:col-span-5">
-                <ul className="space-y-12">
-                  {otherEssays.map((w) => (
-                    <li key={w.slug}>
-                      <WritingCard entry={w} />
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-12">
-                  <ArrowLink href="/writing" className="text-forest-700">
-                    All writing
-                  </ArrowLink>
+                <p className="mt-5 text-ink-soft">{lead.tagline}</p>
+                <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-6 text-[0.9375rem]">
+                  <div>
+                    <dt className="label text-ink-soft">Period</dt>
+                    <dd className="mt-1">{lead.period}</dd>
+                  </div>
+                  <div>
+                    <dt className="label text-ink-soft">Role</dt>
+                    <dd className="mt-1">{lead.role}</dd>
+                  </div>
+                </dl>
+                <p className="mt-auto pt-8">
+                  <ArrowLink href={`/work/${lead.slug}`}>Read the case study</ArrowLink>
                 </p>
               </div>
+            </article>
+          )}
+
+          <div className="mt-20 grid gap-16 md:grid-cols-2 md:gap-10 lg:mt-28">
+            {rest.slice(0, 2).map((p, i) => (
+              <article key={p.slug} className={`reveal ${i === 1 ? "md:mt-24" : ""}`}>
+                <Link href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true" className="block aspect-[4/3] overflow-hidden">
+                  <ProjectCover project={p} compact />
+                </Link>
+                <StatusTag status={p.status} className="mt-6 text-ink-soft" />
+                <h3 className="headline mt-4 text-[1.75rem]">
+                  <Link href={`/work/${p.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+                    {p.title}
+                  </Link>
+                </h3>
+                <p className="mt-3 max-w-lg text-ink-soft">{p.summary}</p>
+                <p className="caption mt-4">{p.period} · {p.organisation}</p>
+              </article>
+            ))}
+          </div>
+
+          {candidates.length > 0 && (
+            <div className="mt-24 border-t border-ink pt-8">
+              <div className="flex flex-wrap items-center gap-4">
+                <h3 className="label">On the workbench</h3>
+                <PendingBadge approval="pending" />
+              </div>
+              <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+                {candidates.map((c) => (
+                  <li key={c.slug} className="border-b border-rule py-4">
+                    <Link href={`/work/${c.slug}`} className="group flex items-baseline justify-between gap-4">
+                      <span className="headline text-xl group-hover:italic">{c.title}</span>
+                      <span className="label shrink-0 text-ink-soft">{c.stage}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Container>
+          )}
+
+          <p className="mt-16">
+            <ArrowLink href="/work">All work</ArrowLink>
+          </p>
+        </div>
+      </section>
+
+      {/* 05 — Perspectives */}
+      {featured && (
+        <section aria-labelledby="perspectives-title" className="section bg-paper">
+          <div className="wrap">
+            <SectionHead num="03" label="Perspectives" title={<>Thinking <em>out loud.</em></>} id="perspectives-title">
+              Essays and notes on banking, credit, product and the institutions that shape economic opportunity.
+            </SectionHead>
+            <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-12">
+              <article className="reveal lg:col-span-7">
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span className="label text-bronze-ink">Featured · {perspectiveCategories[featured.category]}</span>
+                  <PendingBadge approval={featured.approval} />
+                </p>
+                <h3 className="display mt-6 text-[clamp(2.25rem,1.5rem+3.2vw,4.5rem)]">
+                  <Link href={`/perspectives/${featured.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-[0.12em]">
+                    {featured.title}
+                  </Link>
+                </h3>
+                <p className="lead mt-6 max-w-xl text-ink-soft">{featured.summary}</p>
+                <p className="caption mt-6">
+                  <time dateTime={featured.date}>{formatDate(featured.date)}</time>
+                  {featured.readingMinutes ? ` · ${featured.readingMinutes} min read` : ""} · {featured.canonical ? `Originally on ${featured.canonical.platform}` : perspectiveKinds[featured.kind]}
+                </p>
+                <p className="mt-8">
+                  <ArrowLink href={`/perspectives/${featured.slug}`}>Read the piece</ArrowLink>
+                </p>
+              </article>
+              <ol className="border-t border-ink lg:col-span-5">
+                {more.map((p, i) => (
+                  <li key={p.slug} className="border-b border-rule">
+                    <Link href={`/perspectives/${p.slug}`} className="group grid grid-cols-[2.5rem_1fr] gap-4 py-6">
+                      <span className="font-serif text-lg italic text-bronze-ink">{String(i + 2).padStart(2, "0")}</span>
+                      <span>
+                        <span className="label text-ink-soft">{perspectiveCategories[p.category]}</span>
+                        <span className="headline mt-2 block text-[1.45rem] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{p.title}</span>
+                        <span className="caption mt-2 block">
+                          {formatDate(p.date)}
+                          {p.readingMinutes ? ` · ${p.readingMinutes} min read` : ""}
+                          {p.canonical ? ` · ${p.canonical.platform}` : ""}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+                <li className="pt-8">
+                  <ArrowLink href="/perspectives">All perspectives</ArrowLink>
+                </li>
+              </ol>
+            </div>
+          </div>
         </section>
       )}
 
-      {/* ───────────── Closing ───────────── */}
-      <section aria-labelledby="closing" className="on-dark relative overflow-hidden bg-forest-700 text-ivory">
-        <AgentNetworkArt className="pointer-events-none absolute inset-0 h-full w-full opacity-25 mix-blend-luminosity" />
-        <Container className="relative py-24 sm:py-32">
-          <p className="eyebrow">Work together</p>
-          <h2 id="closing" className="display mt-8 max-w-5xl text-[length:var(--text-h1)]">
-            Have a system worth building<span className="text-gold-lite">?</span>
-          </h2>
-          <p className="lead mt-8 max-w-2xl text-ivory/85">
-            Cooperatives and member organisations, financial-inclusion partners, and anyone working out how to make an institution run on clear rules: Paul would like to hear from you.
-          </p>
-          <div className="mt-12 flex flex-wrap items-center gap-6">
-            <ButtonLink href="/contact" variant="gold">
-              Start a conversation
-            </ButtonLink>
-            <ul className="flex gap-3">
-              {socialProfiles.map((s) => (
-                <li key={s.platform}>
-                  <a href={s.url} target="_blank" rel="me noopener noreferrer" className="flex h-12 w-12 items-center justify-center rounded-full border border-ivory/30 hover:border-gold-lite hover:text-gold-lite">
-                    <SocialIcon platform={s.platform} />
-                    <span className="sr-only">{s.platform} (opens in a new tab)</span>
-                  </a>
+      {/* 06 — Impact */}
+      <section aria-labelledby="impact-title" className="inverse section">
+        <div className="wrap">
+          <SectionHead num="04" label="Impact" title={<>Opportunity should <em>travel further.</em></>} id="impact-title">
+            Financial services and community work share one test: whether they reach the people who were furthest from them.
+          </SectionHead>
+          <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12">
+            {hasPhotos(impactIds) && (
+              <>
+                <Photo id="paul-community-engagement" aspect="3 / 4" sizes="(min-width: 1024px) 40vw, 100vw" plate="Pl. 02" className="lg:col-span-5" />
+                <Photo id="paul-stakeholder-engagement" aspect="3 / 4" sizes="(min-width: 1024px) 33vw, 100vw" plate="Pl. 03" className="lg:col-span-4 lg:col-start-8 lg:mt-40" />
+              </>
+            )}
+            <div className="grid gap-12 md:grid-cols-2 lg:col-span-10 lg:col-start-2 lg:mt-12">
+              <article className="reveal border-t border-inverse-rule pt-6">
+                <p className="label text-inverse-accent">Jigawa State · August 2021</p>
+                <h3 className="headline mt-4 text-[1.75rem]">A rural project in Bordo Village</h3>
+                <p className="mt-4 text-inverse-soft">Paul took part in a rural transformation project in Bordo Village, carried out with the maternal-health social enterprise HelpMum.</p>
+                <p className="mt-6">
+                  <ArrowLink href="/work/bordo-village-rural-transformation">The project</ArrowLink>
+                </p>
+              </article>
+              <article className="reveal border-t border-inverse-rule pt-6">
+                <p className="label text-inverse-accent">Financial inclusion · from 2017</p>
+                <h3 className="headline mt-4 text-[1.75rem]">Banking beyond the branch</h3>
+                <p className="mt-4 text-inverse-soft">Agency banking lets a bank serve customers through local agents. Paul worked on developing such a network for a non-interest bank.</p>
+                <p className="mt-6">
+                  <ArrowLink href="/impact">More on impact</ArrowLink>
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 07 — Becoming Paul */}
+      {showBecoming && (
+        <section aria-labelledby="becoming-title" className="section overflow-hidden">
+          <div className="wrap">
+            <p className="folio reveal">
+              <span className="num">05</span>
+              <span>Becoming Paul</span>
+            </p>
+            <div className="mt-12 grid items-center gap-14 lg:grid-cols-12">
+              <div className="lg:col-span-6 lg:col-start-1">
+                <div className="bg-paper p-3 shadow-[0_40px_80px_-50px_rgb(0_0_0/0.5)] sm:p-5">
+                  <Photo id="paul-2016-archive" aspect="1 / 1" sizes="(min-width: 1024px) 45vw, 100vw" caption={false} zoom />
+                  <p className="caption mt-3 flex justify-between gap-4">
+                    <span className="plate-no">From the archive</span>
+                    <span>Instagram · 2 November 2016</span>
+                  </p>
+                </div>
+              </div>
+              <div className="lg:col-span-5 lg:col-start-8">
+                <h2 id="becoming-title" className="sr-only">
+                  Becoming Paul
+                </h2>
+                <blockquote className="reveal">
+                  <p className="statement italic">“Can&apos;t wait to tell the world my story.”</p>
+                  <footer className="caption mt-6">Paul Toje, on Instagram, 2 November 2016</footer>
+                </blockquote>
+                {isVisible(draftCopy.becoming) && (
+                  <>
+                    <div className="mt-10 flex flex-wrap items-center gap-4">
+                      <PendingBadge approval={draftCopy.becoming.approval} label="Draft for Paul's approval" />
+                    </div>
+                    <p className="mt-6 max-w-md text-ink-soft">{draftCopy.becoming.paragraphs[0]}</p>
+                  </>
+                )}
+                <p className="mt-8">
+                  <ArrowLink href="/about#becoming">The story so far</ArrowLink>
+                </p>
+              </div>
+            </div>
+            <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-8 lg:mt-24 lg:grid-cols-12">
+              <Photo id="paul-early-career" aspect="4 / 5" sizes="(min-width: 1024px) 25vw, 50vw" plate="Pl. 04" className="lg:col-span-3" />
+              <Photo id="paul-professional-relationships" aspect="3 / 2" sizes="(min-width: 1024px) 40vw, 50vw" plate="Pl. 05" className="lg:col-span-5 lg:mt-20" />
+              <Photo id="paul-personal-history" aspect="4 / 5" sizes="(min-width: 1024px) 25vw, 100vw" plate="Pl. 06" className="col-span-2 lg:col-span-3 lg:col-start-10" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 08 — Beyond the Work */}
+      {showBeyond && (
+        <section aria-labelledby="beyond-title" className="section border-t border-rule">
+          <div className="wrap">
+            <SectionHead num="06" label="Beyond the Work" title={<>There is more to life <em>than work.</em></>} id="beyond-title" />
+            <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-8 lg:mt-24 lg:grid-cols-12">
+              <div className="col-span-2 lg:col-span-5">
+                <Photo id="paul-coffee-portrait" aspect="4 / 5" sizes="(min-width: 1024px) 38vw, 100vw" plate="Pl. 07" />
+                <div className="reveal mt-10 max-w-md">
+                  <p className="text-ink-soft">The person is more than the job title: culture, quieter mornings, the coast, and the people who share the road.</p>
+                  <p className="mt-6">
+                    <ArrowLink href="/beyond-the-work">Beyond the Work</ArrowLink>
+                  </p>
+                </div>
+              </div>
+              <Photo id="paul-cultural-portrait" aspect="3 / 4" sizes="(min-width: 1024px) 25vw, 50vw" plate="Pl. 08" className="lg:col-span-3 lg:mt-28" />
+              <Photo id="paul-coastal-reflection" aspect="3 / 4" sizes="(min-width: 1024px) 25vw, 50vw" plate="Pl. 09" className="lg:col-span-3 lg:col-start-10 lg:mt-56" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 09 — Speaking and collaboration */}
+      <section aria-labelledby="speaking-title" className="section bg-paper">
+        <div className="wrap">
+          <SectionHead num="07" label="Speaking & collaboration" title={<>Let&apos;s have a <em>meaningful conversation.</em></>} id="speaking-title">
+            Paul welcomes invitations and conversations in these areas. The topics below are subjects he is available to discuss, not a list of past appearances.
+          </SectionHead>
+          <div className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-12">
+            <ul className="lg:col-span-4 lg:col-start-4">
+              {engagements.map((e) => (
+                <li key={e.title} className="border-t border-rule py-5">
+                  <h3 className="font-semibold">{e.title}</h3>
+                  <p className="mt-1 text-[0.9375rem] text-ink-soft">{e.body}</p>
                 </li>
               ))}
             </ul>
+            <div className="lg:col-span-5">
+              <h3 className="label text-bronze-ink">Topics available for discussion</h3>
+              <ol className="mt-5 space-y-4">
+                {speakingTopics.map((t, i) => (
+                  <li key={t.title} className="grid grid-cols-[2rem_1fr] gap-3">
+                    <span className="font-serif italic text-bronze-ink">{i + 1}.</span>
+                    <span className="headline text-[1.3rem]">{t.title}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
+                <Button href="/contact">Start a conversation</Button>
+                <ArrowLink href="/speaking">Speaking &amp; media kit</ArrowLink>
+              </div>
+            </div>
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );

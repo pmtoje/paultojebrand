@@ -4,12 +4,12 @@ import { z } from "zod";
 z.config({ jitless: true });
 
 export const enquiryTopics = [
-  { value: "consulting", label: "Consulting enquiry" },
-  { value: "partnership", label: "Partnership" },
   { value: "speaking", label: "Speaking engagement" },
-  { value: "technology", label: "Technology project" },
-  { value: "media", label: "Media request" },
-  { value: "connection", label: "Professional connection" },
+  { value: "opportunity", label: "Professional opportunity" },
+  { value: "partnership", label: "Strategic partnership" },
+  { value: "media", label: "Media interview" },
+  { value: "advisory", label: "Advisory conversation" },
+  { value: "general", label: "General enquiry" },
 ] as const;
 
 type TopicValue = (typeof enquiryTopics)[number]["value"];

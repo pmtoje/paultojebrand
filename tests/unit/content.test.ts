@@ -1,10 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { projects } from "@/content/projects";
-import { ventures } from "@/content/ventures";
 import { principles } from "@/content/principles";
-import { socialProfiles } from "@/content/site";
-import { bio } from "@/content/bio";
-import { filterProjects, getPrinciples, getProjects, getVentures, undocumentedSections } from "@/lib/content";
+import { draftCopy, hero, socialProfiles, speakingTopics } from "@/content/site";
+import { bio, wordCount } from "@/content/bio";
+import { photoTerms } from "@/content/media-kit";
+import { filterProjects, getPrinciples, getProjects, undocumentedSections } from "@/lib/content";
 import { isVisible, siteMode } from "@/lib/visibility";
 
 describe("visibility", () => {
@@ -20,11 +22,12 @@ describe("visibility", () => {
     expect(isVisible({ approval: "approved" }, "production")).toBe(true);
   });
 
-  it("production never exposes unconfirmed ventures or principles", () => {
-    const prodVentures = getVentures("production").map((v) => v.slug);
-    for (const slug of ["dkta", "wakeel", "altbox-altphones", "stitchworks-collective"]) expect(prodVentures).not.toContain(slug);
+  it("production never exposes unconfirmed ventures, principles or first-person drafts", () => {
+    const prod = getProjects("production").map((v) => v.slug);
+    for (const slug of ["dkta", "wakeel", "altbox-altphones", "stitchworks-collective", "credit360", "araf"]) expect(prod).not.toContain(slug);
     expect(getPrinciples("production")).toHaveLength(0);
-    expect(getVentures("preview").length).toBe(ventures.length);
+    for (const d of Object.values(draftCopy)) expect(isVisible(d, "production")).toBe(false);
+    expect(isVisible(photoTerms, "production")).toBe(false);
   });
 });
 
@@ -35,17 +38,17 @@ describe("content integrity", () => {
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  it("every project has at least one evidence entry with an https URL", () => {
+  it("every project has evidence; links are https", () => {
     for (const p of projects) {
       expect(p.evidence.length).toBeGreaterThan(0);
       for (const e of p.evidence) if (e.url) expect(e.url).toMatch(/^https:\/\//);
     }
   });
 
-  it("ventures only link to projects that exist and are visible in the same mode", () => {
-    for (const mode of ["preview", "production"] as const) {
-      const visibleSlugs = new Set(getProjects(mode).map((p) => p.slug));
-      for (const v of getVentures(mode)) if (v.projectSlug) expect(visibleSlugs).toContain(v.projectSlug);
+  it("candidate ventures are pending, undocumented and never claim outcomes", () => {
+    for (const p of projects.filter((x) => x.cover === "type")) {
+      expect(p.approval).toBe("pending");
+      expect(Object.values(p.sections).every((s) => s === null)).toBe(true);
     }
   });
 
@@ -53,7 +56,7 @@ describe("content integrity", () => {
     const slugs = new Set(projects.map((p) => `/work/${p.slug}`));
     for (const p of principles) {
       if (p.evidence.href.startsWith("/work/")) expect(slugs).toContain(p.evidence.href);
-      else expect(p.evidence.href).toMatch(/^\/writing\//);
+      else expect(p.evidence.href).toMatch(/^\/perspectives\//);
     }
   });
 
@@ -62,21 +65,29 @@ describe("content integrity", () => {
     for (const s of socialProfiles) expect(s.url).toMatch(/^https:\/\//);
   });
 
-  it("copy avoids banned inflated labels and invented metrics", () => {
-    const text = JSON.stringify({ projects, ventures, principles, bio }).toLowerCase();
-    for (const banned of ["visionary", "renowned", "serial entrepreneur", "thought leader", "world-class"]) expect(text).not.toContain(banned);
+  it("copy avoids banned inflated labels", () => {
+    const text = JSON.stringify({ projects, principles, bio, hero, draftCopy, speakingTopics }).toLowerCase();
+    for (const banned of ["visionary", "renowned", "serial entrepreneur", "thought leader", "world-class", "guru", "award-winning"]) expect(text).not.toContain(banned);
   });
 
   it("does not attribute HelpMum's wider achievements to Paul", () => {
     const text = JSON.stringify(projects).toLowerCase();
     expect(text).not.toMatch(/award|waislitz|south africa|ghana/);
   });
+
+  it("biographies come in about 50, 100 and 250 words", () => {
+    expect(wordCount(bio.short)).toBeGreaterThanOrEqual(45);
+    expect(wordCount(bio.short)).toBeLessThanOrEqual(55);
+    expect(wordCount(bio.medium)).toBeGreaterThanOrEqual(90);
+    expect(wordCount(bio.medium)).toBeLessThanOrEqual(110);
+    const ext = wordCount(bio.extended.join(" "));
+    expect(ext).toBeGreaterThanOrEqual(230);
+    expect(ext).toBeLessThanOrEqual(270);
+  });
 });
 
 describe("visual assets", () => {
-  it("every gallery image exists, is labelled fictional and has descriptive alt text", async () => {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
+  it("every gallery image exists, is labelled fictional and has descriptive alt text", () => {
     for (const p of projects) {
       for (const img of p.gallery ?? []) {
         expect(fs.existsSync(path.join(process.cwd(), "public", img.src)), img.src).toBe(true);
@@ -89,7 +100,7 @@ describe("visual assets", () => {
   it("states the GOSA build was AI-assisted rather than implying hand-coding", () => {
     const gosa = projects.find((p) => p.slug === "gosa-cooperative-operating-system")!;
     expect(gosa.role).toMatch(/AI-assisted/);
-    expect(gosa.sections.role!.join(" ")).toMatch(/AI-assisted/);
+    expect(gosa.sections.contribution!.join(" ")).toMatch(/AI-assisted/);
   });
 
   it("project facts carry a source and describe the software, not impact", () => {
@@ -97,19 +108,22 @@ describe("visual assets", () => {
   });
 });
 
-describe("project filters", () => {
+describe("work filters", () => {
   const all = getProjects("production");
   it("returns everything for 'all'", () => {
-    expect(filterProjects(all, { category: "all", status: "all", year: "all" })).toHaveLength(all.length);
+    expect(filterProjects(all, { status: "all", industry: "all" })).toHaveLength(all.length);
   });
-  it("filters by category, status and year together", () => {
-    expect(filterProjects(all, { category: "community" }).every((p) => p.category === "community")).toBe(true);
-    expect(filterProjects(all, { year: 2017 }).map((p) => p.slug)).toEqual(["agency-banking-network-development"]);
-    expect(filterProjects(all, { category: "technology", year: 2017 })).toHaveLength(0);
-    expect(filterProjects(all, { status: "staging" }).map((p) => p.slug)).toEqual(["gosa-cooperative-operating-system"]);
+  it("filters by status and industry together", () => {
+    expect(filterProjects(all, { status: "historical" }).map((p) => p.slug).sort()).toEqual(["agency-banking-network-development", "bordo-village-rural-transformation"]);
+    expect(filterProjects(all, { industry: "Community" }).map((p) => p.slug)).toEqual(["bordo-village-rural-transformation"]);
+    expect(filterProjects(all, { status: "in-development", industry: "Community" })).toHaveLength(0);
+  });
+  it("orders approved, featured work first", () => {
+    expect(getProjects("preview")[0]!.approval).toBe("approved");
+    expect(getProjects("preview").at(-1)!.approval).toBe("pending");
   });
   it("lists undocumented sections instead of inventing them", () => {
     const agency = all.find((p) => p.slug === "agency-banking-network-development")!;
-    expect(undocumentedSections(agency)).toContain("outcomes");
+    expect(undocumentedSections(agency)).toContain("outcome");
   });
 });

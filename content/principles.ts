@@ -21,13 +21,13 @@ export const principles: Principle[] = [
   {
     title: "Innovation has to be practical",
     body: "Nigeria's development depends on innovation, but innovation that cannot survive local market realities is just an idea. I care about what can be built, run and maintained here.",
-    evidence: { label: "Innovation: The Key to Nigeria's Development (2023)", href: "/writing/innovation-the-key-to-nigerias-development" },
+    evidence: { label: "Innovation: The Key to Nigeria's Development (2023)", href: "/perspectives/innovation-the-key-to-nigerias-development" },
     approval: "pending",
   },
   {
     title: "Institutions are people and incentives",
     body: "Organisations do not run on org charts. Politics, bureaucracy and incentives shape what actually happens, and good systems design takes them seriously rather than wishing them away.",
-    evidence: { label: "The politics of the corporate world (2023)", href: "/writing/the-politics-of-the-corporate-world" },
+    evidence: { label: "The politics of the corporate world (2023)", href: "/perspectives/the-politics-of-the-corporate-world" },
     approval: "pending",
   },
   {

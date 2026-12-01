@@ -5,7 +5,7 @@ These are only the questions whose answers change what the site can say. Answer 
 ## Identity and career
 
 1. ~~**Current role.**~~ **Answered (1 Dec 2026):** Technical Product Manager, Strategy & Innovation, The Alternative Bank (new business). Original question: Are you still at Sterling, or now at The Alternative Bank Ltd, or elsewhere? What is your exact current title? *(Unlocks: homepage intro and the "Now" line.)*
-2. **Agency banking title.** Is "Product Manager, Agency Banking, Sterling Alternative Finance" accurate, and for which dates? *(ZoomInfo only.)*
+2. ~~**Agency banking title.**~~ **Answered (1 Dec 2026):** team member and officer. A project summary video is linked. Original question: Is "Product Manager, Agency Banking, Sterling Alternative Finance" accurate, and for which dates? *(ZoomInfo only.)*
 3. **Education.** Please confirm Plateau State University (degree and subject?), the Nexford University MBA (year?) and Boys' Secondary School Gindiri. *(Unlocks: the education section of the About page.)*
 4. **Earlier work.** Should news reporting, tutoring or fashion design (Golden Hands Designs) appear in your story? If yes, give dates.
 5. **Location.** Is "Lagos, Nigeria" the right public base to show?

@@ -28,7 +28,6 @@ export const bio = {
 export const pendingBioFacts: { label: string; value: string; approval: Approval }[] = [
   { label: "Current role", value: "Technical Product Manager, Strategy & Innovation, The Alternative Bank (new business)", approval: "approved" },
   { label: "Education", value: "Plateau State University (bachelor's); Nexford University (MBA)", approval: "pending" },
-  { label: "Agency banking title", value: "Product Manager, Agency Banking, Sterling Alternative Finance", approval: "pending" },
 ];
 
 export const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;

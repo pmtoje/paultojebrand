@@ -108,7 +108,7 @@ export const projects: Project[] = [
     period: "From November 2017",
     organisation: "Sterling Alternative Finance, Sterling Bank Plc (now The Alternative Bank)",
     credits: ["Sterling Alternative Finance, Sterling Bank Plc. Employer work delivered by a wider team."],
-    role: "Network development (title to be confirmed)",
+    role: "Team member and officer, agency banking",
     location: "Nigeria",
     tags: ["Agency banking", "Financial inclusion", "Non-interest banking", "Distribution"],
     cover: "agency",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
       ],
       insight: null,
       contribution: [
-        "From November 2017, Paul worked on developing the agent network. His exact title, team and responsibilities are being confirmed before they are published here. This was employer work, not a personal venture, and nothing confidential to the bank is published.",
+        "From November 2017, Paul was a team member and officer on the agency banking team that developed the agent network. This was employer work delivered by the team, not a personal venture, and nothing confidential to the bank is published.",
       ],
       approach: null,
       delivered: null,
@@ -131,6 +131,7 @@ export const projects: Project[] = [
       lessons: null,
     },
     evidence: [
+      { label: "Project summary video (YouTube)", url: "https://youtu.be/bIHNQ29kLGI", note: "Supplied by Paul as a summary of the project. YouTube couldn't be reached from the build environment, so the video hasn't been reviewed here." },
       { label: "Paul Toje on LinkedIn: project entry", url: "https://ng.linkedin.com/in/paul-toje-61a90b107", note: "First-person project listing (November 2017)." },
       { label: "Sterling Bank (Nigeria): background", url: "https://en.wikipedia.org/wiki/Sterling_Bank_(Nigeria)", note: "Context on the non-interest banking business. Does not describe this project." },
     ],

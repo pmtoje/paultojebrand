@@ -71,12 +71,13 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-/** Verified, dated milestones only (claims C4, C7, C10, C11, C13, C34, C38). */
+/** Verified, dated milestones only (claims C4, C7, C10, C11, C13, C34, C38, C45). */
 export const milestones = [
   { date: "Nov 2017", year: "2017", title: "Agency banking network", body: "Network development for Sterling Alternative Finance, the non-interest banking business of Sterling Bank Plc.", href: "/work/agency-banking-network-development", kind: "Professional" },
   { date: "Aug 2021", year: "2021", title: "Bordo Village, Jigawa State", body: "A rural community project carried out with HelpMum.", href: "/work/bordo-village-rural-transformation", kind: "Community" },
   { date: "Dec 2021", year: "2021", title: "Bassa donation drive", body: "A decluttering and donation drive with friends for a community in Bassa LGA, Plateau State.", href: "/work/mission-to-mangu", kind: "Community" },
   { date: "Feb 2023", year: "2023", title: "Innovation and Nigeria", body: "Essay: “Innovation: The Key to Nigeria's Development”.", href: "/perspectives/innovation-the-key-to-nigerias-development", kind: "Writing" },
+  { date: "2023", year: "2023", title: "Wakeel launches", body: "The Alternative Bank's agency banking service goes live with the bank. Paul was its founding product manager.", href: "/work/wakeel", kind: "Banking" },
   { date: "Sep 2023", year: "2023", title: "Mission to Mangu", body: "Organised and led a five-city donation drive and relief visit for displaced families in Plateau State.", href: "/work/mission-to-mangu", kind: "Community" },
   { date: "Sep 2026", year: "2026", title: "AltShop and AltBox performance hub", body: "A role-based performance system for The Alternative Bank's service-point network.", href: "/work/altbox-altshops", kind: "Banking" },
   { date: "Oct 2026", year: "2026", title: "GOSA cooperative system", body: "A full operating system for an alumni cooperative, built from its policy manual.", href: "/work/gosa-cooperative-operating-system", kind: "Technology" },

@@ -28,7 +28,7 @@ export type WorkStatus =
   | "delivered" // a finished piece of client or project work
   | "historical"; // a past professional or community contribution
 
-export type WorkIndustry = "Banking & distribution" | "Community" | "Cooperative finance" | "Financial inclusion" | "Fintech" | "Technology" | "Enterprise" | "Creative industries";
+export type WorkIndustry = "Banking & distribution" | "Community" | "Cooperative finance" | "Financial inclusion" | "Fintech" | "Technology" | "Enterprise" | "Creative industries" | "Financial services";
 
 /** A case-study section. `null` means not yet documented: it is listed, never invented. */
 export type SectionBody = string[] | null;

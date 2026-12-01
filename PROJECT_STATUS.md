@@ -45,7 +45,7 @@
 | How I think · What comes next · Becoming Paul reflection · Beyond the Work intro | `content/site.ts` → `draftCopy` | Hidden in production |
 | Principles ("What I believe") | `content/principles.ts` | Hidden |
 | Essay "Writing the Rulebook First" | `content/perspectives/writing-the-rulebook-first.md` | `state: review` (hidden) |
-| Confirmed work: ARAF, Pay with ARAF, WakeelBoost, Wakeel, AltBox/AltShops hub, StitchWorks, DKTA, LendTrack and Blindside websites | `content/projects.ts` | **Published**. Roles marked "to be confirmed". |
+| Confirmed work: ARAF, Pay with ARAF, WakeelBoost, Wakeel, AltBox/AltShops hub, StitchWorks, DKTA, LendTrack and Blindside websites | `content/projects.ts` | **Published**. Bank clearance granted 1 Dec 2026. Roles still needed for Wakeel, StitchWorks and DKTA. |
 | Credit360 (no description yet) and the Mangu(?) project | `content/projects.ts` / open question 26 | Hidden or not yet added |
 | Education and agency-banking title | `content/bio.ts` | Hidden |
 | Photo usage terms | `content/media-kit.ts` | Hidden |

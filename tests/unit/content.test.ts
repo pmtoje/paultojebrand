@@ -24,8 +24,7 @@ describe("visibility", () => {
 
   it("production never exposes unconfirmed ventures, principles or first-person drafts", () => {
     const prod = getProjects("production").map((v) => v.slug);
-    expect(prod).not.toContain("credit360");
-    for (const slug of ["dkta", "wakeel", "altbox-altshops", "stitchworks-collective", "araf-retail-asset-factory", "pay-with-araf"]) expect(prod).toContain(slug);
+    for (const slug of ["dkta", "wakeel", "altbox-altshops", "stitchworks-collective", "araf-retail-asset-factory", "pay-with-araf", "credit360"]) expect(prod).toContain(slug);
     expect(getPrinciples("production")).toHaveLength(0);
     for (const d of Object.values(draftCopy)) expect(isVisible(d, "production")).toBe(false);
     expect(isVisible(photoTerms, "production")).toBe(false);
@@ -46,10 +45,7 @@ describe("content integrity", () => {
     }
   });
 
-  it("unconfirmed candidates are pending and undocumented; employer work credits the employer and states AI assistance", () => {
-    const c = projects.find((x) => x.slug === "credit360")!;
-    expect(c.approval).toBe("pending");
-    expect(Object.values(c.sections).every((s) => s === null)).toBe(true);
+  it("employer work credits the employer and states AI assistance", () => {
     for (const p of projects.filter((x) => x.organisation === "The Alternative Bank")) {
       expect(p.credits.join(" "), p.slug).toMatch(/The Alternative Bank/);
       // Software builds must say they were AI-assisted; product roles like Wakeel aren't builds.
@@ -125,9 +121,8 @@ describe("work filters", () => {
     expect(filterProjects(all, { industry: "Community" }).map((p) => p.slug).sort()).toEqual(["bordo-village-rural-transformation", "mission-to-mangu"]);
     expect(filterProjects(all, { status: "in-development", industry: "Community" })).toHaveLength(0);
   });
-  it("orders approved, featured work first", () => {
-    expect(getProjects("preview")[0]!.approval).toBe("approved");
-    expect(getProjects("preview").at(-1)!.approval).toBe("pending");
+  it("orders featured work first", () => {
+    expect(getProjects("preview")[0]!.featured).toBe(true);
   });
   it("lists undocumented sections instead of inventing them", () => {
     const agency = all.find((p) => p.slug === "agency-banking-network-development")!;

@@ -40,10 +40,9 @@ These are only the questions whose answers change what the site can say. Answer 
 24. **Photo consent.** Can the school (children), the institutional visit, the group selfie and the shared meal be published? Whose consent do you have? Can you name the school or programme, the institution and the occasion?
 25. ~~**Proposed photos.**~~ **Answered (1 Dec 2026):** all nine approved, with the green kaftan as the hero. Original question: Nine photos of you alone were proposed from the Drive folder (see `research/missing-assets.md`). Approve or reject each. Should the green-kaftan portrait replace the office portrait in the homepage hero?
 26. **Confirmed work (round 5).** Now published from your confirmation and the repositories. Still needed:
-   - **Answered 1 Dec 2026:** roles (co-founder of DKTA and StitchWorks, founding product manager of Wakeel; DKTA built the AltShop/AltBox hub), bank clearance (granted), team credits (co-product managers, engineers and DevOps), LendTrack (lendtrack.ng, a recovery company), and Blindside (may be named).
+   - **Answered 1 Dec 2026:** Credit360 (the "Oyinda" repository, now published), roles (co-founder of DKTA and StitchWorks, founding product manager of Wakeel; DKTA built the AltShop/AltBox hub), bank clearance (granted), team credits (co-product managers, engineers and DevOps), LendTrack (lendtrack.ng, a recovery company), and Blindside (may be named).
    - **Blindside**: a URL or release date, when there is one.
    - **Wakeel**: dates, whether it's live, and any outcomes you can share.
-   - **Credit360**: one or two sentences on what it is. It stays hidden until then.
    - **Mission to Mangu** (now published). Do you have photos from the IDP camp visit you're happy to show, with consent from the people in them? Any figures you'd like stated, such as families reached or items delivered? Should any team members or partner organisations be credited by name? The site describes the Bassa drive (December 2021) only as context. Would you like it as its own entry?
    - **Altphones**: it wasn't in your confirmed list, so it has been removed. Was that right?
 27. **Instagram `its_paultoje`.** Is it yours, and should it be linked? Do you want X or Facebook listed (exact URLs)?

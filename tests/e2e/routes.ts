@@ -8,6 +8,7 @@ export const detailRoutes = [
   "/work/araf-retail-asset-factory",
   "/work/stitchworks-collective",
   "/work/mission-to-mangu",
+  "/work/credit360",
   "/perspectives/innovation-the-key-to-nigerias-development",
   "/perspectives/the-politics-of-the-corporate-world",
   "/perspectives/category/technology-and-society",
@@ -17,4 +18,4 @@ export const detailRoutes = [
 export const allRoutes = [...staticRoutes, ...detailRoutes];
 
 /** Preview-only routes (pending content). */
-export const previewRoutes = ["/perspectives/writing-the-rulebook-first", "/work/credit360", "/perspectives/category/product-strategy"];
+export const previewRoutes = ["/perspectives/writing-the-rulebook-first", "/perspectives/category/product-strategy"];

@@ -137,10 +137,8 @@ test.describe("content rules", () => {
   });
 
   test("preview mode labels pending content and is not indexable", async ({ page }) => {
-    await page.goto("/work");
-    await expect(page.getByRole("heading", { name: "Credit360" })).toBeVisible();
-    await expect(page.getByText("Awaiting confirmation").first()).toBeVisible();
     await page.goto("/about");
+    await expect(page.getByText("Awaiting confirmation").first()).toBeVisible();
     await expect(page.getByText("Draft for Paul's approval").first()).toBeVisible();
     const robots = await page.locator('meta[name="robots"]').getAttribute("content");
     expect(robots).toContain("noindex");

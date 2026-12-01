@@ -456,32 +456,49 @@ export const projects: Project[] = [
     sections: { context: null, challenge: null, insight: null, contribution: ["Confirmed by Paul: he is building the film's website."], approach: null, delivered: null, outcome: null, lessons: null },
     evidence: [{ label: "Paul's confirmation (1 December 2026)", note: "Paul confirmed the film may be named publicly. A repository has been created and the build is under way." }],
   },
-  ...[
-    candidate("credit360", "Credit360", "A retail credit innovation. Paul has confirmed it; a description is still needed before it is published.", "Fintech", "in-development", "To be described"),
-  ],
-];
-
-function candidate(slug: string, title: string, summary: string, industry: Project["industry"], status: Project["status"], stage: string, lead?: string): Project {
-  return {
-    slug,
-    title,
-    tagline: summary,
-    summary,
-    status,
-    stage,
-    industry,
+  {
+    slug: "credit360",
+    title: "Credit360: non-interest credit for businesses and institutions",
+    tagline: "One platform for corporate, commercial and institutional non-interest credit, from application to monitoring.",
+    summary:
+      "Credit360 by AltBank is a platform for corporate, commercial and institutional non-interest (Islamic) credit. It covers onboarding, assessment, approval, offer, legal and Shariah review, disbursement and monitoring in one auditable workflow.",
+    status: "prototype",
+    stage: "Demo build with simulated integrations, not production-ready",
+    industry: "Fintech",
     year: 2026,
-    period: "To be confirmed",
-    organisation: "To be confirmed",
-    credits: [],
-    role: "To be confirmed",
-    tags: [industry],
+    period: "November 2026",
+    organisation: "The Alternative Bank",
+    credits: ["The Alternative Bank (employer)", "Built with AI-assisted development (Claude Code)"],
+    role: "Technical Product Manager, Strategy & Innovation · AI-assisted build",
+    tags: ["Corporate credit", "Non-interest finance", "Credit risk", "Workflow"],
     cover: "type",
-    approval: "pending",
-    sections: { context: null, challenge: null, insight: null, contribution: null, approach: null, delivered: null, outcome: null, lessons: null },
-    evidence: [{ label: "Paul's redesign brief (1 December 2026)", note: `Named as a candidate for verification, not an approved case study.${lead ? ` ${lead}` : ""}` }],
-  };
-}
+    approval: "approved",
+    sections: {
+      context: [
+        "Credit for businesses and institutions passes through many hands: relationship managers, analysts, risk, committees and executives, then legal, Shariah, credit operations and monitoring. At a non-interest bank, each facility must also follow its contract type, such as Murabaha or Ijarah.",
+      ],
+      challenge: ["Keep every step consistent, traceable and fast enough for customers, while letting the bank change its rules without rewriting software."],
+      insight: ["Treat the approval route, the eligibility rules and the risk calculations as configuration the bank controls, and give the customer a portal that always shows where their request is and what happens next."],
+      contribution: [
+        "Paul leads the product as Technical Product Manager, Strategy and Innovation. It began under the working name Oyinda and was renamed Credit360 by AltBank in November 2026. The repository shows it was built through AI-assisted development (Claude Code).",
+      ],
+      approach: [
+        "A customer portal, a staff workspace, an executive decision view and a control centre, on an API with configurable approval workflows, committee decisions and maker-checker controls for offers and disbursement.",
+      ],
+      delivered: [
+        "Origination: customer onboarding, business profile, facility request, eligibility checks and documents.",
+        "Assessment: financial and bank-statement analysis, exposure, collateral and risk rating, and environmental and social review.",
+        "Decision and fulfilment: configurable approvals including committees, offers and negotiation, legal and Shariah review, activation and disbursement.",
+        "Controls: role-based access with object-level checks, a hash-chained audit log, field encryption and data-protection consent capture.",
+      ],
+      outcome: [
+        "A demonstration build. All integrations, including core banking, staff directory and credit bureau, run as clearly labelled simulations. According to its own production-readiness assessment, go-live depends on live integrations, an independent penetration test, business sign-off and a formal accessibility audit.",
+      ],
+      lessons: null,
+    },
+    evidence: [{ label: "Project repository on Paul's GitHub account (\"Oyinda\")", note: "Source and documentation, including a production-readiness assessment. Cleared for public description; the repository isn't linked from this site." }],
+  },
+];
 
 export const statusLabels: Record<Project["status"], string> = {
   live: "Live product",

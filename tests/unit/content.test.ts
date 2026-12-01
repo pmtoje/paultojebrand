@@ -120,8 +120,8 @@ describe("work filters", () => {
     expect(filterProjects(all, { status: "all", industry: "all" })).toHaveLength(all.length);
   });
   it("filters by status and industry together", () => {
-    expect(filterProjects(all, { status: "historical" }).map((p) => p.slug).sort()).toEqual(["agency-banking-network-development", "bordo-village-rural-transformation", "wakeel", "wakeelboost"]);
-    expect(filterProjects(all, { industry: "Community" }).map((p) => p.slug)).toEqual(["bordo-village-rural-transformation"]);
+    expect(filterProjects(all, { status: "historical" }).map((p) => p.slug).sort()).toEqual(["agency-banking-network-development", "bordo-village-rural-transformation", "mission-to-mangu", "wakeel", "wakeelboost"]);
+    expect(filterProjects(all, { industry: "Community" }).map((p) => p.slug).sort()).toEqual(["bordo-village-rural-transformation", "mission-to-mangu"]);
     expect(filterProjects(all, { status: "in-development", industry: "Community" })).toHaveLength(0);
   });
   it("orders approved, featured work first", () => {

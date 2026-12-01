@@ -24,6 +24,13 @@ export function ProjectCover({ project, priority = false, compact = false }: { p
       </div>
     );
   }
+  if (project.cover === "mangu") {
+    return (
+      <div className="inverse relative flex h-full w-full items-center justify-center overflow-hidden p-6 text-inverse-accent">
+        <NigeriaMap highlight={["plateau"]} label="Map of Nigeria marking Plateau State" className="h-full max-h-[34rem] w-full" />
+      </div>
+    );
+  }
   if (project.cover === "bordo") {
     return (
       <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-paper p-6 text-forest">

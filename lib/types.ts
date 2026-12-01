@@ -45,7 +45,7 @@ export interface CaseStudySections {
   lessons: SectionBody;
 }
 
-export type CoverKind = "gosa" | "agency" | "bordo" | "type";
+export type CoverKind = "gosa" | "agency" | "bordo" | "mangu" | "type";
 
 export interface ProjectImage {
   src: string;

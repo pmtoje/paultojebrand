@@ -7,6 +7,7 @@ export const detailRoutes = [
   "/work/bordo-village-rural-transformation",
   "/work/araf-retail-asset-factory",
   "/work/stitchworks-collective",
+  "/work/mission-to-mangu",
   "/perspectives/innovation-the-key-to-nigerias-development",
   "/perspectives/the-politics-of-the-corporate-world",
   "/perspectives/category/technology-and-society",

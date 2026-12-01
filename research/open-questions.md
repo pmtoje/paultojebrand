@@ -42,7 +42,7 @@ These are only the questions whose answers change what the site can say. Answer 
 26. **Confirmed work (round 5).** Now published from your confirmation and the repositories. Still needed:
    - **Your role or title** on each. They show "to be confirmed".
    - **Credit360**: one or two sentences on what it is. It stays hidden until then.
-   - **The "Mangy" project you organised.** Is this Mangu, in Plateau State? What was it, when, and what was your part? Please send the link to the social media post. Social platforms can't be reached from here.
+   - **Mission to Mangu** (now published). Do you have photos from the IDP camp visit you're happy to show, with consent from the people in them? Any figures you'd like stated, such as families reached or items delivered? Should any team members or partner organisations be credited by name? The site describes the Bassa drive (December 2021) only as context. Would you like it as its own entry?
    - **LendTrack**: the live URL, and what LendTrack does.
    - **Blindside**: may the film be named publicly, and is there a URL or release date?
    - **The second contributor** on ARAF, WakeelBoost and Pay with ARAF: how should they be credited?

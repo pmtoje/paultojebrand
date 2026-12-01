@@ -272,7 +272,15 @@ export default function HomePage() {
                 <Photo id="paul-stakeholder-engagement" aspect="3 / 4" sizes="(min-width: 1024px) 33vw, 100vw" plate="Pl. 03" className="lg:col-span-4 lg:col-start-8 lg:mt-40" />
               </>
             )}
-            <div className="grid gap-12 md:grid-cols-2 lg:col-span-10 lg:col-start-2 lg:mt-12">
+            <div className="grid gap-12 md:grid-cols-3 lg:col-span-12 lg:mt-12">
+              <article className="reveal border-t border-inverse-rule pt-6">
+                <p className="label text-inverse-accent">Plateau State · 2023</p>
+                <h3 className="headline mt-4 text-[1.75rem]">Mission to Mangu</h3>
+                <p className="mt-4 text-inverse-soft">Paul organised and led a donation drive across five cities for families displaced by the 2023 crisis in Mangu, then took relief materials to an IDP camp with his team.</p>
+                <p className="mt-6">
+                  <ArrowLink href="/work/mission-to-mangu">The story</ArrowLink>
+                </p>
+              </article>
               <article className="reveal border-t border-inverse-rule pt-6">
                 <p className="label text-inverse-accent">Jigawa State · August 2021</p>
                 <h3 className="headline mt-4 text-[1.75rem]">A rural project in Bordo Village</h3>

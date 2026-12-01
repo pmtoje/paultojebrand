@@ -54,8 +54,32 @@ export default function ImpactPage() {
         </Dispatch>
 
         <Dispatch
-          id="bordo"
+          id="mangu"
           flip
+          dateline="Community · Mangu LGA, Plateau State · September – October 2023"
+          title="Mission to Mangu"
+          aside={
+            <div className="inverse flex flex-col justify-between gap-10 p-8 sm:p-12">
+              <blockquote>
+                <p className="statement text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] italic">
+                  “Together, we can make this initiative a success and bring warmth and hope to the people one community at a time.”
+                </p>
+                <footer className="caption mt-6">Paul Toje, appeal letter, 14 September 2023</footer>
+              </blockquote>
+              <NigeriaMap highlight={["plateau"]} label="Map of Nigeria marking Mangu, Plateau State" className="mx-auto w-full max-w-sm text-inverse-accent" />
+            </div>
+          }
+        >
+          <p>Earlier in 2023, a crisis in Mangu Local Government Area left many families displaced. Paul organised and led a donation drive for them, inviting people to declutter and donate clothes, contribute money, volunteer their time and spread the word.</p>
+          <p>Donations were collected in Lagos, Abuja, Bauchi, Jos and Kaduna between 15 September and 20 October 2023. Paul and his team then took the relief materials to an IDP camp in Mangu.</p>
+          <p>It built on an earlier drive. After visiting an IDP camp in Maiduguri, Paul started a decluttering and donation drive with friends that reached a community in Bassa LGA, Plateau State, in December 2021.</p>
+          <p>
+            <ArrowLink href="/work/mission-to-mangu">The full story</ArrowLink>
+          </p>
+        </Dispatch>
+
+        <Dispatch
+          id="bordo"
           dateline="Community · Bordo Village, Jigawa State · August 2021"
           title="A rural project in the far north"
           aside={
@@ -74,6 +98,7 @@ export default function ImpactPage() {
         {hasPhotos(["paul-community-engagement"]) && (
           <Dispatch
             id="school"
+          flip
             dateline="Community engagement · January 2020 (to be confirmed)"
             title="In the classroom"
             aside={<Photo id="paul-community-engagement" aspect="3 / 2" sizes="(min-width: 1024px) 50vw, 100vw" plate="Pl. 02" zoom />}

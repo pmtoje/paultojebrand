@@ -23,3 +23,6 @@ public/images/_review/
 
 # Preview screenshots can include photos awaiting consent
 qa/screenshots/preview/
+
+# Private source documents (flyers, letters): never committed
+assets-original/documents/

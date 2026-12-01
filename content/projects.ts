@@ -169,6 +169,50 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "mission-to-mangu",
+    title: "Mission to Mangu: relief for displaced families",
+    tagline: "A volunteer donation drive for people displaced by the 2023 crisis in Mangu, Plateau State.",
+    summary:
+      "Paul organised and led a donation drive for internally displaced people in Mangu Local Government Area, Plateau State. Donations were collected in five cities between 15 September and 20 October 2023, and Paul and his team took relief materials to an IDP camp.",
+    status: "historical",
+    stage: "Completed, 2023",
+    industry: "Community",
+    year: 2023,
+    period: "September – October 2023, with distribution shortly after",
+    organisation: "Volunteer initiative led by Paul",
+    credits: ["Paul's team of volunteers, and everyone who donated clothes, money and time"],
+    role: "Organiser and lead",
+    location: "Mangu LGA, Plateau State",
+    tags: ["Humanitarian relief", "Displacement", "Volunteering", "Plateau State"],
+    cover: "mangu",
+    featured: true,
+    approval: "approved",
+    sections: {
+      context: [
+        "Earlier in 2023, a crisis in Mangu Local Government Area of Plateau State left many people displaced and in urgent need of help.",
+        "It wasn't Paul's first drive. After visiting an IDP camp in Maiduguri, he started a decluttering and donation drive with friends that reached a community in Bassa LGA, Plateau State, in December 2021.",
+      ],
+      challenge: [
+        "Displaced families needed clothing, blankets and essentials quickly, while the people willing to help were spread across the country.",
+      ],
+      insight: ["Make giving easy wherever people already are: let them declutter what they no longer need, drop it at a nearby collection point, or give money or time instead."],
+      contribution: [
+        "Paul initiated, organised and led the drive. He wrote the appeal, rallied a team of volunteers, and led the visit to an IDP camp with relief materials.",
+      ],
+      approach: [
+        "An appeal letter and flyer went out on 14 September 2023, asking for four kinds of help: declutter and donate clothes, contribute money, volunteer time, and spread the word.",
+        "Items were collected through drop-off and pick-up points in Lagos, Abuja, Bauchi, Jos and Kaduna from 15 September to 20 October 2023. Cash contributions bought essential items.",
+      ],
+      delivered: ["Relief materials were delivered to displaced families at an IDP camp in Mangu LGA after the collection period."],
+      outcome: null,
+      lessons: null,
+    },
+    evidence: [
+      { label: "Appeal letter by Paul, 14 September 2023", note: "\"Join Us in Making a Difference – Donation Drive for Mangu\". Supplied by Paul and kept in the project archive. Quoted on this site." },
+      { label: "Campaign flyer, \"Mission to Mangu\" (2023)", note: "Supplied by Paul. Not reproduced here: it carries a contact number and a photograph of children whose source and consent are unknown." },
+    ],
+  },
+  {
     slug: "araf-retail-asset-factory",
     title: "ARAF: a retail asset factory for non-interest financing",
     tagline: "One configurable platform to originate, appraise, approve and service retail financing at a non-interest bank.",
@@ -440,7 +484,7 @@ export const sectionHeadings: Record<keyof Project["sections"], string> = {
   insight: "Insight",
   contribution: "Contribution",
   approach: "Approach",
-  delivered: "What was built",
+  delivered: "What was delivered",
   outcome: "Verified outcome",
   lessons: "Lessons learned",
 };

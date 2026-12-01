@@ -34,6 +34,7 @@ const places = {
   lagos: { label: "Lagos", lonlat: [3.3792, 6.5244] },
   jigawa: { label: "Jigawa State", lonlat: [9.3399, 11.7564] }, // state capital, Dutse; Bordo's exact location isn't published
   abuja: { label: "Abuja", lonlat: [7.4951, 9.0579] },
+  plateau: { label: "Mangu, Plateau State", lonlat: [9.1, 9.52] },
 };
 const projected = Object.fromEntries(
   Object.entries(places).map(([k, v]) => {
